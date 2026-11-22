@@ -1,11 +1,11 @@
+import '../../../../core/database/diary_blocks/diary_list_style.dart';
 import '../../../../l10n/app_localizations_gen.dart';
 import '../diary_template.dart';
 import '../diary_template_body.dart';
 import '../diary_template_recommend.dart';
 import 'diary_template_built_in_support.dart';
 
-/// 内置模板库：只保留最常用的 8 个模板（太多反而难挑，其余场景交给“我的
-/// 模板”），文案全部来自 ARB、跟随界面语言，结构由块描述给出（中英文两版
+/// 内置模板库：每日速记与每日记录归在一起，文案全部来自 ARB、跟随界面语言，结构由块描述给出（中英文两版
 /// 结构一致）。这里编译出的是默认内容，不落库；用户编辑后的版本以同一个
 /// id 存进数据库并替换默认内容（见 `DiaryTemplateLibrary`），“恢复默认”删掉
 /// 那一行即回到这里的内容。id 固定为 `builtin.<key>`，最近使用、删除（隐藏）
@@ -48,6 +48,25 @@ List<DiaryTemplate> _templates(AppLocalizations l10n, DiaryTemplateTokens t) {
         const TplDivider(),
         TplLabel(l10n.diaryTemplateDailyWords, mark: '🌙'),
         const TplQuote(),
+      ],
+    ),
+    builtInDiaryTemplate(
+      key: 'bulletJournal',
+      name: l10n.bulletJournalDailyLog,
+      description: l10n.bulletJournalDescription,
+      icon: DiaryTemplateIcon.listCheck,
+      accent: BuiltInAccent.green,
+      category: DiaryTemplateCategory.daily,
+      title: l10n.diaryTemplateDailyTitle(t.date, t.weekday),
+      blocks: <DiaryTemplateBlock>[
+        TplLabel(l10n.bulletJournalTasks),
+        TplChecklist(blanks(1)),
+        const TplGap(),
+        TplLabel(l10n.bulletJournalEvents),
+        TplBullets(blanks(1), style: DiaryBulletListStyle.circle),
+        const TplGap(),
+        TplLabel(l10n.bulletJournalNotes),
+        TplBullets(blanks(1), style: DiaryBulletListStyle.dash),
       ],
     ),
     builtInDiaryTemplate(

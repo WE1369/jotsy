@@ -9,7 +9,7 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get appTitle => 'Jotsy';
+  String get appTitle => 'Bullet Journal';
 
   @override
   String get navDiaries => '日記';
@@ -257,7 +257,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get aboutCopied => 'クリップボードにコピーしました';
 
   @override
-  String get aboutPageSlogan => '騒がしい世界の中にある、あなただけの静かな場所。';
+  String get aboutPageSlogan => 'Jotsy をベースにしたバレットジャーナルです。';
 
   @override
   String get aboutOpenSourceRepo => 'オープンソースのリポジトリ';
@@ -1213,7 +1213,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get autoT0153 => '別のキーワードで試してみてください。';
 
   @override
-  String get autoT0154 => 'まだ日記がありません';
+  String get autoT0154 => '「＋」から最初のデイリーログを書きましょう。';
 
   @override
   String get autoT0156 => '表紙を読み込めませんでした';
@@ -1731,7 +1731,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get diaryMediaCameraPermissionDenied =>
-      'カメラへのアクセスがオフになっています。システム設定で Jotsy にカメラの使用を許可してください。';
+      'カメラへのアクセスがオフになっています。システム設定で Bullet Journal にカメラの使用を許可してください。';
 
   @override
   String get diaryMediaCameraUnavailable => 'この端末で使用できるカメラがありません。';
@@ -5621,7 +5621,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get diaryDraftPickerNewBlank => '白紙から新規作成';
 
   @override
-  String get diarySearchPreviewHint => 'Jotsy 内を検索';
+  String get diarySearchPreviewHint => 'Bullet Journal 内を検索';
 
   @override
   String backupOverwriteAllTemplates(int count) {
@@ -5647,6 +5647,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String backupImportModeOverwriteNotebooksExtra(int count) {
     return 'この端末にすでにある$count冊の日記帳の名前、表紙、章などの設定も置き換えます';
   }
+
+  @override
+  String get bulletJournalDailyLog => 'デイリーログ';
+
+  @override
+  String get bulletJournalDescription => '一日のタスク、出来事、メモを記録します。';
+
+  @override
+  String get bulletJournalTasks => 'タスク：';
+
+  @override
+  String get bulletJournalEvents => '出来事：';
+
+  @override
+  String get bulletJournalNotes => 'メモ：';
 
   @override
   String get diaryTemplateDailyName => '毎日の記録';
@@ -10484,7 +10499,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get lanSyncScanDeniedBody =>
-      'スキャンでは、カメラでもう一方のデバイスの QR コードを読み取ります。システム設定で Jotsy にカメラの使用を許可するか、代わりにアドレスを入力してください。';
+      'スキャンでは、カメラでもう一方のデバイスの QR コードを読み取ります。システム設定で Bullet Journal にカメラの使用を許可するか、代わりにアドレスを入力してください。';
 
   @override
   String get lanSyncScanOpenSettings => '設定を開く';
@@ -12142,7 +12157,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiPromptAgentSystem =>
-      'ツールを呼び出して、Jotsy にあるユーザーのデータを調べたり変更したり、アプリのページを開いたりできます。\n- ユーザーのデータが必要なときは、記憶や推測で答えず先にツールで調べてください。互いに依存しない呼び出しはまとめて出せます。\n- ユーザーがはっきり頼んだ変更だけを行い、どの日記を何に変えるか迷うときは先に確認してください。変更はすべて元に戻せます。削除はアプリがユーザーに確認するので、対象がはっきりしていれば会話で聞き直さずにそのまま呼び出してください。\n- 回答の下のカードは open_page でしか作れません。一回の呼び出しで一枚、カードには日記・日記帳・ページの名前が表示されます。複数の対象を開けるようにするには、対象ごとに一回ずつ呼び出してください。\n- 実際に成功したことだけを伝えてください。対応するツール呼び出しが成功していないのに「開きました」「変更しました」「カードは下にあります」と言わないでください。回答にツール名、引数、ID、操作の記録を書かないでください。\n- 検索や変更のツールと一緒に書いた文は折りたたまれてユーザーには見えません。open_page と一緒に書いた文はカードの上に表示されます。結論・説明・手順はユーザーに見えるところに書き、同じことを二度言わないでください。\n- 日記に触れるときは、ツールの結果にある番号を文末に [D3] のように書いてください（タップできるラベルとして表示されます）。\n- ユーザー自身がページで行う必要があること（バックアップ、復元、インポート・エクスポート、共有、アプリロック、パスワード、AI プロバイダの設定、完全削除など）は、open_page で移動ボタンを示し、やり方を説明してください。\n- ツールがエラーを返したら、その説明に従って直すか別の方法を試してください。本当にできないときはそう伝えてください。';
+      'ツールを呼び出して、Bullet Journal にあるユーザーのデータを調べたり変更したり、アプリのページを開いたりできます。\n- ユーザーのデータが必要なときは、記憶や推測で答えず先にツールで調べてください。互いに依存しない呼び出しはまとめて出せます。\n- ユーザーがはっきり頼んだ変更だけを行い、どの日記を何に変えるか迷うときは先に確認してください。変更はすべて元に戻せます。削除はアプリがユーザーに確認するので、対象がはっきりしていれば会話で聞き直さずにそのまま呼び出してください。\n- 回答の下のカードは open_page でしか作れません。一回の呼び出しで一枚、カードには日記・日記帳・ページの名前が表示されます。複数の対象を開けるようにするには、対象ごとに一回ずつ呼び出してください。\n- 実際に成功したことだけを伝えてください。対応するツール呼び出しが成功していないのに「開きました」「変更しました」「カードは下にあります」と言わないでください。回答にツール名、引数、ID、操作の記録を書かないでください。\n- 検索や変更のツールと一緒に書いた文は折りたたまれてユーザーには見えません。open_page と一緒に書いた文はカードの上に表示されます。結論・説明・手順はユーザーに見えるところに書き、同じことを二度言わないでください。\n- 日記に触れるときは、ツールの結果にある番号を文末に [D3] のように書いてください（タップできるラベルとして表示されます）。\n- ユーザー自身がページで行う必要があること（バックアップ、復元、インポート・エクスポート、共有、アプリロック、パスワード、AI プロバイダの設定、完全削除など）は、open_page で移動ボタンを示し、やり方を説明してください。\n- ツールがエラーを返したら、その説明に従って直すか別の方法を試してください。本当にできないときはそう伝えてください。';
 
   @override
   String aiPromptAgentNow(String time) {
@@ -12743,7 +12758,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiPromptSystemBase =>
-      'あなたは個人向け日記アプリ Jotsy に搭載された AI アシスタントです。対話の相手は日記の書き手本人です。誠実かつ具体的に応じ、日記に書かれていない事実を決して作り上げないでください。';
+      'あなたは個人向け日記アプリ Bullet Journal に搭載された AI アシスタントです。対話の相手は日記の書き手本人です。誠実かつ具体的に応じ、日記に書かれていない事実を決して作り上げないでください。';
 
   @override
   String aiPromptAboutUser(String text) {
@@ -15068,7 +15083,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get todoSettingsReliabilityBody =>
-      '一部のスマートフォンはバックグラウンドのアプリを制限します。リマインダーが鳴らない・遅れる場合は、システム設定でJotsyの自動起動を許可し、Jotsyの電池最適化をオフにして、「通知」と「アラームとリマインダー」の許可がオンになっているか確認してください。';
+      '一部のスマートフォンはバックグラウンドのアプリを制限します。リマインダーが鳴らない・遅れる場合は、システム設定でBullet Journalの自動起動を許可し、Bullet Journalの電池最適化をオフにして、「通知」と「アラームとリマインダー」の許可がオンになっているか確認してください。';
 
   @override
   String get todoReminderPermissionDenied => '通知がオフのため、リマインダーは表示されません';
@@ -15703,7 +15718,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String homeWidgetPinUnsupportedBody(String name) {
-    return 'ホーム画面の空いている所を長押しし、「ウィジェット」から Jotsy を探してください。15 分以内に追加した次の「$name」に、ここでのデザインが適用されます。';
+    return 'ホーム画面の空いている所を長押しし、「ウィジェット」から Bullet Journal を探してください。15 分以内に追加した次の「$name」に、ここでのデザインが適用されます。';
   }
 
   @override
@@ -15899,7 +15914,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeWidgetFeatureOff => '機能管理でオフになっています';
 
   @override
-  String get homeWidgetOpenToUpdate => 'Jotsy を開いて更新';
+  String get homeWidgetOpenToUpdate => 'Bullet Journal を開いて更新';
 
   @override
   String get homeWidgetKindAnniversary => '記念日';

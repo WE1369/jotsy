@@ -4,7 +4,7 @@ title: 桌面端（Windows 与 Linux）
 summary: 电脑版的安装与数据位置、宽窗口双栏、快捷键、右键菜单，以及和手机版不同的地方
 features: []
 platforms: [windows, linux]
-destinations: [tab_diaries, search, app_update]
+destinations: [tab_diaries, search]
 keywords: [电脑版, 桌面版, 电脑, Windows, Linux, 安装, 卸载, 便携版, install.sh, 数据目录, 数据在哪, 快捷键, 键盘, 鼠标, 右键菜单, 双栏, 宽窗口, 侧边栏, 拖放, 另存为, 多选, Ctrl, 提醒]
 ---
 Jotsy 有 Windows 与 Linux 桌面版，界面和手机版是同一套，只是按窗口宽度换成更适合电脑的布局，并加上键盘与鼠标操作。
@@ -45,4 +45,3 @@ Jotsy 有 Windows 与 Linux 桌面版，界面和手机版是同一套，只是�
 
 ## 启动、关闭与更新
 - 重复启动会唤起已经打开的窗口，正在编辑的内容保留。关闭窗口前会先保存日记、草稿和发布面板的改动，保存失败时提示并保留窗口。
-- 有新版本时同样会提示，点 **前往下载** 在浏览器里下载新安装包（Windows 为安装程序，Linux 为压缩包），覆盖安装即可，日记数据会保留，见《更新与支持》。

@@ -1,6 +1,6 @@
 {
   "@@locale": "zh",
-  "appTitle": "Jotsy",
+  "appTitle": "Bullet Journal",
   "@appTitle": {
     "description": "Auto-generated metadata for appTitle."
   },
@@ -350,7 +350,7 @@
   "@aboutCopied": {
     "description": "Auto-generated metadata for aboutCopied."
   },
-  "aboutPageSlogan": "喧嚣世界里，只属于你的安静角落。",
+  "aboutPageSlogan": "基于 Jotsy 开发的子弹笔记应用。",
   "@aboutPageSlogan": {
     "description": "About 页面头部 Slogan。"
   },
@@ -1703,7 +1703,7 @@
   "@autoT0153": {
     "description": "Auto-generated metadata for autoT0153."
   },
-  "autoT0154": "还没有日记",
+  "autoT0154": "点「＋」写下第一篇每日速记。",
   "@autoT0154": {
     "description": "Auto-generated metadata for autoT0154."
   },
@@ -2403,7 +2403,7 @@
   "@diaryMediaRecordVideo": {
     "description": "Editor toolbar video menu item and slash command: record a video with the system camera and insert it."
   },
-  "diaryMediaCameraPermissionDenied": "没有相机权限，请在系统设置里允许 Jotsy 使用相机",
+  "diaryMediaCameraPermissionDenied": "没有相机权限，请在系统设置里允许 Bullet Journal 使用相机",
   "@diaryMediaCameraPermissionDenied": {
     "description": "Shown when taking a photo or video fails because camera permission was denied."
   },
@@ -7785,7 +7785,7 @@
   "@diaryDraftPickerNewBlank": {
     "description": "草稿选择面板：不续写草稿，新建一篇空白日记（草稿保留在草稿箱）。"
   },
-  "diarySearchPreviewHint": "在 Jotsy 中搜索",
+  "diarySearchPreviewHint": "在 Bullet Journal 中搜索",
   "@diarySearchPreviewHint": {
     "description": "首页顶栏搜索条的提示文字。"
   },
@@ -7833,6 +7833,26 @@
         "type": "int"
       }
     }
+  },
+  "bulletJournalDailyLog": "每日速记",
+  "@bulletJournalDailyLog": {
+    "description": "Name of the bullet journal daily log template."
+  },
+  "bulletJournalDescription": "按天记录任务、事件和笔记。",
+  "@bulletJournalDescription": {
+    "description": "Description of the daily log template."
+  },
+  "bulletJournalTasks": "任务：",
+  "@bulletJournalTasks": {
+    "description": "Task section in a daily log."
+  },
+  "bulletJournalEvents": "事件：",
+  "@bulletJournalEvents": {
+    "description": "Event section in a daily log."
+  },
+  "bulletJournalNotes": "笔记：",
+  "@bulletJournalNotes": {
+    "description": "Note section in a daily log."
   },
   "diaryTemplateDailyName": "每日记录",
   "@diaryTemplateDailyName": {
@@ -14248,7 +14268,7 @@
   "@lanSyncScanDeniedTitle": {
     "description": "Scan page title when camera permission was denied."
   },
-  "lanSyncScanDeniedBody": "扫码连接要用相机读取另一台设备上的二维码。请在系统设置里允许 Jotsy 使用相机，或改用手动输入地址。",
+  "lanSyncScanDeniedBody": "扫码连接要用相机读取另一台设备上的二维码。请在系统设置里允许 Bullet Journal 使用相机，或改用手动输入地址。",
   "@lanSyncScanDeniedBody": {
     "description": "Scan page explanation when camera permission was denied."
   },
@@ -16605,7 +16625,7 @@
   "@aiOptionAgentStepsSubtitle": {
     "description": "最多步数的说明。"
   },
-  "aiPromptAgentSystem": "你可以调用工具查询和修改用户在 Jotsy 里的数据、打开应用里的页面。\n- 需要用户的数据时先用工具去查，不要凭记忆或猜测回答；互不依赖的调用可以一次发出多个。\n- 只做用户明确要求的改动，拿不准改哪篇、改成什么时先问。改动都可以撤销；删除类工具由应用弹窗请用户确认，目标明确时直接调用，不必先在对话里再问一遍。\n- 回答下方的卡片只能由 open_page 生成，一次调用一张，卡片上写着那篇日记、那个日记本或页面的名字；要让用户点进几个目标，就给每个各调用一次。\n- 只说已经成功做到的事：没有成功调用对应的工具，就不要说“已打开”“已改好”或“卡片在下方”。不要在回答里写工具名、参数、id 或操作记录。\n- 和查询、修改类工具一起写的话会被折叠起来，用户看不到；和 open_page 一起写的话显示在卡片上方。结论、说明与操作步骤写在用户看得到的地方，同样的话不要说两遍。\n- 提到某篇日记时在句末写上工具结果里它的编号，如 [D3]（显示为可点开的小标签）。\n- 用户需要自己在页面里完成的事（备份、恢复、导入导出、分享、应用锁、密码、AI 服务商设置、彻底删除等），用 open_page 给出前往按钮并说明怎么做。\n- 工具报错时按错误说明改正或换个办法；确实做不到就直说。",
+  "aiPromptAgentSystem": "你可以调用工具查询和修改用户在 Bullet Journal 里的数据、打开应用里的页面。\n- 需要用户的数据时先用工具去查，不要凭记忆或猜测回答；互不依赖的调用可以一次发出多个。\n- 只做用户明确要求的改动，拿不准改哪篇、改成什么时先问。改动都可以撤销；删除类工具由应用弹窗请用户确认，目标明确时直接调用，不必先在对话里再问一遍。\n- 回答下方的卡片只能由 open_page 生成，一次调用一张，卡片上写着那篇日记、那个日记本或页面的名字；要让用户点进几个目标，就给每个各调用一次。\n- 只说已经成功做到的事：没有成功调用对应的工具，就不要说“已打开”“已改好”或“卡片在下方”。不要在回答里写工具名、参数、id 或操作记录。\n- 和查询、修改类工具一起写的话会被折叠起来，用户看不到；和 open_page 一起写的话显示在卡片上方。结论、说明与操作步骤写在用户看得到的地方，同样的话不要说两遍。\n- 提到某篇日记时在句末写上工具结果里它的编号，如 [D3]（显示为可点开的小标签）。\n- 用户需要自己在页面里完成的事（备份、恢复、导入导出、分享、应用锁、密码、AI 服务商设置、彻底删除等），用 open_page 给出前往按钮并说明怎么做。\n- 工具报错时按错误说明改正或换个办法；确实做不到就直说。",
   "@aiPromptAgentSystem": {
     "description": "智能体的系统提示词（发给模型；日文、俄文版只为键集合一致）。"
   },
@@ -17347,7 +17367,7 @@
   "@aiPrivacyClearRecordsDone": {
     "description": "清除 AI 记录后的提示。"
   },
-  "aiPromptSystemBase": "你是日记应用 Jotsy 里的 AI 助手，和你对话的是日记的作者本人。真诚、具体，不编造日记里没有的事实。",
+  "aiPromptSystemBase": "你是日记应用 Bullet Journal 里的 AI 助手，和你对话的是日记的作者本人。真诚、具体，不编造日记里没有的事实。",
   "@aiPromptSystemBase": {
     "description": "发给模型的基础系统提示词。"
   },
@@ -19461,7 +19481,7 @@
   "@todoSettingsDesktopNote": {"description": "待办设置提醒分组的说明（桌面）。"},
   "todoSettingsReliability": "提醒不准时？",
   "@todoSettingsReliability": {"description": "待办设置：提醒不准时的说明入口。"},
-  "todoSettingsReliabilityBody": "部分手机系统会限制后台应用。如果提醒经常不响或延迟，请在系统设置里允许 Jotsy 自启动、关闭对 Jotsy 的电池优化，并确认“通知”和“闹钟和提醒”权限已开启。",
+  "todoSettingsReliabilityBody": "部分手机系统会限制后台应用。如果提醒经常不响或延迟，请在系统设置里允许 Bullet Journal 自启动、关闭对 Bullet Journal 的电池优化，并确认“通知”和“闹钟和提醒”权限已开启。",
   "@todoSettingsReliabilityBody": {"description": "“提醒不准时？”面板的正文。"},
   "todoReminderPermissionDenied": "通知权限未开启，提醒不会弹出",
   "@todoReminderPermissionDenied": {"description": "加了提醒但系统不允许通知时的提示。"},
@@ -20093,7 +20113,7 @@
   "@homeWidgetPinUnsupportedTitle": {
     "description": "桌面不支持从应用添加时的对话框标题。"
   },
-  "homeWidgetPinUnsupportedBody": "长按桌面空白处，打开“小组件”，找到 Jotsy。15 分钟内添加的下一个“{name}”会套用你在这里的设计。",
+  "homeWidgetPinUnsupportedBody": "长按桌面空白处，打开“小组件”，找到 Bullet Journal。15 分钟内添加的下一个“{name}”会套用你在这里的设计。",
   "@homeWidgetPinUnsupportedBody": {
     "description": "桌面不支持从应用添加时的说明。",
     "placeholders": {
@@ -20365,7 +20385,7 @@
   "@homeWidgetFeatureOff": {
     "description": "所需功能关闭时小组件上的占位文字。"
   },
-  "homeWidgetOpenToUpdate": "打开 Jotsy 以更新",
+  "homeWidgetOpenToUpdate": "打开 Bullet Journal 以更新",
   "@homeWidgetOpenToUpdate": {
     "description": "小组件数据过期时的占位文字。"
   },

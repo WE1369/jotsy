@@ -287,6 +287,11 @@ void main() {
       of: find.byType(DiaryTemplatesSettingsGroup),
       matching: find.text(text),
     );
+    expect(summary(h.l10n.bulletJournalDailyLog), findsOneWidget);
+    await h.settings.setDiaryTemplatePrefsRaw(
+      DiaryTemplatePrefs.defaults.withAuto(null).encode(),
+    );
+    await tester.pumpAndSettle();
     expect(summary(h.l10n.diaryTemplatesAutoApplyNone), findsOneWidget);
 
     const rule = DiaryTemplateAutoRule(
@@ -294,7 +299,7 @@ void main() {
       endMinute: 600,
       templateId: 'builtin.daily',
     );
-    final rulesOnly = DiaryTemplatePrefs.defaults.withAutoRules([
+    final rulesOnly = const DiaryTemplatePrefs().withAutoRules([
       rule,
       rule.copyWith(startMinute: 1320, endMinute: 120),
     ]);

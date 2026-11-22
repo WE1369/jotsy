@@ -25,7 +25,10 @@ class DiaryTemplatePrefs {
     this.autoRules = const <DiaryTemplateAutoRule>[],
   });
 
-  static const DiaryTemplatePrefs defaults = DiaryTemplatePrefs();
+  // 仅首次使用默认打开每日速记。已有设置和明确选过的空白页按原值读取。
+  static const DiaryTemplatePrefs defaults = DiaryTemplatePrefs(
+    autoTemplateId: '${builtInDiaryTemplateIdPrefix}bulletJournal',
+  );
   static const int maxRecent = 6;
   static const int maxAutoRules = 12;
 

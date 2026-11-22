@@ -10,6 +10,12 @@ void main() {
     expect(DiaryTemplatePrefs.decode('[]'), DiaryTemplatePrefs.defaults);
   });
 
+  test('an explicit blank default survives saving and restoring', () {
+    final blank = DiaryTemplatePrefs.defaults.withAuto(null);
+    expect(blank.encode(), isNotNull);
+    expect(DiaryTemplatePrefs.decode(blank.encode()).autoTemplateId, isNull);
+  });
+
   test('round-trips every field', () {
     final prefs = DiaryTemplatePrefs.defaults
         .withStrip(false)

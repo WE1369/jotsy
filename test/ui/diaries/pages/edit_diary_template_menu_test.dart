@@ -70,7 +70,7 @@ void main() {
     DiaryDraftsHarness? harness,
     String? draftId,
     String? diaryId,
-    String? prefsRaw,
+    String? prefsRaw = '{"v":1}',
   }) async {
     final h = harness ?? await DiaryDraftsHarness.create(tester);
     if (prefsRaw != null) await h.settings.setDiaryTemplatePrefsRaw(prefsRaw);

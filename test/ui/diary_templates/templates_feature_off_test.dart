@@ -61,6 +61,7 @@ void main() {
       tester,
     ) async {
       final h = await harness(tester);
+      await h.settings.setDiaryTemplatePrefsRaw('{"v":1}');
       await openBlankEditor(h);
 
       expect(find.byType(DiaryTemplateStrip), findsOneWidget);

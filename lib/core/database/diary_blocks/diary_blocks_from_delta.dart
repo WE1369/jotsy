@@ -1,3 +1,4 @@
+import 'diary_list_style.dart';
 import '../code_block_codec.dart';
 import 'diary_blocks_embed.dart';
 import 'diary_blocks_builder.dart';
@@ -179,6 +180,10 @@ Map<String, Object?> _textBlock(
     data[kDiaryBlockLevelKey] = header.toInt().clamp(1, 6);
   } else if (list == 'bullet') {
     type = kDiaryBlockBulletedList;
+    final style = DiaryBulletListStyle.fromId(
+      lineAttributes[kDiaryListStyleKey],
+    );
+    if (style != null) data[kDiaryListStyleKey] = style.id;
   } else if (list == 'ordered') {
     type = kDiaryBlockNumberedList;
   } else if (list == 'checked' || list == 'unchecked') {

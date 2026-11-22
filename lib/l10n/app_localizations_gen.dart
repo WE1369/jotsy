@@ -105,7 +105,7 @@ abstract class AppLocalizations {
   /// Auto-generated metadata for appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Jotsy'**
+  /// **'Bullet Journal'**
   String get appTitle;
 
   /// Auto-generated metadata for navDiaries.
@@ -555,7 +555,7 @@ abstract class AppLocalizations {
   /// Slogan shown in About page header.
   ///
   /// In en, this message translates to:
-  /// **'A quiet corner that belongs only to you in a noisy world.'**
+  /// **'A bullet journal based on Jotsy.'**
   String get aboutPageSlogan;
 
   /// Action title to open project repository.
@@ -2259,7 +2259,7 @@ abstract class AppLocalizations {
   /// Auto-generated metadata for autoT0154.
   ///
   /// In en, this message translates to:
-  /// **'No diaries yet'**
+  /// **'Tap + to start your first daily log.'**
   String get autoT0154;
 
   /// Auto-generated metadata for autoT0156.
@@ -3183,7 +3183,7 @@ abstract class AppLocalizations {
   /// Shown when taking a photo or video fails because camera permission was denied.
   ///
   /// In en, this message translates to:
-  /// **'Camera access is off. Allow Jotsy to use the camera in system settings.'**
+  /// **'Camera access is off. Allow Bullet Journal to use the camera in system settings.'**
   String get diaryMediaCameraPermissionDenied;
 
   /// Shown when taking a photo or video fails because the device has no camera or camera app.
@@ -10095,7 +10095,7 @@ abstract class AppLocalizations {
   /// Hint text of the search pill in the home header.
   ///
   /// In en, this message translates to:
-  /// **'Search in Jotsy'**
+  /// **'Search in Bullet Journal'**
   String get diarySearchPreviewHint;
 
   /// Bullet in the replace-everything warning: user-made diary templates that will be deleted.
@@ -10127,6 +10127,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Also replaces the name, cover, chapters and other settings of 1 existing notebook} other{Also replaces the name, cover, chapters and other settings of {count} existing notebooks}}'**
   String backupImportModeOverwriteNotebooksExtra(int count);
+
+  /// Name of the bullet journal daily log template.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily log'**
+  String get bulletJournalDailyLog;
+
+  /// Description of the daily log template.
+  ///
+  /// In en, this message translates to:
+  /// **'Log tasks, events, and notes for one day.'**
+  String get bulletJournalDescription;
+
+  /// Task section in a daily log.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks:'**
+  String get bulletJournalTasks;
+
+  /// Event section in a daily log.
+  ///
+  /// In en, this message translates to:
+  /// **'Events:'**
+  String get bulletJournalEvents;
+
+  /// Note section in a daily log.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes:'**
+  String get bulletJournalNotes;
 
   /// Name of the built-in “Daily journal” diary template.
   ///
@@ -18831,7 +18861,7 @@ abstract class AppLocalizations {
   /// Scan page explanation when camera permission was denied.
   ///
   /// In en, this message translates to:
-  /// **'Scanning uses the camera to read the QR code on the other device. Allow Jotsy to use the camera in system settings, or enter the address instead.'**
+  /// **'Scanning uses the camera to read the QR code on the other device. Allow Bullet Journal to use the camera in system settings, or enter the address instead.'**
   String get lanSyncScanDeniedBody;
 
   /// Button opening the app's system settings page.
@@ -21633,7 +21663,7 @@ abstract class AppLocalizations {
   /// System prompt for the assistant with tools (sent to the model; ja/ru only keep the key set complete).
   ///
   /// In en, this message translates to:
-  /// **'You can call tools to read and change the user\'s data in Jotsy and to open pages of the app.\n- When you need the user\'s data, look it up with tools first; don\'t answer from memory or guesses. Calls that don\'t depend on each other can go out together.\n- Only make the changes the user asked for; if unsure which entry or what to change, ask first. Changes can be undone; for deletions the app asks the user to confirm, so when the target is clear just call the tool instead of asking again in the chat.\n- Cards under your reply come only from open_page: one call makes one card, titled with the entry, notebook or page name. To let the user open several targets, call it once for each.\n- Only claim what you actually did: unless the matching tool call succeeded, don\'t say something is opened, changed or that a card is below. Don\'t write tool names, arguments, ids or logs of your actions in the reply.\n- Text written alongside lookup or change calls is collapsed and the user doesn\'t see it; text written alongside open_page shows above the cards. Put the conclusion, explanations and steps where the user sees them, and don\'t say the same thing twice.\n- When you mention an entry, end the sentence with its number from the tool results, like [D3] (shown as a tappable chip).\n- For things the user must do on a page themselves (backup, restore, import/export, sharing, app lock, passwords, AI provider settings, permanent deletion, etc.), give an open_page button and explain how.\n- If a tool returns an error, fix the call as it says or try another way; if it really can\'t be done, say so.'**
+  /// **'You can call tools to read and change the user\'s data in Bullet Journal and to open pages of the app.\n- When you need the user\'s data, look it up with tools first; don\'t answer from memory or guesses. Calls that don\'t depend on each other can go out together.\n- Only make the changes the user asked for; if unsure which entry or what to change, ask first. Changes can be undone; for deletions the app asks the user to confirm, so when the target is clear just call the tool instead of asking again in the chat.\n- Cards under your reply come only from open_page: one call makes one card, titled with the entry, notebook or page name. To let the user open several targets, call it once for each.\n- Only claim what you actually did: unless the matching tool call succeeded, don\'t say something is opened, changed or that a card is below. Don\'t write tool names, arguments, ids or logs of your actions in the reply.\n- Text written alongside lookup or change calls is collapsed and the user doesn\'t see it; text written alongside open_page shows above the cards. Put the conclusion, explanations and steps where the user sees them, and don\'t say the same thing twice.\n- When you mention an entry, end the sentence with its number from the tool results, like [D3] (shown as a tappable chip).\n- For things the user must do on a page themselves (backup, restore, import/export, sharing, app lock, passwords, AI provider settings, permanent deletion, etc.), give an open_page button and explain how.\n- If a tool returns an error, fix the call as it says or try another way; if it really can\'t be done, say so.'**
   String get aiPromptAgentSystem;
 
   /// Assistant prompt: the current time.
@@ -22617,7 +22647,7 @@ abstract class AppLocalizations {
   /// Base system prompt sent to the model.
   ///
   /// In en, this message translates to:
-  /// **'You are the AI assistant inside Jotsy, a personal diary app. The person you talk to is the author of the diary. Be sincere and specific, and never invent facts that are not in the diary.'**
+  /// **'You are the AI assistant inside Bullet Journal, a personal diary app. The person you talk to is the author of the diary. Be sincere and specific, and never invent facts that are not in the diary.'**
   String get aiPromptSystemBase;
 
   /// Prompt line carrying the user's about-me text.
@@ -26605,7 +26635,7 @@ abstract class AppLocalizations {
   /// Body of the late-or-missing reminders tips sheet.
   ///
   /// In en, this message translates to:
-  /// **'Some phone systems restrict apps in the background. If reminders often don\'t ring or arrive late, allow Jotsy to auto-start, turn off battery optimization for Jotsy, and make sure the Notifications and Alarms & reminders permissions are on in system settings.'**
+  /// **'Some phone systems restrict apps in the background. If reminders often don\'t ring or arrive late, allow Bullet Journal to auto-start, turn off battery optimization for Bullet Journal, and make sure the Notifications and Alarms & reminders permissions are on in system settings.'**
   String get todoSettingsReliabilityBody;
 
   /// Shown when a reminder was added but the system doesn't allow notifications.
@@ -27517,7 +27547,7 @@ abstract class AppLocalizations {
   /// Dialog body when the launcher cannot add widgets from apps.
   ///
   /// In en, this message translates to:
-  /// **'Long-press an empty spot on your home screen, open Widgets and find Jotsy. The next “{name}” you add within 15 minutes uses the design you made here.'**
+  /// **'Long-press an empty spot on your home screen, open Widgets and find Bullet Journal. The next “{name}” you add within 15 minutes uses the design you made here.'**
   String homeWidgetPinUnsupportedBody(String name);
 
   /// Widget studio tab: content options.
@@ -27895,7 +27925,7 @@ abstract class AppLocalizations {
   /// Widget placeholder when its data is out of date.
   ///
   /// In en, this message translates to:
-  /// **'Open Jotsy to update'**
+  /// **'Open Bullet Journal to update'**
   String get homeWidgetOpenToUpdate;
 
   /// Widget kind name: anniversaries and countdowns.

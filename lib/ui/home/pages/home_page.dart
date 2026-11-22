@@ -44,7 +44,6 @@ import 'package:node_diary/ui/notebooks/providers/home_notebook_scope_provider.d
 import 'package:node_diary/ui/home/widgets/keep_alive_page.dart';
 import 'package:node_diary/ui/lan_sync/controllers/lan_sync_auto_sync_notices.dart';
 import 'package:node_diary/ui/lan_sync/providers/lan_sync_providers.dart';
-import 'package:node_diary/ui/settings/controllers/app_update_auto_check.dart';
 import 'package:node_diary/ui/settings/controllers/cloud_backup_auto_scheduler.dart';
 import 'package:node_diary/ui/settings/providers/app_features_provider.dart';
 import 'package:node_diary/ui/settings/pages/settings_page.dart';
@@ -124,9 +123,6 @@ class _HomePageState extends ConsumerState<HomePage> {
   static const double _fabLiftOffsetWhenHintVisible = 60;
   // FAB 与提示上沿之间保留的间隙。
   static const double _fabGapAboveHint = 6;
-
-  /// 冷启动与回到前台时自动检查更新（时机与间隔见 [AppUpdateAutoChecker]）。
-  late final AppUpdateAutoChecker _updateAutoChecker;
 
   /// 网盘自动备份：冷启动、切到后台与前台定时检查（见
   /// [CloudBackupAutoScheduler]），全程静默。
@@ -312,11 +308,6 @@ class _HomePageState extends ConsumerState<HomePage> {
       map: (double page) => _pageOrder.barPosition(page),
     );
     widget.homeHintVisibleListenable.addListener(_handleHomeHintVisibility);
-    _updateAutoChecker = AppUpdateAutoChecker(() async {
-      if (mounted) {
-        await runAutoUpdateCheck(context, ref);
-      }
-    })..start();
     _cloudAutoBackup = CloudBackupAutoScheduler(() => runCloudAutoBackups(ref))
       ..start();
     if (AppPlatform.supportsLanSync) {
@@ -395,7 +386,6 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   void dispose() {
     _aiReturnHint.cancel();
-    _updateAutoChecker.dispose();
     _cloudAutoBackup.dispose();
     _lanSyncNotices?.dispose();
     widget.homeHintVisibleListenable.removeListener(_handleHomeHintVisibility);

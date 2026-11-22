@@ -1,3 +1,27 @@
+# Bullet Journal
+
+基于 [CikeSeven/Jotsy v1.1.0](https://github.com/CikeSeven/Jotsy/tree/3b50c512dfcf6640b5e8a2b3ba25be21296ccea9) 的 Android 子弹笔记应用。本分支于 2026-11-23 增加每日速记和独立应用标识。版本 0.1.0，包名 `app.bulletjournal.mobile`，可与 Jotsy 同时安装。项目沿用 [GPLv3](LICENSE)。
+
+## 开始记录
+
+1. 在 Android 7.0 或更高版本的 ARM64 手机上打开 `Bullet-Journal-0.1.0-arm64.apk` 并安装。
+2. 点首页「＋」打开当日速记。任务行支持勾选，事件用空心圆，笔记用短横线。每项写一行，按回车可继续同类记录。
+3. 发表后可以从首页或日历重新打开。选中其他日期再新建，即可补写当天的记录。默认模板可以在模板设置中更换，也可以选择空白页。
+
+## 从源码构建
+
+使用仓库 `.github/actions/setup-flutter/action.yml` 指定的 Flutter 和 JDK 17 或 21，配置 Android SDK。准备自己的 Android 签名密钥，在本机创建 `android/key.properties`，填写 `storeFile`（密钥文件绝对路径）、`storePassword`、`keyAlias`、`keyPassword`。后续覆盖升级需要同一签名。
+
+```sh
+flutter pub get --enforce-lockfile
+flutter build apk --release --target-platform android-arm64
+```
+
+安装包位于 `build/app/outputs/flutter-apk/app-release.apk`。下方为所用上游版本的项目说明，其发布链接指向 Jotsy。
+
+<details>
+<summary>Jotsy v1.1.0 原项目说明</summary>
+
 <div align="center">
 
 <img src="assets/app_icon/mingcute_icon.png" width="96" alt="Jotsy 图标"/>
@@ -247,3 +271,5 @@ Jotsy 免费开源，没有广告。如果它对你有帮助，欢迎扫码打�
 Jotsy 以 [GPL-3.0](LICENSE) 协议开源。
 
 <sub>截图中的日记、照片和地点均为演示数据。</sub>
+
+</details>

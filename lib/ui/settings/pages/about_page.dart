@@ -22,7 +22,6 @@ import 'package:node_diary/ui/app_surface/widgets/app_page_background.dart';
 class AboutPage extends ConsumerStatefulWidget {
   const AboutPage({super.key});
 
-  static const String _appName = 'Jotsy';
   static const String _appIconAssetPath = 'assets/app_icon/mingcute_icon.png';
   static const String _repoUrl = 'https://github.com/CikeSeven/jotsy';
   static const String _issueUrl = 'https://github.com/CikeSeven/jotsy/issues';
@@ -167,7 +166,7 @@ class _AboutPageState extends ConsumerState<AboutPage> {
                                       ),
                                       const SizedBox(height: 16),
                                       Text(
-                                        AboutPage._appName,
+                                        l10n.appTitle,
                                         style: textTheme.headlineSmall
                                             ?.copyWith(
                                               fontWeight: FontWeight.w700,
@@ -200,8 +199,6 @@ class _AboutPageState extends ConsumerState<AboutPage> {
                               padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
                               child: Column(
                                 children: <Widget>[
-                                  const AboutCheckUpdateTile(),
-                                  const Divider(height: 1),
                                   AboutActionTile(
                                     icon: FontAwesomeIcons.clockRotateLeft,
                                     title: l10n.aboutChangelog,
@@ -275,7 +272,7 @@ class _AboutPageState extends ConsumerState<AboutPage> {
                                     onTap: () {
                                       showLicensePage(
                                         context: context,
-                                        applicationName: AboutPage._appName,
+                                        applicationName: l10n.appTitle,
                                         applicationVersion: appVersion,
                                       );
                                     },

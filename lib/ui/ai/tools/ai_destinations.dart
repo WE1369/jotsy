@@ -42,7 +42,6 @@ import '../../settings/pages/about_page.dart';
 import '../../settings/providers/app_features_provider.dart';
 import '../../settings/pages/app_features_page.dart';
 import '../../settings/pages/app_surface_page.dart';
-import '../../settings/pages/app_update_page.dart';
 import '../../settings/pages/appearance_page.dart';
 import '../../settings/pages/changelog_page.dart';
 import '../../settings/pages/cloud_backup_page.dart';
@@ -611,15 +610,6 @@ final List<AiDestination> aiDestinations = <AiDestination>[
     tint: AiTint.neutral,
     title: (l10n) => l10n.changelogTitle,
     open: _page(() => const ChangelogPage()),
-  ),
-  AiDestination(
-    'app_update',
-    kind: AiDestinationKind.page,
-    section: AiDestinationSection.settings,
-    icon: FontAwesomeIcons.circleArrowUp,
-    tint: AiTint.neutral,
-    title: (l10n) => l10n.appUpdateTitle,
-    open: _page(() => const AppUpdatePage()),
   ),
 ];
 

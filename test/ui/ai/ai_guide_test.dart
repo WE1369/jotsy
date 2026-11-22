@@ -71,7 +71,6 @@ void main() {
     'ai_settings',
     'about',
     'changelog',
-    'app_update',
   };
 
   group('bundled articles', () {

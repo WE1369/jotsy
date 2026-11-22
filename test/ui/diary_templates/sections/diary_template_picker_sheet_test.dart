@@ -81,11 +81,7 @@ void main() {
     final (:h, :picked) = await openSheet(tester);
     final questions = diaryTemplateQuestions(h.l10n);
 
-    await tester.scrollUntilVisible(
-      tile('builtin.question'),
-      200,
-      scrollable: find.byType(Scrollable).last,
-    );
+    await search(tester, h.l10n.diaryTemplateQuestionName);
     await tester.tap(tile('builtin.question'));
     await tester.pumpAndSettle();
 

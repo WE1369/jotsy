@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Jotsy",
+  "appTitle": "Bullet Journal",
   "@appTitle": {
     "description": "Auto-generated metadata for appTitle."
   },
@@ -350,7 +350,7 @@
   "@aboutCopied": {
     "description": "Auto-generated metadata for aboutCopied."
   },
-  "aboutPageSlogan": "A quiet corner that belongs only to you in a noisy world.",
+  "aboutPageSlogan": "A bullet journal based on Jotsy.",
   "@aboutPageSlogan": {
     "description": "Slogan shown in About page header."
   },
@@ -1703,7 +1703,7 @@
   "@autoT0153": {
     "description": "Auto-generated metadata for autoT0153."
   },
-  "autoT0154": "No diaries yet",
+  "autoT0154": "Tap + to start your first daily log.",
   "@autoT0154": {
     "description": "Auto-generated metadata for autoT0154."
   },
@@ -2403,7 +2403,7 @@
   "@diaryMediaRecordVideo": {
     "description": "Editor toolbar video menu item and slash command: record a video with the system camera and insert it."
   },
-  "diaryMediaCameraPermissionDenied": "Camera access is off. Allow Jotsy to use the camera in system settings.",
+  "diaryMediaCameraPermissionDenied": "Camera access is off. Allow Bullet Journal to use the camera in system settings.",
   "@diaryMediaCameraPermissionDenied": {
     "description": "Shown when taking a photo or video fails because camera permission was denied."
   },
@@ -7785,7 +7785,7 @@
   "@diaryDraftPickerNewBlank": {
     "description": "Draft picker: start a blank entry instead (drafts stay in the drafts box)."
   },
-  "diarySearchPreviewHint": "Search in Jotsy",
+  "diarySearchPreviewHint": "Search in Bullet Journal",
   "@diarySearchPreviewHint": {
     "description": "Hint text of the search pill in the home header."
   },
@@ -7833,6 +7833,26 @@
         "type": "int"
       }
     }
+  },
+  "bulletJournalDailyLog": "Daily log",
+  "@bulletJournalDailyLog": {
+    "description": "Name of the bullet journal daily log template."
+  },
+  "bulletJournalDescription": "Log tasks, events, and notes for one day.",
+  "@bulletJournalDescription": {
+    "description": "Description of the daily log template."
+  },
+  "bulletJournalTasks": "Tasks:",
+  "@bulletJournalTasks": {
+    "description": "Task section in a daily log."
+  },
+  "bulletJournalEvents": "Events:",
+  "@bulletJournalEvents": {
+    "description": "Event section in a daily log."
+  },
+  "bulletJournalNotes": "Notes:",
+  "@bulletJournalNotes": {
+    "description": "Note section in a daily log."
   },
   "diaryTemplateDailyName": "Daily journal",
   "@diaryTemplateDailyName": {
@@ -14248,7 +14268,7 @@
   "@lanSyncScanDeniedTitle": {
     "description": "Scan page title when camera permission was denied."
   },
-  "lanSyncScanDeniedBody": "Scanning uses the camera to read the QR code on the other device. Allow Jotsy to use the camera in system settings, or enter the address instead.",
+  "lanSyncScanDeniedBody": "Scanning uses the camera to read the QR code on the other device. Allow Bullet Journal to use the camera in system settings, or enter the address instead.",
   "@lanSyncScanDeniedBody": {
     "description": "Scan page explanation when camera permission was denied."
   },
@@ -16605,7 +16625,7 @@
   "@aiOptionAgentStepsSubtitle": {
     "description": "Explanation of the max steps option."
   },
-  "aiPromptAgentSystem": "You can call tools to read and change the user's data in Jotsy and to open pages of the app.\n- When you need the user's data, look it up with tools first; don't answer from memory or guesses. Calls that don't depend on each other can go out together.\n- Only make the changes the user asked for; if unsure which entry or what to change, ask first. Changes can be undone; for deletions the app asks the user to confirm, so when the target is clear just call the tool instead of asking again in the chat.\n- Cards under your reply come only from open_page: one call makes one card, titled with the entry, notebook or page name. To let the user open several targets, call it once for each.\n- Only claim what you actually did: unless the matching tool call succeeded, don't say something is opened, changed or that a card is below. Don't write tool names, arguments, ids or logs of your actions in the reply.\n- Text written alongside lookup or change calls is collapsed and the user doesn't see it; text written alongside open_page shows above the cards. Put the conclusion, explanations and steps where the user sees them, and don't say the same thing twice.\n- When you mention an entry, end the sentence with its number from the tool results, like [D3] (shown as a tappable chip).\n- For things the user must do on a page themselves (backup, restore, import/export, sharing, app lock, passwords, AI provider settings, permanent deletion, etc.), give an open_page button and explain how.\n- If a tool returns an error, fix the call as it says or try another way; if it really can't be done, say so.",
+  "aiPromptAgentSystem": "You can call tools to read and change the user's data in Bullet Journal and to open pages of the app.\n- When you need the user's data, look it up with tools first; don't answer from memory or guesses. Calls that don't depend on each other can go out together.\n- Only make the changes the user asked for; if unsure which entry or what to change, ask first. Changes can be undone; for deletions the app asks the user to confirm, so when the target is clear just call the tool instead of asking again in the chat.\n- Cards under your reply come only from open_page: one call makes one card, titled with the entry, notebook or page name. To let the user open several targets, call it once for each.\n- Only claim what you actually did: unless the matching tool call succeeded, don't say something is opened, changed or that a card is below. Don't write tool names, arguments, ids or logs of your actions in the reply.\n- Text written alongside lookup or change calls is collapsed and the user doesn't see it; text written alongside open_page shows above the cards. Put the conclusion, explanations and steps where the user sees them, and don't say the same thing twice.\n- When you mention an entry, end the sentence with its number from the tool results, like [D3] (shown as a tappable chip).\n- For things the user must do on a page themselves (backup, restore, import/export, sharing, app lock, passwords, AI provider settings, permanent deletion, etc.), give an open_page button and explain how.\n- If a tool returns an error, fix the call as it says or try another way; if it really can't be done, say so.",
   "@aiPromptAgentSystem": {
     "description": "System prompt for the assistant with tools (sent to the model; ja/ru only keep the key set complete)."
   },
@@ -17347,7 +17367,7 @@
   "@aiPrivacyClearRecordsDone": {
     "description": "Snackbar after clearing AI records."
   },
-  "aiPromptSystemBase": "You are the AI assistant inside Jotsy, a personal diary app. The person you talk to is the author of the diary. Be sincere and specific, and never invent facts that are not in the diary.",
+  "aiPromptSystemBase": "You are the AI assistant inside Bullet Journal, a personal diary app. The person you talk to is the author of the diary. Be sincere and specific, and never invent facts that are not in the diary.",
   "@aiPromptSystemBase": {
     "description": "Base system prompt sent to the model."
   },
@@ -19461,7 +19481,7 @@
   "@todoSettingsDesktopNote": {"description": "Footer of the reminders group in to-do settings (desktop)."},
   "todoSettingsReliability": "Reminders late or missing?",
   "@todoSettingsReliability": {"description": "To-do settings: entry to tips about late or missing reminders."},
-  "todoSettingsReliabilityBody": "Some phone systems restrict apps in the background. If reminders often don't ring or arrive late, allow Jotsy to auto-start, turn off battery optimization for Jotsy, and make sure the Notifications and Alarms & reminders permissions are on in system settings.",
+  "todoSettingsReliabilityBody": "Some phone systems restrict apps in the background. If reminders often don't ring or arrive late, allow Bullet Journal to auto-start, turn off battery optimization for Bullet Journal, and make sure the Notifications and Alarms & reminders permissions are on in system settings.",
   "@todoSettingsReliabilityBody": {"description": "Body of the late-or-missing reminders tips sheet."},
   "todoReminderPermissionDenied": "Notifications are off, so reminders won't appear",
   "@todoReminderPermissionDenied": {"description": "Shown when a reminder was added but the system doesn't allow notifications."},
@@ -20093,7 +20113,7 @@
   "@homeWidgetPinUnsupportedTitle": {
     "description": "Dialog title when the launcher cannot add widgets from apps."
   },
-  "homeWidgetPinUnsupportedBody": "Long-press an empty spot on your home screen, open Widgets and find Jotsy. The next “{name}” you add within 15 minutes uses the design you made here.",
+  "homeWidgetPinUnsupportedBody": "Long-press an empty spot on your home screen, open Widgets and find Bullet Journal. The next “{name}” you add within 15 minutes uses the design you made here.",
   "@homeWidgetPinUnsupportedBody": {
     "description": "Dialog body when the launcher cannot add widgets from apps.",
     "placeholders": {
@@ -20365,7 +20385,7 @@
   "@homeWidgetFeatureOff": {
     "description": "Widget placeholder when its feature is turned off."
   },
-  "homeWidgetOpenToUpdate": "Open Jotsy to update",
+  "homeWidgetOpenToUpdate": "Open Bullet Journal to update",
   "@homeWidgetOpenToUpdate": {
     "description": "Widget placeholder when its data is out of date."
   },

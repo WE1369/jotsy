@@ -9,7 +9,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'Jotsy';
+  String get appTitle => 'Bullet Journal';
 
   @override
   String get navDiaries => '日记';
@@ -255,7 +255,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aboutCopied => '已复制到剪贴板';
 
   @override
-  String get aboutPageSlogan => '喧嚣世界里，只属于你的安静角落。';
+  String get aboutPageSlogan => '基于 Jotsy 开发的子弹笔记应用。';
 
   @override
   String get aboutOpenSourceRepo => '开源仓库';
@@ -1204,7 +1204,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get autoT0153 => '换个关键词再试试吧～';
 
   @override
-  String get autoT0154 => '还没有日记';
+  String get autoT0154 => '点「＋」写下第一篇每日速记。';
 
   @override
   String get autoT0156 => '封面加载失败';
@@ -1714,7 +1714,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get diaryMediaRecordVideo => '录像';
 
   @override
-  String get diaryMediaCameraPermissionDenied => '没有相机权限，请在系统设置里允许 Jotsy 使用相机';
+  String get diaryMediaCameraPermissionDenied =>
+      '没有相机权限，请在系统设置里允许 Bullet Journal 使用相机';
 
   @override
   String get diaryMediaCameraUnavailable => '没有找到可用的相机';
@@ -5506,7 +5507,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get diaryDraftPickerNewBlank => '新建空白';
 
   @override
-  String get diarySearchPreviewHint => '在 Jotsy 中搜索';
+  String get diarySearchPreviewHint => '在 Bullet Journal 中搜索';
 
   @override
   String backupOverwriteAllTemplates(int count) {
@@ -5532,6 +5533,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String backupImportModeOverwriteNotebooksExtra(int count) {
     return '同时替换本机已存在的 $count 个日记本的名称、封面与章节等设置';
   }
+
+  @override
+  String get bulletJournalDailyLog => '每日速记';
+
+  @override
+  String get bulletJournalDescription => '按天记录任务、事件和笔记。';
+
+  @override
+  String get bulletJournalTasks => '任务：';
+
+  @override
+  String get bulletJournalEvents => '事件：';
+
+  @override
+  String get bulletJournalNotes => '笔记：';
 
   @override
   String get diaryTemplateDailyName => '每日记录';
@@ -10320,7 +10336,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get lanSyncScanDeniedBody =>
-      '扫码连接要用相机读取另一台设备上的二维码。请在系统设置里允许 Jotsy 使用相机，或改用手动输入地址。';
+      '扫码连接要用相机读取另一台设备上的二维码。请在系统设置里允许 Bullet Journal 使用相机，或改用手动输入地址。';
 
   @override
   String get lanSyncScanOpenSettings => '去设置';
@@ -11937,7 +11953,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aiPromptAgentSystem =>
-      '你可以调用工具查询和修改用户在 Jotsy 里的数据、打开应用里的页面。\n- 需要用户的数据时先用工具去查，不要凭记忆或猜测回答；互不依赖的调用可以一次发出多个。\n- 只做用户明确要求的改动，拿不准改哪篇、改成什么时先问。改动都可以撤销；删除类工具由应用弹窗请用户确认，目标明确时直接调用，不必先在对话里再问一遍。\n- 回答下方的卡片只能由 open_page 生成，一次调用一张，卡片上写着那篇日记、那个日记本或页面的名字；要让用户点进几个目标，就给每个各调用一次。\n- 只说已经成功做到的事：没有成功调用对应的工具，就不要说“已打开”“已改好”或“卡片在下方”。不要在回答里写工具名、参数、id 或操作记录。\n- 和查询、修改类工具一起写的话会被折叠起来，用户看不到；和 open_page 一起写的话显示在卡片上方。结论、说明与操作步骤写在用户看得到的地方，同样的话不要说两遍。\n- 提到某篇日记时在句末写上工具结果里它的编号，如 [D3]（显示为可点开的小标签）。\n- 用户需要自己在页面里完成的事（备份、恢复、导入导出、分享、应用锁、密码、AI 服务商设置、彻底删除等），用 open_page 给出前往按钮并说明怎么做。\n- 工具报错时按错误说明改正或换个办法；确实做不到就直说。';
+      '你可以调用工具查询和修改用户在 Bullet Journal 里的数据、打开应用里的页面。\n- 需要用户的数据时先用工具去查，不要凭记忆或猜测回答；互不依赖的调用可以一次发出多个。\n- 只做用户明确要求的改动，拿不准改哪篇、改成什么时先问。改动都可以撤销；删除类工具由应用弹窗请用户确认，目标明确时直接调用，不必先在对话里再问一遍。\n- 回答下方的卡片只能由 open_page 生成，一次调用一张，卡片上写着那篇日记、那个日记本或页面的名字；要让用户点进几个目标，就给每个各调用一次。\n- 只说已经成功做到的事：没有成功调用对应的工具，就不要说“已打开”“已改好”或“卡片在下方”。不要在回答里写工具名、参数、id 或操作记录。\n- 和查询、修改类工具一起写的话会被折叠起来，用户看不到；和 open_page 一起写的话显示在卡片上方。结论、说明与操作步骤写在用户看得到的地方，同样的话不要说两遍。\n- 提到某篇日记时在句末写上工具结果里它的编号，如 [D3]（显示为可点开的小标签）。\n- 用户需要自己在页面里完成的事（备份、恢复、导入导出、分享、应用锁、密码、AI 服务商设置、彻底删除等），用 open_page 给出前往按钮并说明怎么做。\n- 工具报错时按错误说明改正或换个办法；确实做不到就直说。';
 
   @override
   String aiPromptAgentNow(String time) {
@@ -12509,7 +12525,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aiPromptSystemBase =>
-      '你是日记应用 Jotsy 里的 AI 助手，和你对话的是日记的作者本人。真诚、具体，不编造日记里没有的事实。';
+      '你是日记应用 Bullet Journal 里的 AI 助手，和你对话的是日记的作者本人。真诚、具体，不编造日记里没有的事实。';
 
   @override
   String aiPromptAboutUser(String text) {
@@ -14811,7 +14827,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get todoSettingsReliabilityBody =>
-      '部分手机系统会限制后台应用。如果提醒经常不响或延迟，请在系统设置里允许 Jotsy 自启动、关闭对 Jotsy 的电池优化，并确认“通知”和“闹钟和提醒”权限已开启。';
+      '部分手机系统会限制后台应用。如果提醒经常不响或延迟，请在系统设置里允许 Bullet Journal 自启动、关闭对 Bullet Journal 的电池优化，并确认“通知”和“闹钟和提醒”权限已开启。';
 
   @override
   String get todoReminderPermissionDenied => '通知权限未开启，提醒不会弹出';
@@ -15442,7 +15458,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String homeWidgetPinUnsupportedBody(String name) {
-    return '长按桌面空白处，打开“小组件”，找到 Jotsy。15 分钟内添加的下一个“$name”会套用你在这里的设计。';
+    return '长按桌面空白处，打开“小组件”，找到 Bullet Journal。15 分钟内添加的下一个“$name”会套用你在这里的设计。';
   }
 
   @override
@@ -15639,7 +15655,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeWidgetFeatureOff => '已在功能管理中关闭';
 
   @override
-  String get homeWidgetOpenToUpdate => '打开 Jotsy 以更新';
+  String get homeWidgetOpenToUpdate => '打开 Bullet Journal 以更新';
 
   @override
   String get homeWidgetKindAnniversary => '纪念日';

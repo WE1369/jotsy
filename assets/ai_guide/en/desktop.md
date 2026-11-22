@@ -4,7 +4,7 @@ title: Desktop on Windows and Linux
 summary: Install, data location, two-pane layout, shortcuts and right-click menus on computers, and what differs from the phone app
 features: []
 platforms: [windows, linux]
-destinations: [tab_diaries, search, app_update]
+destinations: [tab_diaries, search]
 keywords: [desktop, computer, PC, Windows, Linux, install, uninstall, portable, install.sh, data folder, where is my data, keyboard shortcuts, keyboard, mouse, right-click menu, context menu, two panes, wide window, navigation rail, drag and drop, save as, multi-select, Ctrl, reminders]
 ---
 Jotsy has desktop versions for Windows and Linux. They use the same interface as the phone app, with layouts that adapt to the window width and added keyboard and mouse controls.
@@ -45,4 +45,3 @@ Jotsy has desktop versions for Windows and Linux. They use the same interface as
 
 ## Starting, closing and updating
 - Launching Jotsy again brings the open window to the front and keeps what you were editing. Closing the window first saves changes to entries, drafts and the publish panel; if saving fails you're told and the window stays open.
-- New versions are announced on computers too. **Download** fetches the new package in your browser (the installer on Windows, an archive on Linux); install it over the old one and your diaries are kept. See "Updates and support".

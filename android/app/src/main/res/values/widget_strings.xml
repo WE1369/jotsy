@@ -7,7 +7,7 @@
     <string name="widget_quick_capture_description">Start an entry, a to-do or today\'s calendar in one tap.</string>
     <string name="widget_today_name">Today</string>
     <string name="widget_today_description">The date, lunar calendar and holidays, plus how today is going.</string>
-    <string name="widget_open_app">Open Jotsy to finish setting up</string>
+    <string name="widget_open_app">Open Bullet Journal to finish setting up</string>
     <string name="widget_anniversary_name">Anniversaries</string>
     <string name="widget_anniversary_description">A big countdown to one day, or the next few in a list.</string>
     <string name="widget_mood_calendar_name">Mood calendar</string>

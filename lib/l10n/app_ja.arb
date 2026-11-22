@@ -1,6 +1,6 @@
 {
   "@@locale": "ja",
-  "appTitle": "Jotsy",
+  "appTitle": "Bullet Journal",
   "@appTitle": {
     "description": "Auto-generated metadata for appTitle."
   },
@@ -350,7 +350,7 @@
   "@aboutCopied": {
     "description": "Auto-generated metadata for aboutCopied."
   },
-  "aboutPageSlogan": "騒がしい世界の中にある、あなただけの静かな場所。",
+  "aboutPageSlogan": "Jotsy をベースにしたバレットジャーナルです。",
   "@aboutPageSlogan": {
     "description": "Slogan shown in About page header."
   },
@@ -1703,7 +1703,7 @@
   "@autoT0153": {
     "description": "Auto-generated metadata for autoT0153."
   },
-  "autoT0154": "まだ日記がありません",
+  "autoT0154": "「＋」から最初のデイリーログを書きましょう。",
   "@autoT0154": {
     "description": "Auto-generated metadata for autoT0154."
   },
@@ -2440,7 +2440,7 @@
   "@diaryMediaRecordVideo": {
     "description": "Editor toolbar video menu item and slash command: record a video with the system camera and insert it."
   },
-  "diaryMediaCameraPermissionDenied": "カメラへのアクセスがオフになっています。システム設定で Jotsy にカメラの使用を許可してください。",
+  "diaryMediaCameraPermissionDenied": "カメラへのアクセスがオフになっています。システム設定で Bullet Journal にカメラの使用を許可してください。",
   "@diaryMediaCameraPermissionDenied": {
     "description": "Shown when taking a photo or video fails because camera permission was denied."
   },
@@ -7838,7 +7838,7 @@
   "@diaryDraftPickerNewBlank": {
     "description": "Draft picker: start a blank entry instead (drafts stay in the drafts box)."
   },
-  "diarySearchPreviewHint": "Jotsy 内を検索",
+  "diarySearchPreviewHint": "Bullet Journal 内を検索",
   "@diarySearchPreviewHint": {
     "description": "Hint text of the search pill in the home header."
   },
@@ -7886,6 +7886,26 @@
         "type": "int"
       }
     }
+  },
+  "bulletJournalDailyLog": "デイリーログ",
+  "@bulletJournalDailyLog": {
+    "description": "Name of the bullet journal daily log template."
+  },
+  "bulletJournalDescription": "一日のタスク、出来事、メモを記録します。",
+  "@bulletJournalDescription": {
+    "description": "Description of the daily log template."
+  },
+  "bulletJournalTasks": "タスク：",
+  "@bulletJournalTasks": {
+    "description": "Task section in a daily log."
+  },
+  "bulletJournalEvents": "出来事：",
+  "@bulletJournalEvents": {
+    "description": "Event section in a daily log."
+  },
+  "bulletJournalNotes": "メモ：",
+  "@bulletJournalNotes": {
+    "description": "Note section in a daily log."
   },
   "diaryTemplateDailyName": "毎日の記録",
   "@diaryTemplateDailyName": {
@@ -14801,7 +14821,7 @@
   "@lanSyncScanDeniedTitle": {
     "description": "Scan page title when camera permission was denied."
   },
-  "lanSyncScanDeniedBody": "スキャンでは、カメラでもう一方のデバイスの QR コードを読み取ります。システム設定で Jotsy にカメラの使用を許可するか、代わりにアドレスを入力してください。",
+  "lanSyncScanDeniedBody": "スキャンでは、カメラでもう一方のデバイスの QR コードを読み取ります。システム設定で Bullet Journal にカメラの使用を許可するか、代わりにアドレスを入力してください。",
   "@lanSyncScanDeniedBody": {
     "description": "Scan page explanation when camera permission was denied."
   },
@@ -17172,7 +17192,7 @@
   "@aiOptionAgentStepsSubtitle": {
     "description": "Explanation of the max steps option."
   },
-  "aiPromptAgentSystem": "ツールを呼び出して、Jotsy にあるユーザーのデータを調べたり変更したり、アプリのページを開いたりできます。\n- ユーザーのデータが必要なときは、記憶や推測で答えず先にツールで調べてください。互いに依存しない呼び出しはまとめて出せます。\n- ユーザーがはっきり頼んだ変更だけを行い、どの日記を何に変えるか迷うときは先に確認してください。変更はすべて元に戻せます。削除はアプリがユーザーに確認するので、対象がはっきりしていれば会話で聞き直さずにそのまま呼び出してください。\n- 回答の下のカードは open_page でしか作れません。一回の呼び出しで一枚、カードには日記・日記帳・ページの名前が表示されます。複数の対象を開けるようにするには、対象ごとに一回ずつ呼び出してください。\n- 実際に成功したことだけを伝えてください。対応するツール呼び出しが成功していないのに「開きました」「変更しました」「カードは下にあります」と言わないでください。回答にツール名、引数、ID、操作の記録を書かないでください。\n- 検索や変更のツールと一緒に書いた文は折りたたまれてユーザーには見えません。open_page と一緒に書いた文はカードの上に表示されます。結論・説明・手順はユーザーに見えるところに書き、同じことを二度言わないでください。\n- 日記に触れるときは、ツールの結果にある番号を文末に [D3] のように書いてください（タップできるラベルとして表示されます）。\n- ユーザー自身がページで行う必要があること（バックアップ、復元、インポート・エクスポート、共有、アプリロック、パスワード、AI プロバイダの設定、完全削除など）は、open_page で移動ボタンを示し、やり方を説明してください。\n- ツールがエラーを返したら、その説明に従って直すか別の方法を試してください。本当にできないときはそう伝えてください。",
+  "aiPromptAgentSystem": "ツールを呼び出して、Bullet Journal にあるユーザーのデータを調べたり変更したり、アプリのページを開いたりできます。\n- ユーザーのデータが必要なときは、記憶や推測で答えず先にツールで調べてください。互いに依存しない呼び出しはまとめて出せます。\n- ユーザーがはっきり頼んだ変更だけを行い、どの日記を何に変えるか迷うときは先に確認してください。変更はすべて元に戻せます。削除はアプリがユーザーに確認するので、対象がはっきりしていれば会話で聞き直さずにそのまま呼び出してください。\n- 回答の下のカードは open_page でしか作れません。一回の呼び出しで一枚、カードには日記・日記帳・ページの名前が表示されます。複数の対象を開けるようにするには、対象ごとに一回ずつ呼び出してください。\n- 実際に成功したことだけを伝えてください。対応するツール呼び出しが成功していないのに「開きました」「変更しました」「カードは下にあります」と言わないでください。回答にツール名、引数、ID、操作の記録を書かないでください。\n- 検索や変更のツールと一緒に書いた文は折りたたまれてユーザーには見えません。open_page と一緒に書いた文はカードの上に表示されます。結論・説明・手順はユーザーに見えるところに書き、同じことを二度言わないでください。\n- 日記に触れるときは、ツールの結果にある番号を文末に [D3] のように書いてください（タップできるラベルとして表示されます）。\n- ユーザー自身がページで行う必要があること（バックアップ、復元、インポート・エクスポート、共有、アプリロック、パスワード、AI プロバイダの設定、完全削除など）は、open_page で移動ボタンを示し、やり方を説明してください。\n- ツールがエラーを返したら、その説明に従って直すか別の方法を試してください。本当にできないときはそう伝えてください。",
   "@aiPromptAgentSystem": {
     "description": "System prompt for the assistant with tools (sent to the model; ja/ru only keep the key set complete)."
   },
@@ -17914,7 +17934,7 @@
   "@aiPrivacyClearRecordsDone": {
     "description": "Snackbar after clearing AI records."
   },
-  "aiPromptSystemBase": "あなたは個人向け日記アプリ Jotsy に搭載された AI アシスタントです。対話の相手は日記の書き手本人です。誠実かつ具体的に応じ、日記に書かれていない事実を決して作り上げないでください。",
+  "aiPromptSystemBase": "あなたは個人向け日記アプリ Bullet Journal に搭載された AI アシスタントです。対話の相手は日記の書き手本人です。誠実かつ具体的に応じ、日記に書かれていない事実を決して作り上げないでください。",
   "@aiPromptSystemBase": {
     "description": "Base system prompt sent to the model."
   },
@@ -20028,7 +20048,7 @@
   "@todoSettingsDesktopNote": {"description": "Footer of the reminders group in to-do settings (desktop)."},
   "todoSettingsReliability": "リマインダーが遅れる・届かない？",
   "@todoSettingsReliability": {"description": "To-do settings: entry to tips about late or missing reminders."},
-  "todoSettingsReliabilityBody": "一部のスマートフォンはバックグラウンドのアプリを制限します。リマインダーが鳴らない・遅れる場合は、システム設定でJotsyの自動起動を許可し、Jotsyの電池最適化をオフにして、「通知」と「アラームとリマインダー」の許可がオンになっているか確認してください。",
+  "todoSettingsReliabilityBody": "一部のスマートフォンはバックグラウンドのアプリを制限します。リマインダーが鳴らない・遅れる場合は、システム設定でBullet Journalの自動起動を許可し、Bullet Journalの電池最適化をオフにして、「通知」と「アラームとリマインダー」の許可がオンになっているか確認してください。",
   "@todoSettingsReliabilityBody": {"description": "Body of the late-or-missing reminders tips sheet."},
   "todoReminderPermissionDenied": "通知がオフのため、リマインダーは表示されません",
   "@todoReminderPermissionDenied": {"description": "Shown when a reminder was added but the system doesn't allow notifications."},
@@ -20660,7 +20680,7 @@
   "@homeWidgetPinUnsupportedTitle": {
     "description": "Dialog title when the launcher cannot add widgets from apps."
   },
-  "homeWidgetPinUnsupportedBody": "ホーム画面の空いている所を長押しし、「ウィジェット」から Jotsy を探してください。15 分以内に追加した次の「{name}」に、ここでのデザインが適用されます。",
+  "homeWidgetPinUnsupportedBody": "ホーム画面の空いている所を長押しし、「ウィジェット」から Bullet Journal を探してください。15 分以内に追加した次の「{name}」に、ここでのデザインが適用されます。",
   "@homeWidgetPinUnsupportedBody": {
     "description": "Dialog body when the launcher cannot add widgets from apps.",
     "placeholders": {
@@ -20932,7 +20952,7 @@
   "@homeWidgetFeatureOff": {
     "description": "Widget placeholder when its feature is turned off."
   },
-  "homeWidgetOpenToUpdate": "Jotsy を開いて更新",
+  "homeWidgetOpenToUpdate": "Bullet Journal を開いて更新",
   "@homeWidgetOpenToUpdate": {
     "description": "Widget placeholder when its data is out of date."
   },

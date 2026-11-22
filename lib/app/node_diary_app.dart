@@ -339,7 +339,7 @@ class _NodeDiaryAppState extends ConsumerState<NodeDiaryApp> {
           ? Duration.zero
           : ExpressiveMotion.duration(context, ExpressiveMotion.fast),
       themeAnimationCurve: ExpressiveMotion.effects,
-      title: 'Jotsy',
+      onGenerateTitle: (context) => context.l10n.appTitle,
       theme: lightTheme,
       darkTheme: darkTheme,
       themeMode: themeMode,

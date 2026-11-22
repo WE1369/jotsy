@@ -1,6 +1,6 @@
 {
   "@@locale": "ru",
-  "appTitle": "Jotsy",
+  "appTitle": "Bullet Journal",
   "@appTitle": {
     "description": "Auto-generated metadata for appTitle."
   },
@@ -350,7 +350,7 @@
   "@aboutCopied": {
     "description": "Auto-generated metadata for aboutCopied."
   },
-  "aboutPageSlogan": "Тихий уголок в шумном мире, который принадлежит только вам.",
+  "aboutPageSlogan": "Приложение для ведения заметок на основе Jotsy.",
   "@aboutPageSlogan": {
     "description": "Slogan shown in About page header."
   },
@@ -1703,7 +1703,7 @@
   "@autoT0153": {
     "description": "Auto-generated metadata for autoT0153."
   },
-  "autoT0154": "Записей пока нет",
+  "autoT0154": "Нажмите «+», чтобы начать первую запись.",
   "@autoT0154": {
     "description": "Auto-generated metadata for autoT0154."
   },
@@ -2440,7 +2440,7 @@
   "@diaryMediaRecordVideo": {
     "description": "Editor toolbar video menu item and slash command: record a video with the system camera and insert it."
   },
-  "diaryMediaCameraPermissionDenied": "Нет доступа к камере. Разрешите Jotsy использовать камеру в системных настройках.",
+  "diaryMediaCameraPermissionDenied": "Нет доступа к камере. Разрешите Bullet Journal использовать камеру в системных настройках.",
   "@diaryMediaCameraPermissionDenied": {
     "description": "Shown when taking a photo or video fails because camera permission was denied."
   },
@@ -7838,7 +7838,7 @@
   "@diaryDraftPickerNewBlank": {
     "description": "Draft picker: start a blank entry instead (drafts stay in the drafts box)."
   },
-  "diarySearchPreviewHint": "Поиск в Jotsy",
+  "diarySearchPreviewHint": "Поиск в Bullet Journal",
   "@diarySearchPreviewHint": {
     "description": "Hint text of the search pill in the home header."
   },
@@ -7886,6 +7886,26 @@
         "type": "int"
       }
     }
+  },
+  "bulletJournalDailyLog": "Дневной журнал",
+  "@bulletJournalDailyLog": {
+    "description": "Name of the bullet journal daily log template."
+  },
+  "bulletJournalDescription": "Задачи, события и заметки за день.",
+  "@bulletJournalDescription": {
+    "description": "Description of the daily log template."
+  },
+  "bulletJournalTasks": "Задачи:",
+  "@bulletJournalTasks": {
+    "description": "Task section in a daily log."
+  },
+  "bulletJournalEvents": "События:",
+  "@bulletJournalEvents": {
+    "description": "Event section in a daily log."
+  },
+  "bulletJournalNotes": "Заметки:",
+  "@bulletJournalNotes": {
+    "description": "Note section in a daily log."
   },
   "diaryTemplateDailyName": "Ежедневная запись",
   "@diaryTemplateDailyName": {
@@ -14801,7 +14821,7 @@
   "@lanSyncScanDeniedTitle": {
     "description": "Scan page title when camera permission was denied."
   },
-  "lanSyncScanDeniedBody": "Чтобы сканировать, камера считывает QR-код на другом устройстве. Разрешите Jotsy использовать камеру в системных настройках или введите адрес вручную.",
+  "lanSyncScanDeniedBody": "Чтобы сканировать, камера считывает QR-код на другом устройстве. Разрешите Bullet Journal использовать камеру в системных настройках или введите адрес вручную.",
   "@lanSyncScanDeniedBody": {
     "description": "Scan page explanation when camera permission was denied."
   },
@@ -17172,7 +17192,7 @@
   "@aiOptionAgentStepsSubtitle": {
     "description": "Explanation of the max steps option."
   },
-  "aiPromptAgentSystem": "Ты можешь вызывать инструменты, чтобы смотреть и менять данные пользователя в Jotsy и открывать страницы приложения.\n- Когда нужны данные пользователя, сначала узнай их через инструменты, а не отвечай по памяти или наугад. Независимые вызовы можно отправлять вместе.\n- Делай только те изменения, о которых пользователь прямо попросил; если не ясно, какую запись или что менять, сначала спроси. Все изменения можно отменить; удаление приложение само просит подтвердить, поэтому если цель ясна, просто вызывай инструмент, не переспрашивая в чате.\n- Карточки под ответом создаёт только open_page: один вызов — одна карточка с названием записи, блокнота или страницы. Чтобы пользователь мог открыть несколько целей, вызови его для каждой.\n- Говори только о том, что действительно сделал: если нужный вызов не прошёл успешно, не пиши, что что-то открыто, изменено или что карточка ниже. Не пиши в ответе названия инструментов, аргументы, id или журнал своих действий.\n- Текст, написанный вместе с вызовами поиска или изменений, сворачивается, и пользователь его не видит; текст вместе с open_page показывается над карточками. Пиши выводы, пояснения и шаги там, где их видно, и не повторяй одно и то же дважды.\n- Упоминая запись, ставь в конце предложения её номер из результатов инструментов, например [D3] (он показывается как нажимаемая метка).\n- Для того, что пользователь должен сделать на странице сам (резервная копия, восстановление, импорт и экспорт, отправка, блокировка приложения, пароли, настройки поставщика ИИ, окончательное удаление и т. п.), дай кнопку перехода через open_page и объясни, что делать.\n- Если инструмент вернул ошибку, исправь вызов по её подсказке или попробуй иначе; если это правда невозможно, так и скажи.",
+  "aiPromptAgentSystem": "Ты можешь вызывать инструменты, чтобы смотреть и менять данные пользователя в Bullet Journal и открывать страницы приложения.\n- Когда нужны данные пользователя, сначала узнай их через инструменты, а не отвечай по памяти или наугад. Независимые вызовы можно отправлять вместе.\n- Делай только те изменения, о которых пользователь прямо попросил; если не ясно, какую запись или что менять, сначала спроси. Все изменения можно отменить; удаление приложение само просит подтвердить, поэтому если цель ясна, просто вызывай инструмент, не переспрашивая в чате.\n- Карточки под ответом создаёт только open_page: один вызов — одна карточка с названием записи, блокнота или страницы. Чтобы пользователь мог открыть несколько целей, вызови его для каждой.\n- Говори только о том, что действительно сделал: если нужный вызов не прошёл успешно, не пиши, что что-то открыто, изменено или что карточка ниже. Не пиши в ответе названия инструментов, аргументы, id или журнал своих действий.\n- Текст, написанный вместе с вызовами поиска или изменений, сворачивается, и пользователь его не видит; текст вместе с open_page показывается над карточками. Пиши выводы, пояснения и шаги там, где их видно, и не повторяй одно и то же дважды.\n- Упоминая запись, ставь в конце предложения её номер из результатов инструментов, например [D3] (он показывается как нажимаемая метка).\n- Для того, что пользователь должен сделать на странице сам (резервная копия, восстановление, импорт и экспорт, отправка, блокировка приложения, пароли, настройки поставщика ИИ, окончательное удаление и т. п.), дай кнопку перехода через open_page и объясни, что делать.\n- Если инструмент вернул ошибку, исправь вызов по её подсказке или попробуй иначе; если это правда невозможно, так и скажи.",
   "@aiPromptAgentSystem": {
     "description": "System prompt for the assistant with tools (sent to the model; ja/ru only keep the key set complete)."
   },
@@ -17914,7 +17934,7 @@
   "@aiPrivacyClearRecordsDone": {
     "description": "Snackbar after clearing AI records."
   },
-  "aiPromptSystemBase": "Ты — ИИ-помощник в Jotsy, приложении для личного дневника. Твой собеседник — автор этого дневника. Будь искренним и конкретным и никогда не выдумывай фактов, которых нет в дневнике.",
+  "aiPromptSystemBase": "Ты — ИИ-помощник в Bullet Journal, приложении для личного дневника. Твой собеседник — автор этого дневника. Будь искренним и конкретным и никогда не выдумывай фактов, которых нет в дневнике.",
   "@aiPromptSystemBase": {
     "description": "Base system prompt sent to the model."
   },
@@ -20028,7 +20048,7 @@
   "@todoSettingsDesktopNote": {"description": "Footer of the reminders group in to-do settings (desktop)."},
   "todoSettingsReliability": "Напоминания опаздывают или не приходят?",
   "@todoSettingsReliability": {"description": "To-do settings: entry to tips about late or missing reminders."},
-  "todoSettingsReliabilityBody": "Некоторые системы ограничивают фоновые приложения. Если напоминания часто не срабатывают или опаздывают, разрешите Jotsy автозапуск, отключите для Jotsy оптимизацию батареи и проверьте, что разрешения «Уведомления» и «Будильники и напоминания» включены в настройках системы.",
+  "todoSettingsReliabilityBody": "Некоторые системы ограничивают фоновые приложения. Если напоминания часто не срабатывают или опаздывают, разрешите Bullet Journal автозапуск, отключите для Bullet Journal оптимизацию батареи и проверьте, что разрешения «Уведомления» и «Будильники и напоминания» включены в настройках системы.",
   "@todoSettingsReliabilityBody": {"description": "Body of the late-or-missing reminders tips sheet."},
   "todoReminderPermissionDenied": "Уведомления выключены, напоминания не появятся",
   "@todoReminderPermissionDenied": {"description": "Shown when a reminder was added but the system doesn't allow notifications."},
@@ -20660,7 +20680,7 @@
   "@homeWidgetPinUnsupportedTitle": {
     "description": "Dialog title when the launcher cannot add widgets from apps."
   },
-  "homeWidgetPinUnsupportedBody": "Нажмите и удерживайте пустое место на главном экране, откройте «Виджеты» и найдите Jotsy. Следующий виджет «{name}», добавленный в течение 15 минут, получит этот дизайн.",
+  "homeWidgetPinUnsupportedBody": "Нажмите и удерживайте пустое место на главном экране, откройте «Виджеты» и найдите Bullet Journal. Следующий виджет «{name}», добавленный в течение 15 минут, получит этот дизайн.",
   "@homeWidgetPinUnsupportedBody": {
     "description": "Dialog body when the launcher cannot add widgets from apps.",
     "placeholders": {
@@ -20932,7 +20952,7 @@
   "@homeWidgetFeatureOff": {
     "description": "Widget placeholder when its feature is turned off."
   },
-  "homeWidgetOpenToUpdate": "Откройте Jotsy, чтобы обновить",
+  "homeWidgetOpenToUpdate": "Откройте Bullet Journal, чтобы обновить",
   "@homeWidgetOpenToUpdate": {
     "description": "Widget placeholder when its data is out of date."
   },

@@ -44,7 +44,8 @@ void main() {
     String? draftId,
     DateTime? day,
     DiaryTemplateSelection? template,
-    String? prefsRaw,
+    String? prefsRaw = '{"v":1}',
+    Brightness brightness = Brightness.light,
     DateTime? now,
   }) async {
     final h = harness ?? await DiaryDraftsHarness.create(tester);
@@ -58,6 +59,7 @@ void main() {
         createDateOverride: day,
         createTemplate: template,
       ),
+      brightness: brightness,
       overrides: [
         dayPhotoLibraryProvider.overrideWithValue(
           FakeDayPhotoLibrary(access: DayPhotoAccess.denied),
@@ -89,6 +91,59 @@ void main() {
   Future<void> closeSnackBar(DiaryDraftsHarness h) async {
     await h.tester.pump(const Duration(seconds: 5));
     await h.tester.pumpAndSettle();
+  }
+
+  for (final brightness in Brightness.values) {
+    testWidgets(
+      'first daily log uses native bullet types in ${brightness.name}',
+      (tester) async {
+        final h = await openEditor(
+          tester,
+          prefsRaw: null,
+          day: DateTime(2026, 3, 5),
+          brightness: brightness,
+        );
+        expect(titleText(tester), todayDaily(DateTime(2026, 3, 5)));
+        final editor = tester
+            .widget<DiaryEditor>(find.byType(DiaryEditor))
+            .controller;
+        final nodes = editor.document.root.children;
+        expect(bodyText(tester), contains('任务'));
+        expect(nodes.map((node) => node.type), [
+          'paragraph',
+          'todo_list',
+          'paragraph',
+          'paragraph',
+          'bulleted_list',
+          'paragraph',
+          'paragraph',
+          'bulleted_list',
+        ]);
+        expect(nodes[1].attributes['checked'], false);
+        expect(nodes[4].attributes['listStyle'], 'circle');
+        expect(nodes[7].attributes['listStyle'], 'dash');
+        await editor.state.apply(
+          editor.state.transaction..updateNode(nodes[1], {'checked': true}),
+        );
+        await waitForDebouncedSave(h);
+        final drafts = await h.drafts();
+        expect(drafts, hasLength(1));
+        await h.unmount();
+        await openEditor(
+          tester,
+          harness: h,
+          draftId: drafts.single.draftId,
+          prefsRaw: null,
+          brightness: brightness,
+        );
+        final reopened = tester
+            .widget<DiaryEditor>(find.byType(DiaryEditor))
+            .controller;
+        expect(reopened.document.root.children[1].attributes['checked'], true);
+        expect(titleText(tester), todayDaily(DateTime(2026, 3, 5)));
+        await h.unmount();
+      },
+    );
   }
 
   testWidgets('tapping a suggestion applies it and undo brings back a blank '

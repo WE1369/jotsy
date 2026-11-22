@@ -1,3 +1,4 @@
+import '../../../core/database/diary_blocks/diary_list_style.dart';
 import '../../../core/database/divider_embed_codec.dart';
 
 /// 模板 v1 Delta 的兼容白名单、内置模板的块描述与编译。
@@ -127,7 +128,9 @@ final class TplParagraph extends DiaryTemplateBlock {
 
 /// 无序列表，每项一行；空字符串是待填写的空项。
 final class TplBullets extends DiaryTemplateBlock {
-  const TplBullets(this.items);
+  const TplBullets(this.items, {this.style});
+
+  final DiaryBulletListStyle? style;
 
   final List<String> items;
 }
@@ -214,9 +217,12 @@ List<Map<String, Object?>> compileDiaryTemplateBlocks(
         lineBreak();
       case TplParagraph(:final text):
         line(text);
-      case TplBullets(:final items):
+      case TplBullets(:final items, :final style):
         for (final item in items) {
-          line(item, <String, Object?>{'list': 'bullet'});
+          line(item, <String, Object?>{
+            'list': 'bullet',
+            kDiaryListStyleKey: ?style?.id,
+          });
         }
       case TplNumbered(:final items):
         for (final item in items) {

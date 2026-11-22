@@ -30,11 +30,12 @@ void main() {
     }
   });
 
-  test('both languages have the same 8 built-in templates in order', () {
+  test('both languages have the same built-in templates in order', () {
     final zhTemplates = buildBuiltInDiaryTemplates(zh);
     final enTemplates = buildBuiltInDiaryTemplates(en);
     expect(zhTemplates.map((t) => t.id), [
       'builtin.daily',
+      'builtin.bulletJournal',
       'builtin.morning',
       'builtin.evening',
       'builtin.gratitude',
