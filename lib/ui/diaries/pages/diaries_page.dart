@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import '../widgets/journal_paper.dart';
+
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderSliver, ScrollDirection;
@@ -759,7 +761,7 @@ class _DiariesPage extends ConsumerState<DiariesPage>
               top: !glassTopBars,
               right: !twoPane,
               bottom: false,
-              child: ColoredBox(
+              child: JournalPaper(
                 color: pageBgColor,
                 child: NotificationListener<ScrollNotification>(
                   onNotification: _handlePrimaryScrollNotification,
@@ -920,6 +922,18 @@ class _DiariesPage extends ConsumerState<DiariesPage>
                               'diaries_top_content_gap',
                             ),
                             child: SizedBox(height: topContentGap),
+                          ),
+                        if (!_isSelectionMode && scopeResolution.isAll)
+                          SliverToBoxAdapter(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: contentInset + cardSideMargin,
+                              ),
+                              child: const LaunchReveal(
+                                slot: LaunchRevealSlot.masthead,
+                                child: JournalMasthead(),
+                              ),
+                            ),
                           ),
                         SliverPadding(
                           padding: EdgeInsets.symmetric(

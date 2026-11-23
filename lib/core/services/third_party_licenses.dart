@@ -1,10 +1,16 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show rootBundle;
 
 /// 注册项目内“手动引入资源”的开源协议。
 ///
 /// `showLicensePage` 默认只展示依赖包协议，不会自动包含我们直接下载进仓库的素材。
 /// 这里在应用启动阶段补充注册，确保关于页协议列表里能看到对应条目。
 void registerThirdPartyLicenses() {
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(const [
+      'Instrument Serif',
+    ], await rootBundle.loadString('assets/fonts/instrument_serif/OFL.txt'));
+  });
   LicenseRegistry.addLicense(() async* {
     yield const LicenseEntryWithLineBreaks(
       <String>['MingCute Icons'],

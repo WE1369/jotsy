@@ -7895,13 +7895,25 @@
   "@bulletJournalDescription": {
     "description": "Description of the daily log template."
   },
+  "bulletLegendTasks": "Задачи",
+  "@bulletLegendTasks": {
+    "description": "Label for the tasks symbol on the blank journal page."
+  },
   "bulletJournalTasks": "Задачи:",
   "@bulletJournalTasks": {
     "description": "Task section in a daily log."
   },
+  "bulletLegendEvents": "События",
+  "@bulletLegendEvents": {
+    "description": "Label for the events symbol on the blank journal page."
+  },
   "bulletJournalEvents": "События:",
   "@bulletJournalEvents": {
     "description": "Event section in a daily log."
+  },
+  "bulletLegendNotes": "Заметки",
+  "@bulletLegendNotes": {
+    "description": "Label for the notes symbol on the blank journal page."
   },
   "bulletJournalNotes": "Заметки:",
   "@bulletJournalNotes": {

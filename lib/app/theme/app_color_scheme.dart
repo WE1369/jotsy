@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/services/settings_service.dart';
+
 /// 主题色“黑白”的种子：纯黑。
 ///
 /// 色板里没有纯黑，只有主题色选择器末尾的“黑白”色系（`kMonochromeThemeFamily`）
@@ -45,6 +47,35 @@ ColorScheme appColorSchemeFromSeed(
     brightness: brightness,
     dynamicSchemeVariant: variant,
   );
+  if (seed.toARGB32() == SettingsService.defaultThemeSeedColorValue) {
+    final dark = brightness == Brightness.dark;
+    return scheme.copyWith(
+      surface: dark ? const Color(0xFF25231F) : const Color(0xFFFAF6EC),
+      onSurface: dark ? const Color(0xFFF1EADA) : const Color(0xFF342E29),
+      onSurfaceVariant: dark
+          ? const Color(0xFFCEC4B3)
+          : const Color(0xFF61594D),
+      primary: dark ? const Color(0xFFE4D3B9) : const Color(0xFF4A4037),
+      primaryContainer: dark
+          ? const Color(0xFF50483B)
+          : const Color(0xFFE8DDC9),
+      onPrimaryContainer: dark
+          ? const Color(0xFFF2E8D7)
+          : const Color(0xFF382E25),
+      surfaceContainerLow: dark
+          ? const Color(0xFF2C2923)
+          : const Color(0xFFF6F0E3),
+      surfaceContainer: dark
+          ? const Color(0xFF332F29)
+          : const Color(0xFFF1EADB),
+      surfaceContainerHigh: dark
+          ? const Color(0xFF39352F)
+          : const Color(0xFFEDE4D4),
+      surfaceContainerHighest: dark
+          ? const Color(0xFF403B33)
+          : const Color(0xFFE6DDCC),
+    );
+  }
   return isAchromaticColor(seed) ? _withoutHue(scheme) : scheme;
 }
 

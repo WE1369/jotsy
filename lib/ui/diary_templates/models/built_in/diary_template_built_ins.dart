@@ -55,7 +55,8 @@ List<DiaryTemplate> _templates(AppLocalizations l10n, DiaryTemplateTokens t) {
       name: l10n.bulletJournalDailyLog,
       description: l10n.bulletJournalDescription,
       icon: DiaryTemplateIcon.listCheck,
-      accent: BuiltInAccent.green,
+      accent: BuiltInAccent.brown,
+      useThemeInk: true,
       category: DiaryTemplateCategory.daily,
       title: l10n.diaryTemplateDailyTitle(t.date, t.weekday),
       blocks: <DiaryTemplateBlock>[

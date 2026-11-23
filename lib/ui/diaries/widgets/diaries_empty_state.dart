@@ -5,7 +5,7 @@ import 'package:node_diary/l10n/app_localizations.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../app_surface/widgets/app_page_backdrop.dart';
 
-/// 日记列表空状态：图标圆 + 标题（搜索为空时再加一行提示）。
+/// 空白手帐展示速记符号；没有搜索结果时给出调整关键词的提示。
 ///
 /// 不放“新建”按钮：首页右下角（或底栏里）已有新建入口，空态里再放一个
 /// 会重复。整块直接画在页面背景上、不垫底色：玻璃 / 背景图时透出页面，
@@ -27,7 +27,72 @@ class DiariesEmptyState extends StatelessWidget {
     TextStyle? onBackground(TextStyle? style) =>
         AppPageBackdrop.onBackgroundTextStyle(context, style);
     final iconStyle = onBackground(TextStyle(color: scheme.primary));
-    final subtitle = isSearchResultEmpty ? l10n.autoT0153 : null;
+    if (!isSearchResultEmpty) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
+        child: Align(
+          alignment: AlignmentDirectional.topStart,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.bulletJournalDailyLog,
+                  style: onBackground(
+                    theme.textTheme.titleLarge?.copyWith(
+                      color: scheme.onSurface,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                for (final (symbol, label) in [
+                  ('□', l10n.bulletLegendTasks),
+                  ('○', l10n.bulletLegendEvents),
+                  ('–', l10n.bulletLegendNotes),
+                ])
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Row(
+                      children: [
+                        ExcludeSemantics(
+                          child: SizedBox(
+                            width: 33,
+                            child: Text(
+                              symbol,
+                              style: onBackground(theme.textTheme.titleLarge),
+                            ),
+                          ),
+                        ),
+                        Text(
+                          label,
+                          style: onBackground(theme.textTheme.bodyLarge),
+                        ),
+                        const SizedBox(width: 18),
+                        Expanded(
+                          child: Divider(
+                            thickness: 0.6,
+                            color: scheme.outlineVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                const SizedBox(height: 20),
+                Text(
+                  l10n.autoT0154,
+                  style: onBackground(
+                    theme.textTheme.bodyMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
 
     return Padding(
       padding: const EdgeInsets.only(
@@ -46,9 +111,7 @@ class DiariesEmptyState extends StatelessWidget {
               color: scheme.primary.withValues(alpha: 0.10),
             ),
             child: FaIcon(
-              isSearchResultEmpty
-                  ? FontAwesomeIcons.magnifyingGlass
-                  : FontAwesomeIcons.penToSquare,
+              FontAwesomeIcons.magnifyingGlass,
               size: 28,
               color: iconStyle?.color,
               shadows: iconStyle?.shadows,
@@ -56,24 +119,22 @@ class DiariesEmptyState extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.m),
           Text(
-            isSearchResultEmpty ? l10n.autoT0152 : l10n.autoT0154,
+            l10n.autoT0152,
             textAlign: TextAlign.center,
             style: onBackground(
               theme.textTheme.titleMedium?.copyWith(color: scheme.onSurface),
             ),
           ),
-          if (subtitle != null) ...<Widget>[
-            const SizedBox(height: 6),
-            Text(
-              subtitle,
-              textAlign: TextAlign.center,
-              style: onBackground(
-                theme.textTheme.bodyMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                ),
+          const SizedBox(height: 6),
+          Text(
+            l10n.autoT0153,
+            textAlign: TextAlign.center,
+            style: onBackground(
+              theme.textTheme.bodyMedium?.copyWith(
+                color: scheme.onSurfaceVariant,
               ),
             ),
-          ],
+          ),
         ],
       ),
     );

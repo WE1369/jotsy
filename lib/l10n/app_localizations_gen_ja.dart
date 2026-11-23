@@ -5655,10 +5655,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bulletJournalDescription => '一日のタスク、出来事、メモを記録します。';
 
   @override
+  String get bulletLegendTasks => 'タスク';
+
+  @override
   String get bulletJournalTasks => 'タスク：';
 
   @override
+  String get bulletLegendEvents => '出来事';
+
+  @override
   String get bulletJournalEvents => '出来事：';
+
+  @override
+  String get bulletLegendNotes => 'メモ';
 
   @override
   String get bulletJournalNotes => 'メモ：';

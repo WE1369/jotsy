@@ -6188,10 +6188,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Log tasks, events, and notes for one day.';
 
   @override
+  String get bulletLegendTasks => 'Tasks';
+
+  @override
   String get bulletJournalTasks => 'Tasks:';
 
   @override
+  String get bulletLegendEvents => 'Events';
+
+  @override
   String get bulletJournalEvents => 'Events:';
+
+  @override
+  String get bulletLegendNotes => 'Notes';
 
   @override
   String get bulletJournalNotes => 'Notes:';

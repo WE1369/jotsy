@@ -111,7 +111,19 @@ void main() {
         expect(headings, isNotEmpty, reason: template.id);
         for (final i in headings) {
           final attributes = ops[i]['attributes'] as Map;
-          expect(readable, contains(attributes['color']), reason: template.id);
+          if (template.id == 'builtin.bulletJournal') {
+            expect(
+              attributes['color'],
+              isNull,
+              reason: 'Daily log follows the page ink in both themes.',
+            );
+          } else {
+            expect(
+              readable,
+              contains(attributes['color']),
+              reason: template.id,
+            );
+          }
           expect(ops[i + 1]['attributes'], isNull, reason: template.id);
           expect(
             (ops[i + 1]['insert'] as String).split('\n').first,

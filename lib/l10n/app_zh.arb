@@ -7842,13 +7842,25 @@
   "@bulletJournalDescription": {
     "description": "Description of the daily log template."
   },
+  "bulletLegendTasks": "任务",
+  "@bulletLegendTasks": {
+    "description": "Label for the tasks symbol on the blank journal page."
+  },
   "bulletJournalTasks": "任务：",
   "@bulletJournalTasks": {
     "description": "Task section in a daily log."
   },
+  "bulletLegendEvents": "事件",
+  "@bulletLegendEvents": {
+    "description": "Label for the events symbol on the blank journal page."
+  },
   "bulletJournalEvents": "事件：",
   "@bulletJournalEvents": {
     "description": "Event section in a daily log."
+  },
+  "bulletLegendNotes": "笔记",
+  "@bulletLegendNotes": {
+    "description": "Label for the notes symbol on the blank journal page."
   },
   "bulletJournalNotes": "笔记：",
   "@bulletJournalNotes": {

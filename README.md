@@ -1,12 +1,14 @@
 # Bullet Journal
 
-基于 [CikeSeven/Jotsy v1.1.0](https://github.com/CikeSeven/Jotsy/tree/3b50c512dfcf6640b5e8a2b3ba25be21296ccea9) 的 Android 子弹笔记应用。本分支于 2026-11-23 增加每日速记和独立应用标识。版本 0.1.0，包名 `app.bulletjournal.mobile`，可与 Jotsy 同时安装。项目沿用 [GPLv3](LICENSE)。
+基于 [CikeSeven/Jotsy v1.1.0](https://github.com/CikeSeven/Jotsy/tree/3b50c512dfcf6640b5e8a2b3ba25be21296ccea9) 的 Android 子弹笔记应用。本分支于 2026-11-23 增加每日速记和独立应用标识。版本 0.1.1，包名 `app.bulletjournal.mobile`，可与 Jotsy 同时安装。项目沿用 [GPLv3](LICENSE)。
 
 ## 开始记录
 
-1. 在 Android 7.0 或更高版本的手机上打开 `Bullet-Journal-0.1.0.apk` 并安装。通用包包含 ARM64、32 位 ARM 和 x86-64 三种架构。
+1. 在 Android 7.0 或更高版本的手机上打开 `Bullet-Journal-0.1.1.apk` 并安装。通用包包含 ARM64、32 位 ARM 和 x86-64 三种架构。
 2. 点首页「＋」打开当日速记。任务行支持勾选，事件用空心圆，笔记用短横线。每项写一行，按回车可继续同类记录。
 3. 发表后可以从首页或日历重新打开。选中其他日期再新建，即可补写当天的记录。默认模板可以在模板设置中更换，也可以选择空白页。
+
+首版功能进度与后续改造见[首版改造清单](docs/bullet_journal_v1.md)。
 
 ## 从源码构建
 

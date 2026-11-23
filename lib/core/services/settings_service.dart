@@ -14,7 +14,7 @@ part 'settings_service_backup.dart';
 const String _defaultDiaryToolbarCurrentTimeFormat = 'M月d日 HH:mm';
 
 class SettingsService {
-  static const int defaultThemeSeedColorValue = 0xFF1E6586;
+  static const int defaultThemeSeedColorValue = 0xFF4A4037;
   static const double defaultFontScale = 1.0;
   static const double minFontScale = 0.85;
   static const double maxFontScale = 1.25;

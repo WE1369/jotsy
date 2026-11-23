@@ -56,6 +56,7 @@ import 'package:node_diary/ui/diaries/providers/diary_saved_colors_provider.dart
 import 'package:node_diary/ui/diaries/providers/diary_typography_provider.dart';
 import 'package:node_diary/ui/diaries/viewmodels/diary_text_appearance.dart';
 import 'package:node_diary/ui/diaries/widgets/diary_editor_drop_target.dart';
+import '../widgets/journal_paper.dart';
 import 'package:node_diary/ui/diaries/widgets/diary_floating_toolbar_surface.dart';
 import 'package:node_diary/ui/diaries/widgets/diary_toolbar_panel_limit.dart';
 import 'package:node_diary/ui/app_surface/models/app_surface_enums.dart';
@@ -940,7 +941,7 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
         // 标题属于文档画布，不使用普通表单的填充表面。
         filled: false,
         isDense: true,
-        contentPadding: const EdgeInsets.fromLTRB(0, 6, 0, 6),
+        contentPadding: const EdgeInsets.symmetric(vertical: 10),
         hintText: context.l10n.autoT0106,
         hintStyle: titleStyle?.copyWith(color: colorScheme.onSurfaceVariant),
         border: UnderlineInputBorder(
@@ -1122,6 +1123,11 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Divider(
+            height: 1,
+            thickness: 0.7,
+            color: Theme.of(context).colorScheme.outline,
+          ),
           _buildTitleInput(
             context,
             contentLocked: contentLocked,
@@ -1407,6 +1413,8 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
                 body: Stack(
                   fit: StackFit.expand,
                   children: <Widget>[
+                    if (reading == null || reading.resolved.paperFollowsTheme)
+                      const JournalPaper(),
                     // 软键盘“选择”模式的方向键在 Flutter 3.47 上只会移动光标，这里
                     // 为标题与正文补回扩选（见 [SoftKeyboardSelectionKeys]）。
                     // 桌面上可以把文件拖进正文（手机上 DiaryEditorDropTarget 原样

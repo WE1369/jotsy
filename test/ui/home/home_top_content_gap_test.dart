@@ -18,7 +18,7 @@ import 'package:node_diary/ui/diaries/providers/diary_draft_providers.dart';
 import 'package:node_diary/ui/calendar/widgets/calendar_header.dart';
 import 'package:node_diary/ui/calendar/widgets/calendar_refresh_capsule.dart';
 import 'package:node_diary/ui/diaries/pages/diaries_page.dart';
-import 'package:node_diary/ui/diaries/widgets/diary_card/diary_card.dart';
+import 'package:node_diary/ui/diaries/widgets/journal_paper.dart';
 import 'package:node_diary/ui/diaries/widgets/diary_tag_filter_bar.dart';
 import 'package:node_diary/ui/explore/pages/explore_page.dart';
 import 'package:node_diary/ui/explore/sections/explore_period_bar.dart';
@@ -170,7 +170,7 @@ Future<Map<String, double>> _measureGaps(WidgetTester tester) async {
   final l10n = _l10n(tester);
   final gaps = <String, double>{};
   gaps['diaries'] =
-      tester.getRect(find.byType(DiaryCard).first).top - _tagBarBottom(tester);
+      tester.getRect(find.byType(JournalMasthead)).top - _tagBarBottom(tester);
 
   await _openTab(tester, l10n.navCalendar);
   final calendarPanel = find
@@ -243,9 +243,9 @@ void main() {
       expect(before.hasBackground, isFalse);
       expect(before.wantsBackground, isTrue);
       // 解码前：间距已经是 12（玻璃顶栏的下缘恒看得见）。
-      final cardTop = tester.getRect(find.byType(DiaryCard).first).top;
+      final mastheadTop = tester.getRect(find.byType(JournalMasthead)).top;
       expect(
-        cardTop - _tagBarBottom(tester),
+        mastheadTop - _tagBarBottom(tester),
         closeTo(kHomeTopContentGap, 0.01),
       );
 
@@ -258,7 +258,7 @@ void main() {
       expect(after.hasBackground, isTrue);
       expect(after.hasImage, isTrue);
       // 解码完成前后第一张卡片的位置不变（不跳）。
-      expect(tester.getRect(find.byType(DiaryCard).first).top, cardTop);
+      expect(tester.getRect(find.byType(JournalMasthead)).top, mastheadTop);
       await _unmount(tester);
     });
   });

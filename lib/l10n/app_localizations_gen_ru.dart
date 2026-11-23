@@ -6352,10 +6352,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get bulletJournalDescription => 'Задачи, события и заметки за день.';
 
   @override
+  String get bulletLegendTasks => 'Задачи';
+
+  @override
   String get bulletJournalTasks => 'Задачи:';
 
   @override
+  String get bulletLegendEvents => 'События';
+
+  @override
   String get bulletJournalEvents => 'События:';
+
+  @override
+  String get bulletLegendNotes => 'Заметки';
 
   @override
   String get bulletJournalNotes => 'Заметки:';

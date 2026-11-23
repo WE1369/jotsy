@@ -10140,17 +10140,35 @@ abstract class AppLocalizations {
   /// **'Log tasks, events, and notes for one day.'**
   String get bulletJournalDescription;
 
+  /// Label for the tasks symbol on the blank journal page.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get bulletLegendTasks;
+
   /// Task section in a daily log.
   ///
   /// In en, this message translates to:
   /// **'Tasks:'**
   String get bulletJournalTasks;
 
+  /// Label for the events symbol on the blank journal page.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get bulletLegendEvents;
+
   /// Event section in a daily log.
   ///
   /// In en, this message translates to:
   /// **'Events:'**
   String get bulletJournalEvents;
+
+  /// Label for the notes symbol on the blank journal page.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get bulletLegendNotes;
 
   /// Note section in a daily log.
   ///

@@ -5541,10 +5541,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bulletJournalDescription => '按天记录任务、事件和笔记。';
 
   @override
+  String get bulletLegendTasks => '任务';
+
+  @override
   String get bulletJournalTasks => '任务：';
 
   @override
+  String get bulletLegendEvents => '事件';
+
+  @override
   String get bulletJournalEvents => '事件：';
+
+  @override
+  String get bulletLegendNotes => '笔记';
 
   @override
   String get bulletJournalNotes => '笔记：';

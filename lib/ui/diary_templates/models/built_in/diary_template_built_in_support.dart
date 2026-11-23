@@ -73,6 +73,7 @@ DiaryTemplate builtInDiaryTemplate({
   required DiaryTemplateCategory category,
   required String title,
   required List<DiaryTemplateBlock> blocks,
+  bool useThemeInk = false,
   List<DiaryTemplateTagRef> tags = const <DiaryTemplateTagRef>[],
   DiaryTemplateRecommendRules recommend = DiaryTemplateRecommendRules.none,
 }) {
@@ -87,7 +88,7 @@ DiaryTemplate builtInDiaryTemplate({
     bodyJson: encodeDiaryTemplateBody(
       compileDiaryTemplateBlocks(
         blocks,
-        labelColor: accent.inkValue,
+        labelColor: useThemeInk ? null : accent.inkValue,
         noteColor: _noteColor,
       ),
     ),

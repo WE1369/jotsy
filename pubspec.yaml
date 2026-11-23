@@ -3,7 +3,7 @@ description: "Bullet Journal for Android, based on Jotsy."
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.12.0
@@ -114,6 +114,7 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
+    - assets/fonts/instrument_serif/OFL.txt
     - assets/app_icon/mingcute_icon.png
     - assets/weather_icons/qweather/
     # 设置页“日记卡片样式”预览用的示例封面，不出现在用户数据里。
@@ -126,6 +127,9 @@ flutter:
     - assets/ai_guide/zh/
     - assets/ai_guide/en/
   fonts:
+    - family: InstrumentSerif
+      fonts:
+        - asset: assets/fonts/instrument_serif/InstrumentSerif-Regular.ttf
     - family: HarmonyOSSansSC
       fonts:
         - asset: assets/fonts/harmonyos_sans_sc/HarmonyOS_Sans_SC_Regular.ttf
