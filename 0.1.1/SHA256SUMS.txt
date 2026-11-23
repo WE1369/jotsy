@@ -1,0 +1,2 @@
+b10818451244378a16bc8f0066fde39ec6989d7db7628d385df7163a6e2806d4  Bullet-Journal-0.1.1.apk
+f9fb6f1fc8573cd3dbfb35b713f4a505b52ea8a4a1f9ffc550e110f27d8651d8  Bullet-Journal-0.1.1-source.zip
