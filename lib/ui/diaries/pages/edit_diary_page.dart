@@ -56,6 +56,7 @@ import 'package:node_diary/ui/diaries/providers/diary_saved_colors_provider.dart
 import 'package:node_diary/ui/diaries/providers/diary_typography_provider.dart';
 import 'package:node_diary/ui/diaries/viewmodels/diary_text_appearance.dart';
 import 'package:node_diary/ui/diaries/widgets/diary_editor_drop_target.dart';
+import '../widgets/journal_entry_masthead.dart';
 import '../widgets/journal_paper.dart';
 import 'package:node_diary/ui/diaries/widgets/diary_floating_toolbar_surface.dart';
 import 'package:node_diary/ui/diaries/widgets/diary_toolbar_panel_limit.dart';
@@ -524,6 +525,9 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
     _contentController.blockSelection.active.addListener(_onBlockModeChanged);
     // 新建模式无需等详情查询，直接允许渲染编辑区域。
     _initialized = widget.diaryId == null;
+    // 自动套用模板会替换文档并放置光标。入场时先挡住编辑器因此抢到的焦点，
+    // 避免键盘与页面同时展开；入场结束后才允许正常的标题 / 正文焦点交接。
+    if (widget.diaryId == null) _contentFocusNode.canRequestFocus = false;
     final prepared = _isCreateEntry
         ? _controller.prepareCreateEntry(draftId: widget.createDraftId)
         : null;
@@ -534,12 +538,15 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
     if (initialAction != null) {
       // 等入场转场结束、草稿基线（模板）就绪后再拍：照片插在模板之后的光标处，
       // 草稿自动保存也从带着模板的基线算起。
-      _routeEntranceWaiter.schedule(
-        this,
-        () => unawaited(_runInitialAction(initialAction, prepared)),
-      );
+      _routeEntranceWaiter.schedule(this, () {
+        _contentFocusNode.canRequestFocus = true;
+        unawaited(_runInitialAction(initialAction, prepared));
+      });
     } else if (widget.diaryId == null) {
-      _routeEntranceWaiter.schedule(this, _contentFocusNode.requestFocus);
+      _routeEntranceWaiter.schedule(this, () {
+        _contentFocusNode.canRequestFocus = true;
+        if (!_titleFocusNode.hasFocus) _contentFocusNode.requestFocus();
+      });
     }
   }
 
@@ -899,15 +906,23 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
 
   /// 标题输入框。
   ///
-  /// 使用下划线风格，焦点态颜色高亮以提供明确输入反馈；字体跟随正文排版设置。
+  /// 常态沿用页眉的通栏墨线；取得焦点时显示输入下划线，字体跟随排版设置。
   Widget _buildTitleInput(
     BuildContext context, {
     required bool contentLocked,
     required DiaryTextAppearance appearance,
   }) {
     final colorScheme = Theme.of(context).colorScheme;
-    final titleStyle = appearance.titleStyle(
-      Theme.of(context).textTheme.headlineSmall,
+    final titleStyle = AppPageBackdrop.onBackgroundTextStyle(
+      context,
+      appearance.titleStyle(
+        Theme.of(context).textTheme.headlineSmall?.copyWith(
+          fontSize: 26,
+          height: 1.22,
+          fontWeight: FontWeight.w600,
+          color: colorScheme.onSurface,
+        ),
+      ),
     );
     return TextField(
       controller: _titleController,
@@ -915,6 +930,11 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
       enabled: !contentLocked,
       readOnly: contentLocked,
       textAlignVertical: TextAlignVertical.top,
+      minLines: 1,
+      maxLines: 2,
+      keyboardType: TextInputType.text,
+      textInputAction: TextInputAction.done,
+      inputFormatters: [FilteringTextInputFormatter.singleLineFormatter],
       buildCounter:
           (
             BuildContext context, {
@@ -944,12 +964,8 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
         contentPadding: const EdgeInsets.symmetric(vertical: 10),
         hintText: context.l10n.autoT0106,
         hintStyle: titleStyle?.copyWith(color: colorScheme.onSurfaceVariant),
-        border: UnderlineInputBorder(
-          borderSide: BorderSide(color: colorScheme.outlineVariant),
-        ),
-        enabledBorder: UnderlineInputBorder(
-          borderSide: BorderSide(color: colorScheme.outlineVariant),
-        ),
+        border: InputBorder.none,
+        enabledBorder: InputBorder.none,
         focusedBorder: UnderlineInputBorder(
           borderSide: BorderSide(color: colorScheme.primary, width: 2),
         ),
@@ -1123,15 +1139,26 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Divider(
-            height: 1,
-            thickness: 0.7,
-            color: Theme.of(context).colorScheme.outline,
-          ),
-          _buildTitleInput(
-            context,
-            contentLocked: contentLocked,
-            appearance: appearance,
+          ListenableBuilder(
+            listenable: _templates,
+            child: _buildTitleInput(
+              context,
+              contentLocked: contentLocked,
+              appearance: appearance,
+            ),
+            builder: (context, title) {
+              final name = templatesEnabled
+                  ? _templates.applied?.template.name
+                  : null;
+              return JournalEntryMasthead(
+                label: name != null && name.isNotEmpty
+                    ? name
+                    : widget.createDraftId == null
+                    ? context.l10n.autoT0134
+                    : context.l10n.autoT0135,
+                titleField: title!,
+              );
+            },
           ),
           // 正文为空时可以把这篇变成思维导图（开始写正文后自己收起）。
           if (_isCreateEntry &&

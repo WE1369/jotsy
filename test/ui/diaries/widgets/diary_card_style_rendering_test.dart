@@ -8,6 +8,8 @@ import 'package:node_diary/l10n/app_localizations.dart';
 import 'package:node_diary/ui/diaries/models/diary_card_style/diary_card_style.dart';
 import 'package:node_diary/ui/diaries/sections/diaries_list_section.dart';
 import 'package:node_diary/ui/diaries/sections/diary_head_section.dart';
+import 'package:node_diary/ui/diaries/widgets/diary_card/journal_checklist_line.dart';
+import 'package:node_diary/ui/diaries/widgets/diary_card/journal_index_row.dart';
 import 'package:node_diary/ui/widgets/image_viewer_hero.dart';
 import 'package:node_diary/ui/widgets/qweather_icon.dart';
 
@@ -20,6 +22,7 @@ DiaryWithTags _diary({
   String title = '卡片标题',
   String text = '正文摘要的内容',
   String? cover,
+  String? content,
   List<String> images = const <String>[],
   String metadata = '{"context":{"moodEmoji":"😊","weatherIconCode":"100"}}',
   bool pinned = false,
@@ -34,7 +37,7 @@ DiaryWithTags _diary({
       id: _idSeed,
       diaryId: id,
       title: title,
-      content: '[$embeds{"insert":${jsonEncode('$text\n')}}]',
+      content: content ?? '[$embeds{"insert":${jsonEncode('$text\n')}}]',
       contentText: text,
       metadata: metadata,
       cover: cover,
@@ -57,6 +60,8 @@ Future<void> _pump(
   DiaryLayoutMode layout = DiaryLayoutMode.list,
   Set<String> selected = const <String>{},
   bool selectionMode = false,
+  bool journalIndex = false,
+  void Function(String id, bool force)? onToggleSelection,
   bool opensLockedCapsulePage = true,
   void Function(DiaryWithTags diary)? onOpen,
   List<String> highlightTerms = const <String>[],
@@ -79,7 +84,8 @@ Future<void> _pump(
               onOpenEditor: (diary, _, _) {
                 onOpen?.call(diary);
               },
-              onToggleSelection: (_, _) {},
+              onToggleSelection: onToggleSelection ?? (_, _) {},
+              journalIndex: journalIndex,
               cardStyle: style,
               opensLockedCapsulePage: opensLockedCapsulePage,
               highlightTerms: highlightTerms,
@@ -103,6 +109,97 @@ Finder _icon(FaIconData icon) => find.byWidgetPredicate(
 );
 
 void main() {
+  testWidgets(
+    'journal progress follows recorded tasks and stays off custom or sealed cards',
+    (tester) async {
+      final content = jsonEncode([
+        {'insert': '带水'},
+        {
+          'insert': '\n',
+          'attributes': {'list': 'checked'},
+        },
+        {'insert': '取书'},
+        {
+          'insert': '\n',
+          'attributes': {'list': 'unchecked'},
+        },
+      ]);
+      final entry = _diary(content: content);
+      await _pump(tester, diaries: [entry]);
+      expect(find.byType(JournalChecklistLine), findsOneWidget);
+      expect(find.text('1/2'), findsOneWidget);
+      await _pump(
+        tester,
+        diaries: [entry],
+        style: _listMode((mode) => mode.copyWith(elementGap: 8)),
+      );
+      expect(find.byType(JournalChecklistLine), findsNothing);
+      await _pump(tester, diaries: [_diary(content: content, locked: true)]);
+      expect(find.byType(JournalChecklistLine), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'the paper index keeps tags, covers, opening, and long-press actions',
+    (tester) async {
+      final diary = _diary(cover: '/cover.png', pinned: true);
+      DiaryWithTags? opened;
+      var selected = false;
+      await _pump(
+        tester,
+        diaries: [diary],
+        journalIndex: true,
+        onOpen: (value) => opened = value,
+        onToggleSelection: (id, force) =>
+            selected = id == diary.diary.diaryId && force,
+      );
+      final row = find.byType(JournalIndexRow);
+      expect(row, findsOneWidget);
+      expect(
+        find.descendant(of: row, matching: find.byType(ImageHero)),
+        findsOneWidget,
+      );
+      expect(find.textContaining('生活'), findsWidgets);
+      final day = tester.getCenter(
+        find.descendant(of: row, matching: find.text('2')),
+      );
+      final title = tester.getCenter(find.text('卡片标题'));
+      expect(day.dx, lessThan(title.dx));
+      await tester.tap(find.text('卡片标题'));
+      expect(opened, diary);
+      await tester.longPress(find.text('卡片标题'));
+      expect(selected, isTrue);
+    },
+  );
+
+  testWidgets(
+    'the paper index respects waterfall, custom style, and sealed entries',
+    (tester) async {
+      final diary = _diary();
+      await _pump(
+        tester,
+        diaries: [diary],
+        journalIndex: true,
+        layout: DiaryLayoutMode.waterfall,
+      );
+      expect(find.byType(JournalIndexRow), findsNothing);
+      await _pump(
+        tester,
+        diaries: [diary],
+        journalIndex: true,
+        style: _listMode((mode) => mode.copyWith(elementGap: 8)),
+      );
+      expect(find.byType(JournalIndexRow), findsNothing);
+      await _pump(
+        tester,
+        diaries: [_diary(locked: true, text: '尚未解封的正文')],
+        journalIndex: true,
+      );
+      expect(find.byType(JournalIndexRow), findsNothing);
+      expect(find.textContaining('尚未解封的正文'), findsNothing);
+    },
+  );
+
   group('cover positions', () {
     testWidgets('end cover sits after the text', (tester) async {
       await _pump(

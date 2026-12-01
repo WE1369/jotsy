@@ -334,12 +334,14 @@ class DiariesPageController {
   /// 整页落进列表时其余卡片从这里让位（[MakeRoomController]）。
   Future<void> openCreateEditorWithDraftPrompt({
     bool fromCreateButton = false,
+    DateTime? day,
   }) async {
     final target = _state._scopeController.createTarget();
     if (fromCreateButton) _state._makeRoom.captureBaseline();
     final result = await runDiaryCreateEntryFlow(
       _state.context,
       _state.ref,
+      day: day,
       notebookId: target.notebookId,
       chapterId: target.chapterId,
       fromCreateButton: fromCreateButton,

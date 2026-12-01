@@ -11,6 +11,7 @@ import '../../../mind_maps/widgets/mind_map_card_outline.dart';
 import '../diary_item_tag_row.dart';
 import 'diary_card_badges.dart';
 import 'diary_card_lines.dart';
+import 'journal_checklist_line.dart';
 import 'diary_card_selection_mark.dart';
 
 /// 卡片的标题行：要显示的文字，以及它是否取自正文第一行（是时摘要从第二行
@@ -42,6 +43,7 @@ class DiaryCardBlocks extends StatelessWidget {
     required this.metaPosition,
     required this.selectionMarkDuration,
     this.commentCount = 0,
+    this.journalIndex = false,
     this.highlightTerms = const <String>[],
   });
 
@@ -62,6 +64,7 @@ class DiaryCardBlocks extends StatelessWidget {
 
   /// 这篇的留言条数（底栏的留言数；留言功能关闭时为 0）。
   final int commentCount;
+  final bool journalIndex;
 
   /// 搜索页的关键词；为空时标题与摘要是普通 `Text`，与改版前逐项相同。
   final List<String> highlightTerms;
@@ -154,7 +157,16 @@ class DiaryCardBlocks extends StatelessWidget {
     );
 
     final children = <Widget>[];
-    for (final block in style.content.blocks) {
+    // 目录左栏已承载日期和图钉；右栏以标题和摘要开头，保留标签和底栏信息。
+    final order = journalIndex
+        ? const [
+            DiaryCardBlock.title,
+            DiaryCardBlock.preview,
+            DiaryCardBlock.tags,
+            DiaryCardBlock.footer,
+          ]
+        : style.content.blocks;
+    for (final block in order) {
       final Widget? built = switch (block) {
         DiaryCardBlock.eyebrow =>
           hasEyebrow
@@ -188,7 +200,35 @@ class DiaryCardBlocks extends StatelessWidget {
           ),
         );
       }
+      if (block == DiaryCardBlock.footer && style.isDefault) {
+        final checklist = viewData.checklist;
+        if (checklist != null) {
+          children.add(
+            JournalChecklistLine(
+              done: checklist.done,
+              total: checklist.total,
+              ink: resolved.colorScheme.tertiary,
+              style: resolved.footerStyle?.copyWith(
+                color: appearance.bodyColor,
+              ),
+            ),
+          );
+          children.add(SizedBox(height: resolved.modeStyle.elementGap));
+        }
+      }
       children.add(built);
+      if (block == DiaryCardBlock.eyebrow && style.isDefault && !compact) {
+        children.add(
+          Padding(
+            padding: const EdgeInsets.only(top: 5),
+            child: Divider(
+              color: appearance.dividerColor,
+              height: 1,
+              thickness: .7,
+            ),
+          ),
+        );
+      }
     }
     return Column(
       crossAxisAlignment: resolved.centered
@@ -308,7 +348,7 @@ class DiaryCardBlocks extends StatelessWidget {
     }
     return _maybeHighlighted(
       preview,
-      maxLines: resolved.modeStyle.previewMaxLines,
+      maxLines: journalIndex ? 1 : resolved.modeStyle.previewMaxLines,
       style: resolved.previewStyle?.copyWith(color: appearance.previewColor),
     );
   }

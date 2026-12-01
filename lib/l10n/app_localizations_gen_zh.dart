@@ -5535,6 +5535,15 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get journalEntryIndex => '记录索引';
+
+  @override
+  String get journalSymbolKey => '速记符号';
+
+  @override
+  String get journalWriteEntry => '写速记';
+
+  @override
   String get bulletJournalDailyLog => '每日速记';
 
   @override

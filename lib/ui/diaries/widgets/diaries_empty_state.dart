@@ -4,12 +4,10 @@ import 'package:node_diary/l10n/app_localizations.dart';
 
 import '../../../app/theme/app_spacing.dart';
 import '../../app_surface/widgets/app_page_backdrop.dart';
+import 'journal_symbol_key.dart';
 
 /// 空白手帐展示速记符号；没有搜索结果时给出调整关键词的提示。
 ///
-/// 不放“新建”按钮：首页右下角（或底栏里）已有新建入口，空态里再放一个
-/// 会重复。整块直接画在页面背景上、不垫底色：玻璃 / 背景图时透出页面，
-/// 不出现一块实色；图标圆只用低透明度的主色，叠在任何底上都只是淡淡一层。
 class DiariesEmptyState extends StatelessWidget {
   const DiariesEmptyState({super.key, this.isSearchResultEmpty = false});
 
@@ -27,72 +25,7 @@ class DiariesEmptyState extends StatelessWidget {
     TextStyle? onBackground(TextStyle? style) =>
         AppPageBackdrop.onBackgroundTextStyle(context, style);
     final iconStyle = onBackground(TextStyle(color: scheme.primary));
-    if (!isSearchResultEmpty) {
-      return Padding(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
-        child: Align(
-          alignment: AlignmentDirectional.topStart,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 560),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.bulletJournalDailyLog,
-                  style: onBackground(
-                    theme.textTheme.titleLarge?.copyWith(
-                      color: scheme.onSurface,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                for (final (symbol, label) in [
-                  ('□', l10n.bulletLegendTasks),
-                  ('○', l10n.bulletLegendEvents),
-                  ('–', l10n.bulletLegendNotes),
-                ])
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: Row(
-                      children: [
-                        ExcludeSemantics(
-                          child: SizedBox(
-                            width: 33,
-                            child: Text(
-                              symbol,
-                              style: onBackground(theme.textTheme.titleLarge),
-                            ),
-                          ),
-                        ),
-                        Text(
-                          label,
-                          style: onBackground(theme.textTheme.bodyLarge),
-                        ),
-                        const SizedBox(width: 18),
-                        Expanded(
-                          child: Divider(
-                            thickness: 0.6,
-                            color: scheme.outlineVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                const SizedBox(height: 20),
-                Text(
-                  l10n.autoT0154,
-                  style: onBackground(
-                    theme.textTheme.bodyMedium?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
+    if (!isSearchResultEmpty) return const JournalSymbolKey();
 
     return Padding(
       padding: const EdgeInsets.only(

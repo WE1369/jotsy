@@ -6346,6 +6346,15 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get journalEntryIndex => 'Указатель записей';
+
+  @override
+  String get journalSymbolKey => 'Условные знаки';
+
+  @override
+  String get journalWriteEntry => 'Записать';
+
+  @override
   String get bulletJournalDailyLog => 'Дневной журнал';
 
   @override

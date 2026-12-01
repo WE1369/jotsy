@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import '../widgets/journal_paper.dart';
+import '../widgets/journal_entries_heading.dart';
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show RenderSliver, ScrollDirection;
+import 'package:flutter/rendering.dart'
+    show RenderAbstractViewport, RenderSliver, ScrollDirection;
 import 'package:flutter/scheduler.dart' show SchedulerBinding, SchedulerPhase;
 import 'package:node_diary/ui/widgets/delayed_loading_indicator.dart';
 import 'package:flutter/services.dart';
@@ -23,6 +25,7 @@ import 'package:node_diary/ui/diaries/pages/diary_search_page.dart';
 import 'package:node_diary/ui/diaries/controllers/diary_create_entry_flow.dart';
 import 'package:node_diary/ui/diaries/providers/diary_filters.dart';
 import 'package:node_diary/ui/diaries/sections/diary_head_section.dart';
+import 'package:node_diary/ui/home/providers/home_bar_settings_provider.dart';
 import 'package:node_diary/ui/home/widgets/home_bar/home_chrome_scope.dart';
 import 'package:node_diary/ui/home/widgets/home_bar/home_top_bar_surface.dart';
 import 'package:node_diary/ui/home/widgets/home_hint_visibility_scope.dart';
@@ -232,6 +235,10 @@ class _DiariesPage extends ConsumerState<DiariesPage>
   List<DiaryWithTags>? _cachedTagFilterVisibleItemsRef;
   String _cachedTagFilterKeyword = '';
   List<Tag> _cachedTagFilters = const <Tag>[];
+  final _journalWriteButtonKey = GlobalKey();
+  bool _preferCoverWriteButton = false;
+  bool _fabCheckScheduled = false;
+  bool? _reportedFabVisibility;
   bool _fabVisibleByScroll = true;
   double _fabScrollDeltaAccumulator = 0;
   int _visibleDiaryLimit = _diaryPageSize;
@@ -240,7 +247,7 @@ class _DiariesPage extends ConsumerState<DiariesPage>
   bool _isPagingCooldown = false;
   Timer? _pagingCooldownTimer;
   DiarySortMode _sortMode = DiarySortMode.updatedDesc;
-  DiaryLayoutMode _layoutMode = DiaryLayoutMode.waterfall;
+  DiaryLayoutMode _layoutMode = DiaryLayoutMode.list;
   bool _viewPreferencesLoaded = false;
   late final AnimationController _tagFilterExpansionController;
   double _tagFilterDragDelta = 0;
@@ -354,7 +361,6 @@ class _DiariesPage extends ConsumerState<DiariesPage>
       ..addListener(_handlePullHintChanged);
     widget.onCreateActionChanged?.call(_openCreateFromHomeFab);
     widget.onSearchActionChanged?.call(_controller.openSearchPage);
-    widget.onFabVisibilityChanged?.call(_fabVisibleByScroll);
     unawaited(_controller.restoreRememberedTagFiltersOnStartup());
     _listSwitchMotion = DiaryListSwitchMotion(vsync: this);
   }
@@ -371,7 +377,8 @@ class _DiariesPage extends ConsumerState<DiariesPage>
       widget.onSearchActionChanged?.call(_controller.openSearchPage);
     }
     if (oldWidget.onFabVisibilityChanged != widget.onFabVisibilityChanged) {
-      widget.onFabVisibilityChanged?.call(_fabVisibleByScroll);
+      _reportedFabVisibility = null;
+      _scheduleFabVisibilityCheck();
     }
   }
 
@@ -716,6 +723,15 @@ class _DiariesPage extends ConsumerState<DiariesPage>
         final cornerFab =
             !AppBreakpoints.of(context).isWide &&
             barStyle?.fabPlacement != HomeBarFabPlacement.inline;
+        _preferCoverWriteButton =
+            cornerFab &&
+            !MediaQuery.accessibleNavigationOf(context) &&
+            ref.watch(
+              homeBarSettingsProvider.select(
+                (s) => s.current.isDefault && s.behavior.isDefault,
+              ),
+            );
+        _scheduleFabVisibilityCheck();
         // 滚动条的“顶线”：始终固定在列表上方的高度——标签栏一行，玻璃顶栏
         // 时刊头收起后留下的状态栏那一条，多选时刊头也固定住。浮动的刊头
         // 时有时无，不算在内。
@@ -923,15 +939,24 @@ class _DiariesPage extends ConsumerState<DiariesPage>
                             ),
                             child: SizedBox(height: topContentGap),
                           ),
-                        if (!_isSelectionMode && scopeResolution.isAll)
+                        if (!_isSelectionMode &&
+                            scopeResolution.isAll &&
+                            filterState.keyword.trim().isEmpty &&
+                            filterState.selectedTagIds.isEmpty)
                           SliverToBoxAdapter(
                             child: Padding(
                               padding: EdgeInsets.symmetric(
                                 horizontal: contentInset + cardSideMargin,
                               ),
-                              child: const LaunchReveal(
+                              child: LaunchReveal(
                                 slot: LaunchRevealSlot.masthead,
-                                child: JournalMasthead(),
+                                child: JournalMasthead(
+                                  writeButtonKey: _journalWriteButtonKey,
+                                  onWrite: (day) => _controller
+                                      .openCreateEditorWithDraftPrompt(
+                                        day: day,
+                                      ),
+                                ),
                               ),
                             ),
                           ),
@@ -969,6 +994,20 @@ class _DiariesPage extends ConsumerState<DiariesPage>
                                 unawaited(_scopeController.createChild()),
                           ),
                         ),
+                        if (!_isSelectionMode &&
+                            scopeResolution.isAll &&
+                            displayedItems.isNotEmpty)
+                          SliverToBoxAdapter(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: contentInset + cardSideMargin,
+                              ),
+                              child: const LaunchReveal(
+                                slot: LaunchRevealSlot.filters,
+                                child: JournalEntriesHeading(),
+                              ),
+                            ),
+                          ),
                         KeyedSubtree(
                           key: _listSliverKey,
                           child: SliverPadding(
@@ -1008,6 +1047,7 @@ class _DiariesPage extends ConsumerState<DiariesPage>
                                       'diaries_list_${_layoutMode.name}',
                                     ),
                                     diaries: displayedItems,
+                                    journalIndex: true,
                                     commentCounts:
                                         ref
                                             .watch(diaryCommentCountsProvider)
@@ -1418,6 +1458,8 @@ class _DiariesPage extends ConsumerState<DiariesPage>
       return false;
     }
 
+    _scheduleFabVisibilityCheck();
+
     // 用户自己滑动列表（拖动或滚轮；快速滚动条的跳转不算）。
     if (notification is UserScrollNotification &&
         notification.direction != ScrollDirection.idle) {
@@ -1635,6 +1677,37 @@ class _DiariesPage extends ConsumerState<DiariesPage>
       return;
     }
     _fabVisibleByScroll = visible;
-    widget.onFabVisibilityChanged?.call(visible);
+    _scheduleFabVisibilityCheck();
+  }
+
+  void _scheduleFabVisibilityCheck() {
+    if (_fabCheckScheduled || widget.onFabVisibilityChanged == null) return;
+    _fabCheckScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _fabCheckScheduled = false;
+      if (!mounted) return;
+      var visible = _fabVisibleByScroll;
+      final buttonContext = _journalWriteButtonKey.currentContext;
+      if (_preferCoverWriteButton && buttonContext != null) {
+        final button = buttonContext.findRenderObject();
+        final position = Scrollable.maybeOf(buttonContext)?.position;
+        if (button is RenderBox &&
+            button.hasSize &&
+            position != null &&
+            position.hasViewportDimension) {
+          final viewport = RenderAbstractViewport.maybeOf(button);
+          if (viewport != null) {
+            final middle =
+                viewport.getOffsetToReveal(button, 0).offset -
+                position.pixels +
+                button.size.height / 2;
+            visible = middle < 0 || middle > position.viewportDimension;
+          }
+        }
+      }
+      if (_reportedFabVisibility == visible) return;
+      _reportedFabVisibility = visible;
+      widget.onFabVisibilityChanged?.call(visible);
+    });
   }
 }

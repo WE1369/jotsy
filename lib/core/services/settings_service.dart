@@ -482,11 +482,9 @@ class SettingsService {
   String get diarySortModeRaw =>
       _prefs.getString(_keyDiarySortMode) ?? 'updatedDesc';
 
-  /// 首页日记布局，没选过时默认瀑布流：列表的卡片可左滑归档，与左右滑动
-  /// 切换 Tab、上下滑动时的斜向手势容易混淆而误归档（#311）；瀑布流不挂
-  /// 侧滑。解析与未知值回落见 `DiaryViewPreferences`。
+  /// 首页首次以手帐目录的单列布局打开，已保存的布局仍取用户的选择。
   String get diaryLayoutModeRaw =>
-      _prefs.getString(_keyDiaryLayoutMode) ?? 'waterfall';
+      _prefs.getString(_keyDiaryLayoutMode) ?? 'list';
 
   String? get diaryToolbarOrderRaw => diaryToolbarOrderRawNotifier.value;
   String? get diaryToolbarHiddenItemsRaw =>

@@ -144,6 +144,8 @@ void main() {
   testWidgets('the title owns input before any body text has been entered', (
     tester,
   ) async {
+    // 这里特意覆盖空白页：首次安装的默认每日速记本身已经包含正文块。
+    await settings.setDiaryTemplatePrefsRaw('{"v":1}');
     await pumpPage(tester);
     final editor = tester.widget<DiaryEditor>(find.byType(DiaryEditor));
     final titleFinder = find.byType(TextField).first;

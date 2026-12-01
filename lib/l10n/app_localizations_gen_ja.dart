@@ -5649,6 +5649,15 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get journalEntryIndex => '記録の索引';
+
+  @override
+  String get journalSymbolKey => '記号の見方';
+
+  @override
+  String get journalWriteEntry => '記録を書く';
+
+  @override
   String get bulletJournalDailyLog => 'デイリーログ';
 
   @override

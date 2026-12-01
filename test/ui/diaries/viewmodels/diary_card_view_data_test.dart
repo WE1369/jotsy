@@ -34,6 +34,80 @@ Diary _diary({
 void main() {
   setUp(DiaryCardViewData.debugClearCache);
 
+  test('only written checklist rows contribute to journal progress', () {
+    final doc = {
+      'document': {
+        'type': 'page',
+        'children': [
+          {
+            'type': 'todo_list',
+            'data': {
+              'delta': [
+                {'insert': 'Task'},
+              ],
+              'checked': true,
+            },
+            'children': [
+              {
+                'type': 'todo_list',
+                'data': {
+                  'delta': [
+                    {'insert': 'Follow-up'},
+                  ],
+                  'checked': false,
+                },
+              },
+            ],
+          },
+          {
+            'type': 'todo_list',
+            'data': {
+              'delta': [
+                {'insert': '  '},
+              ],
+            },
+          },
+          {
+            'type': 'paragraph',
+            'data': {
+              'delta': [
+                {'insert': 'todo_list'},
+              ],
+            },
+          },
+        ],
+      },
+    };
+    final journal = DiaryCardViewData.of(_diary(content: jsonEncode(doc)));
+    expect(journal.checklist, (done: 1, total: 2));
+    expect(DiaryCardViewData.of(_diary(id: 'plain')).checklist, isNull);
+    expect(
+      DiaryCardViewData.of(
+        _diary(id: 'broken', content: '{todo_list'),
+      ).checklist,
+      isNull,
+    );
+  });
+
+  test('older Quill checklist entries use the same journal progress', () {
+    final content = jsonEncode([
+      {'insert': 'First'},
+      {
+        'insert': '\n',
+        'attributes': {'list': 'checked'},
+      },
+      {'insert': 'Second'},
+      {
+        'insert': '\n',
+        'attributes': {'list': 'unchecked'},
+      },
+    ]);
+    expect(DiaryCardViewData.of(_diary(content: content)).checklist, (
+      done: 1,
+      total: 2,
+    ));
+  });
+
   test('parses context fields written by the publish composer', () {
     final data = DiaryCardViewData.of(
       _diary(

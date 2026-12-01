@@ -7834,6 +7834,18 @@
       }
     }
   },
+  "journalEntryIndex": "记录索引",
+  "@journalEntryIndex": {
+    "description": "Section heading for the list of journal entries."
+  },
+  "journalSymbolKey": "速记符号",
+  "@journalSymbolKey": {
+    "description": "Heading of the quick reference for bullet symbols."
+  },
+  "journalWriteEntry": "写速记",
+  "@journalWriteEntry": {
+    "description": "Action to write a journal entry on the selected date."
+  },
   "bulletJournalDailyLog": "每日速记",
   "@bulletJournalDailyLog": {
     "description": "Name of the bullet journal daily log template."

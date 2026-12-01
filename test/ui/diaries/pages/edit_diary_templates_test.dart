@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:node_diary/core/services/day_photo_library.dart';
 import 'package:node_diary/ui/diaries/pages/edit_diary_page.dart';
+import 'package:node_diary/ui/diaries/widgets/journal_entry_masthead.dart';
 import 'package:node_diary/ui/diary_templates/models/built_in/diary_template_built_ins.dart';
 import 'package:node_diary/ui/diary_templates/models/diary_template_prefs.dart';
 import 'package:node_diary/ui/diary_templates/models/diary_template_auto_rule.dart';
@@ -104,6 +105,14 @@ void main() {
           brightness: brightness,
         );
         expect(titleText(tester), todayDaily(DateTime(2026, 3, 5)));
+        final masthead = find.byType(JournalEntryMasthead);
+        expect(
+          find.descendant(
+            of: masthead,
+            matching: find.text(h.l10n.bulletJournalDailyLog),
+          ),
+          findsOneWidget,
+        );
         final editor = tester
             .widget<DiaryEditor>(find.byType(DiaryEditor))
             .controller;
@@ -141,6 +150,10 @@ void main() {
             .controller;
         expect(reopened.document.root.children[1].attributes['checked'], true);
         expect(titleText(tester), todayDaily(DateTime(2026, 3, 5)));
+        expect(
+          tester.widget<JournalEntryMasthead>(masthead).label,
+          h.l10n.autoT0135,
+        );
         await h.unmount();
       },
     );

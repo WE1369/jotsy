@@ -10128,6 +10128,24 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{Also replaces the name, cover, chapters and other settings of 1 existing notebook} other{Also replaces the name, cover, chapters and other settings of {count} existing notebooks}}'**
   String backupImportModeOverwriteNotebooksExtra(int count);
 
+  /// Section heading for the list of journal entries.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry index'**
+  String get journalEntryIndex;
+
+  /// Heading of the quick reference for bullet symbols.
+  ///
+  /// In en, this message translates to:
+  /// **'Bullet key'**
+  String get journalSymbolKey;
+
+  /// Action to write a journal entry on the selected date.
+  ///
+  /// In en, this message translates to:
+  /// **'Write an entry'**
+  String get journalWriteEntry;
+
   /// Name of the bullet journal daily log template.
   ///
   /// In en, this message translates to:

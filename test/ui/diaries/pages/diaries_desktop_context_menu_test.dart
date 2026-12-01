@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:node_diary/core/database/app_database.dart';
 import 'package:node_diary/core/services/app_features.dart';
 import 'package:node_diary/ui/diaries/widgets/diary_card/diary_card_context_menu.dart';
+import 'package:node_diary/ui/diaries/widgets/diary_card/journal_index_row.dart';
 import 'package:node_diary/ui/diaries/widgets/diary_swipe_action_item.dart';
 import 'package:node_diary/ui/widgets/expressive_menu/expressive_menu.dart';
 import 'package:node_diary/ui/widgets/expressive_menu/expressive_menu_panel.dart';
@@ -51,11 +52,17 @@ void main() {
     for (final label in _allItems) {
       expect(find.text(label), findsOneWidget, reason: label);
     }
-    // 菜单的起始角贴着指针（卡片中心）。
+    // 菜单贴住实际点击点，写满上半屏的手帐页会让菜单改向上弹出。
     final cardCenter = tester.getCenter(wideCard('menu title 1'));
-    final menuTop = tester.getTopLeft(find.byType(ExpressiveMenuPanel));
-    expect(menuTop.dx, moreOrLessEquals(cardCenter.dx, epsilon: 0.01));
-    expect(menuTop.dy, moreOrLessEquals(cardCenter.dy, epsilon: 0.01));
+    final menu = tester.getRect(find.byType(ExpressiveMenuPanel));
+    expect(menu.left, moreOrLessEquals(cardCenter.dx, epsilon: 0.01));
+    expect(
+      cardCenter.dy,
+      anyOf(
+        moreOrLessEquals(menu.top, epsilon: 0.01),
+        moreOrLessEquals(menu.bottom, epsilon: 0.01),
+      ),
+    );
 
     await tester.tap(find.text('Pin'));
     await tester.pumpAndSettle();
@@ -167,28 +174,31 @@ void main() {
     await unmountWideDiariesPage(tester);
   }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
-  testWidgets('android cards keep swipe-to-archive', (tester) async {
+  testWidgets('android opens the dated index with swipe-to-archive', (
+    tester,
+  ) async {
     await pumpWideDiariesPage(
       tester,
       size: const Size(400, 800),
       diaries: _diaries('swipe', 2),
-      // 侧滑只挂在列表布局上（瀑布流不挂，#311）。
-      preferences: wideListLayoutPreferences,
     );
+    expect(find.byType(JournalIndexRow), findsNWidgets(2));
     expect(find.byType(DiarySwipeActionItem), findsNWidgets(2));
     await unmountWideDiariesPage(tester);
   });
 
-  testWidgets('the default waterfall layout has no swipe-to-archive', (
+  testWidgets('a saved waterfall layout has no swipe-to-archive', (
     tester,
   ) async {
-    // #311：没选过布局时首页是瀑布流，左右滑动切 Tab 不会误归档。
+    // 切换过瀑布流的用户仍能横向滑动切换 Tab。
     await pumpWideDiariesPage(
       tester,
       size: const Size(400, 800),
-      diaries: _diaries('default', 2),
+      diaries: _diaries('waterfall', 2),
+      preferences: const {'app.settings.diary_layout_mode': 'waterfall'},
     );
     expect(find.byType(MakeRoomSliverMasonryGrid), findsOneWidget);
+    expect(find.byType(JournalIndexRow), findsNothing);
     expect(wideListCards, findsNWidgets(2));
     expect(find.byType(DiarySwipeActionItem), findsNothing);
     await unmountWideDiariesPage(tester);

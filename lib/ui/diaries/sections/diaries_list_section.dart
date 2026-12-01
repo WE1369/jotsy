@@ -71,6 +71,7 @@ class DiariesListSection extends StatelessWidget {
     this.isSearchResultEmpty = false,
     this.emptyState,
     this.cardStyle = DiaryCardStyle.defaults,
+    this.journalIndex = false,
     this.moodPalette,
     this.enableCoverHero = true,
     this.opensLockedCapsulePage = true,
@@ -90,6 +91,9 @@ class DiariesListSection extends StatelessWidget {
 
   /// 视图层已过滤/排序后的日记数据。
   final List<DiaryWithTags> diaries;
+
+  /// Only the home list requests a dated paper index for its classic style.
+  final bool journalIndex;
 
   /// 每篇的留言条数（键为日记业务 id）：卡片底栏的留言数。调用方读
   /// `diaryCommentCountsProvider`（留言功能关闭时为空表）；本区块不读
@@ -442,12 +446,19 @@ class DiariesListSection extends StatelessWidget {
   }) {
     final diaryId = diary.diary.diaryId;
     final anchor = AppPlatform.isDesktop ? selectionAnchor : null;
+    final useIndex =
+        journalIndex &&
+        !resolved.compact &&
+        resolved.style.isDefault &&
+        !AppPageBackdrop.of(context).wantsBackground;
+    final radius = useIndex ? 0.0 : resolved.cornerRadius;
     // 新建日记发表后整页收回的落点（MorphLiveTarget）：平时原样绘制。
     Widget card = MorphLiveTarget(
       tag: DiaryCreateMorph.cardTag(diaryId),
-      borderRadius: resolved.cornerRadius,
+      borderRadius: radius,
       child: DiaryCard(
         diary: diary,
+        journalIndex: useIndex,
         resolved: resolved,
         selected: selectedDiaryIds.contains(diaryId),
         isSelectionMode: isSelectionMode,
@@ -480,7 +491,7 @@ class DiariesListSection extends StatelessWidget {
       card = DiaryCardReadingRing(
         diaryId: diaryId,
         active: diaryId == readingDiaryId,
-        radius: resolved.cornerRadius,
+        radius: radius,
         locator: readingCardLocator,
         child: card,
       );
@@ -522,7 +533,7 @@ class DiariesListSection extends StatelessWidget {
         icon: swipeActionIcon,
         actionColor: swipeActionBackgroundColor ?? colorScheme.primaryContainer,
         actionIconColor: swipeActionIconColor ?? colorScheme.onPrimaryContainer,
-        borderRadius: resolved.cornerRadius,
+        borderRadius: radius,
         onSwiped: () => onArchiveDiary!(diaryId),
         // 右滑留给日记页拉出日记本卡组（卡片只有左滑归档）。
         releaseStartDrags: true,

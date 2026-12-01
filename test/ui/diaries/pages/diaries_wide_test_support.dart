@@ -145,8 +145,7 @@ class WideDiaryDatabase extends AppDatabase {
   }
 }
 
-/// 首页布局选为列表的设置：没选过时默认瀑布流（#311），测列表专属行为
-/// （内容列宽、左滑归档）的用例经 [pumpWideDiariesPage] 的 `preferences` 传入。
+/// 需要明确模拟已保存单列设置时使用。
 const Map<String, Object> wideListLayoutPreferences = <String, Object>{
   'app.settings.diary_layout_mode': 'list',
 };

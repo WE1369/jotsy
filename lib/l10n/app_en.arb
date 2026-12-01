@@ -7834,6 +7834,18 @@
       }
     }
   },
+  "journalEntryIndex": "Entry index",
+  "@journalEntryIndex": {
+    "description": "Section heading for the list of journal entries."
+  },
+  "journalSymbolKey": "Bullet key",
+  "@journalSymbolKey": {
+    "description": "Heading of the quick reference for bullet symbols."
+  },
+  "journalWriteEntry": "Write an entry",
+  "@journalWriteEntry": {
+    "description": "Action to write a journal entry on the selected date."
+  },
   "bulletJournalDailyLog": "Daily log",
   "@bulletJournalDailyLog": {
     "description": "Name of the bullet journal daily log template."

@@ -32,8 +32,8 @@ void main() {
     expect(parseLayout('list'), DiaryLayoutMode.list);
   });
 
-  test('empty or unknown layout values fall back to the waterfall default', () {
-    expect(parseLayout(''), DiaryLayoutMode.waterfall);
-    expect(parseLayout('grid'), DiaryLayoutMode.waterfall);
+  test('empty or unknown layout values fall back to the journal list', () {
+    expect(parseLayout(''), DiaryLayoutMode.list);
+    expect(parseLayout('grid'), DiaryLayoutMode.list);
   });
 }

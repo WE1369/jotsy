@@ -6181,6 +6181,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get journalEntryIndex => 'Entry index';
+
+  @override
+  String get journalSymbolKey => 'Bullet key';
+
+  @override
+  String get journalWriteEntry => 'Write an entry';
+
+  @override
   String get bulletJournalDailyLog => 'Daily log';
 
   @override

@@ -7887,6 +7887,18 @@
       }
     }
   },
+  "journalEntryIndex": "記録の索引",
+  "@journalEntryIndex": {
+    "description": "Section heading for the list of journal entries."
+  },
+  "journalSymbolKey": "記号の見方",
+  "@journalSymbolKey": {
+    "description": "Heading of the quick reference for bullet symbols."
+  },
+  "journalWriteEntry": "記録を書く",
+  "@journalWriteEntry": {
+    "description": "Action to write a journal entry on the selected date."
+  },
   "bulletJournalDailyLog": "デイリーログ",
   "@bulletJournalDailyLog": {
     "description": "Name of the bullet journal daily log template."

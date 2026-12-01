@@ -17,11 +17,14 @@ import '../../models/time_capsule.dart';
 import '../../pages/locked_diary_page.dart';
 import '../../viewmodels/diary_card_resolved_style.dart';
 import '../../viewmodels/diary_card_view_data.dart';
+import '../../viewmodels/diary_card_surface_spec.dart';
 import '../diary_selection_surface.dart';
 import 'diary_card_blocks.dart';
 import 'diary_card_content.dart';
 import 'diary_card_locked_content.dart';
 import 'diary_card_selection_mark.dart';
+import 'diary_card_badges.dart';
+import 'journal_index_row.dart';
 
 /// 打开日记：整条数据 + 从封面抓取的共享元素画面 + 卡片展开成整页的起点
 /// （后两者都可能为 null；拿到的一方负责释放，用不上时调用 `dispose`）。
@@ -71,6 +74,7 @@ class DiaryCard extends StatefulWidget {
     required this.onOpenEditor,
     required this.onToggleSelection,
     this.enableCoverHero = true,
+    this.journalIndex = false,
     this.opensLockedCapsulePage = true,
     this.onTapIntercept,
     this.commentCount = 0,
@@ -92,6 +96,7 @@ class DiaryCard extends StatefulWidget {
   /// 展开成整页的起点（[ContainerTransformSource]）。设置页预览与宽窗口双栏
   /// （选中只在右栏阅读、不推入路由）里关闭，避免与真实列表的同名 Hero 冲突。
   final bool enableCoverHero;
+  final bool journalIndex;
 
   /// 点按未解封胶囊是否进入封存页；设置页预览的示例胶囊不是真实日记，
   /// 关闭后改为走 [onOpenEditor]。
@@ -123,6 +128,7 @@ class DiaryCard extends StatefulWidget {
       isSelectionMode == other.isSelectionMode &&
       maxVisibleTags == other.maxVisibleTags &&
       enableCoverHero == other.enableCoverHero &&
+      journalIndex == other.journalIndex &&
       opensLockedCapsulePage == other.opensLockedCapsulePage &&
       (onTapIntercept == null) == (other.onTapIntercept == null) &&
       commentCount == other.commentCount &&
@@ -150,7 +156,8 @@ class DiaryCard extends StatefulWidget {
     // 的模糊封面不参与共享元素。
     final coverAnchor = enableCoverHero ? ImageViewerHeroAnchor() : null;
     final style = resolved.style;
-    final radius = resolved.cornerRadius;
+    final useIndex = journalIndex && !isLockedCapsule;
+    final radius = useIndex ? 0.0 : resolved.cornerRadius;
     // 卡片封面：样式关闭“用正文第一张图当封面”时只认手动设置的封面。
     final cover = viewData.cardCover(firstImage: style.content.firstImageCover);
 
@@ -171,7 +178,9 @@ class DiaryCard extends StatefulWidget {
       final hasCover =
           cover != null &&
           resolved.modeStyle.coverPosition != DiaryCardCoverPosition.hidden;
-      final metaPosition = resolved.metaPositionFor(hasCover: hasCover);
+      final metaPosition = useIndex
+          ? DiaryCardMetaPosition.footer
+          : resolved.metaPositionFor(hasCover: hasCover);
       final titleLine = DiaryCardBlocks.titleLine(
         style.content,
         title: entry.title,
@@ -179,6 +188,7 @@ class DiaryCard extends StatefulWidget {
         untitled: l10n.autoT0033,
       );
       final blocks = DiaryCardBlocks(
+        journalIndex: useIndex,
         diary: diary,
         viewData: viewData,
         title: titleLine,
@@ -192,20 +202,38 @@ class DiaryCard extends StatefulWidget {
         commentCount: commentCount,
         highlightTerms: highlightTerms,
       );
-      final indicators = blocks.buildIndicators(onCover: true);
-      content = DiaryCardContent(
-        diary: diary,
-        viewData: viewData,
-        cover: cover,
-        resolved: resolved,
-        appearance: appearance,
-        blocks: blocks,
-        coverAnchor: coverAnchor,
-        coverIndicators:
-            metaPosition == DiaryCardMetaPosition.cover && !indicators.isEmpty
-            ? indicators
-            : null,
-      );
+      if (useIndex) {
+        content = JournalIndexRow(
+          date: entry.createdAt,
+          diaryId: diaryId,
+          blocks: blocks,
+          cover: cover,
+          coverAnchor: coverAnchor,
+          pin: entry.isPinned
+              ? DiaryCardPinBadge(
+                  color: appearance.accentColor,
+                  compact: true,
+                  showLabel: false,
+                  scale: resolved.metaScale,
+                )
+              : null,
+        );
+      } else {
+        final indicators = blocks.buildIndicators(onCover: true);
+        content = DiaryCardContent(
+          diary: diary,
+          viewData: viewData,
+          cover: cover,
+          resolved: resolved,
+          appearance: appearance,
+          blocks: blocks,
+          coverAnchor: coverAnchor,
+          coverIndicators:
+              metaPosition == DiaryCardMetaPosition.cover && !indicators.isEmpty
+              ? indicators
+              : null,
+        );
+      }
       markOverlay =
           DiaryCardBlocks.selectionMarkHost(
             hasTitle: titleLine != null,
@@ -225,7 +253,15 @@ class DiaryCard extends StatefulWidget {
       diaryId: diaryId,
       selected: selected,
       compact: resolved.compact,
-      spec: appearance.surface,
+      spec: useIndex
+          ? DiaryCardSurfaceSpec(
+              color: resolved.colorScheme.surface.withValues(alpha: 0),
+              radius: radius,
+              borderColor: appearance.dividerColor,
+              borderWidth: 0,
+              shadows: const [],
+            )
+          : appearance.surface,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(radius),
         child: Stack(

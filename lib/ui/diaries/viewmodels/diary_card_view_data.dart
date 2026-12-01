@@ -3,7 +3,10 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import '../../../core/database/app_database.dart';
+import '../../../core/database/diary_blocks/diary_blocks_codec.dart';
 import '../../../core/database/diary_blocks/diary_blocks_media.dart';
+import '../../../core/database/diary_blocks/diary_blocks_schema.dart';
+import '../../../core/database/diary_blocks/diary_blocks_walk.dart';
 import '../../../core/database/mind_map/mind_map_blocks.dart';
 import '../../../core/database/mind_map/mind_map_document.dart';
 import '../../../utils/text_stats.dart';
@@ -130,6 +133,34 @@ class DiaryCardViewData {
   /// 正文字数（口径见 [TextStats]）。懒计算：只有显示字数角标的样式才会
   /// 扫描整段纯文本。
   late final int wordCount = TextStats.countWords(_contentText);
+
+  /// 速记卡只统计写了内容的任务，空白模板的待填行不计入进度。
+  late final ({int done, int total})? checklist = _readChecklist();
+
+  ({int done, int total})? _readChecklist() {
+    // 正常写出的块与旧 Delta 分别使用 todo_list、checked/unchecked。
+    // 转义过字段名的导入文件仍进完整解码；大部分普通笔记无需重复解析正文。
+    if (!_contentJson.contains(kDiaryBlockTodoList) &&
+        !_contentJson.contains('checked') &&
+        !_contentJson.contains(r'\u')) {
+      return null;
+    }
+    var total = 0;
+    var done = 0;
+    for (final (node, _) in walkDiaryBlocks(
+      decodeStoredDiaryBlocks(_contentJson),
+    )) {
+      if (node[kDiaryBlockTypeKey] != kDiaryBlockTodoList ||
+          diaryBlockText(node).trim().isEmpty) {
+        continue;
+      }
+      total++;
+      if (diaryBlockData(node)[kDiaryBlockCheckedKey] == true) {
+        done++;
+      }
+    }
+    return total == 0 ? null : (done: done, total: total);
+  }
 
   /// 日记里手动设置的封面（去首尾空白）；没设时为 null。
   late final String? explicitCover = _resolveExplicitCover();

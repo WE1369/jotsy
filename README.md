@@ -1,25 +1,27 @@
 # Bullet Journal
 
-基于 [CikeSeven/Jotsy v1.1.0](https://github.com/CikeSeven/Jotsy/tree/3b50c512dfcf6640b5e8a2b3ba25be21296ccea9) 的 Android 子弹笔记应用。本分支于 2026-11-23 增加每日速记和独立应用标识。版本 0.1.1，包名 `app.bulletjournal.mobile`，可与 Jotsy 同时安装。项目沿用 [GPLv3](LICENSE)。
+基于 [CikeSeven/Jotsy v1.1.0](https://github.com/CikeSeven/Jotsy/tree/3b50c512dfcf6640b5e8a2b3ba25be21296ccea9) 的 Android 子弹笔记应用。正式包名为 `app.bulletjournal.mobile`；插画体验版使用 `app.bulletjournal.mobile.preview`。项目沿用 [GPLv3](LICENSE)。
 
-## 开始记录
+## 插画体验版 0.2.0
 
-1. 在 Android 7.0 或更高版本的手机上打开 `Bullet-Journal-0.1.1.apk` 并安装。通用包包含 ARM64、32 位 ARM 和 x86-64 三种架构。
-2. 点首页「＋」打开当日速记。任务行支持勾选，事件用空心圆，笔记用短横线。每项写一行，按回车可继续同类记录。
-3. 发表后可以从首页或日历重新打开。选中其他日期再新建，即可补写当天的记录。默认模板可以在模板设置中更换，也可以选择空白页。
+本版适用于 Android 7.0 及以上的 ARM64 手机。安装后，桌面上会出现 **Bullet Journal Preview**。它与 0.1.1 分开安装、分开存储，旧版里的记录可以继续在旧版中打开。[下载安装包和查看界面截图](https://github.com/WE1369/jotsy/releases/tag/v0.2.0)
 
-首版功能进度与后续改造见[首版改造清单](docs/bullet_journal_v1.md)。
+1. 在山河版画封面下点选本周某天，再点「写速记」。新建页采用所选日期，点击今天会沿用当前时间。
+2. 首次使用默认以单栏目录浏览笔记。日期和标题沿版心对齐，带勾选任务的文章会显示完成进度。原有布局偏好可以在视图菜单中切换。
+3. 在编辑页勾选任务、用空心圆记事件、用短横线记笔记。植物藏书票与标题一起位于正文之外，较大字号下标题可换行。
+
+正式版 0.1.1 提供通用 Android 安装包，可在[历史版本](https://github.com/WE1369/jotsy/releases/tag/v0.1.1)下载。首版完整功能计划见[改造清单](docs/bullet_journal_v1.md)。
 
 ## 从源码构建
 
-使用仓库 `.github/actions/setup-flutter/action.yml` 指定的 Flutter 和 JDK 17 或 21，配置 Android SDK。准备自己的 Android 签名密钥，在本机创建 `android/key.properties`，填写 `storeFile`（密钥文件绝对路径）、`storePassword`、`keyAlias`、`keyPassword`。后续覆盖升级需要同一签名。
+使用仓库 `.github/actions/setup-flutter/action.yml` 指定的 Flutter 和 JDK 21，配置 Android SDK。构建体验版时在本机准备签名密钥及 `android/preview-key.properties`，其中填写 `storeFile`（密钥文件绝对路径）、`storePassword`、`keyAlias`、`keyPassword`。保管好密钥，同包名的后续升级需要同一签名。
 
 ```sh
 flutter pub get --enforce-lockfile
-flutter build apk --release
+ORG_GRADLE_PROJECT_journalPreview=true flutter build apk --release --target-platform=android-arm64
 ```
 
-安装包位于 `build/app/outputs/flutter-apk/app-release.apk`。下方为所用上游版本的项目说明，其发布链接指向 Jotsy。
+安装包位于 `build/app/outputs/flutter-apk/app-release.apk`。正式包使用 `android/key.properties`，通过 `flutter build apk --release` 构建。下方为上游版本的项目说明。
 
 <details>
 <summary>Jotsy v1.1.0 原项目说明</summary>
