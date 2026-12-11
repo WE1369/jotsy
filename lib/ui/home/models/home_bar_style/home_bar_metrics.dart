@@ -35,8 +35,8 @@ abstract final class HomeBarMetrics {
   /// 文字的行高倍数。
   static const double labelLineHeight = 1.2;
 
-  /// 格子里内容（图标 + 间距 + 文字）上下各留的白：默认参数下格高 46，
-  /// 图标框 22 + 间距 3 + 文字 13.2 约 38，上下各约 4。文字放大到 1.3 倍时
+  /// 格子里内容（图标 + 间距 + 文字）上下各留的白：默认参数下格高 48，
+  /// 图标框 22 + 间距 3 + 文字 15 共 40，上下各 4。文字放大到 1.3 倍时
   /// 多出的高度也从这里让出，不会溢出指示器。
   static const double labeledContentPadding = 4;
 

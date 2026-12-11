@@ -75,15 +75,15 @@ void main() {
   group('geometry', () {
     test('the defaults keep the reviewed proportions', () {
       final labeled = _resolve(glass, _light);
-      // 图标框 22 + 间距 3 + 文字 13.2 + 上下各 4，取整为 46；栏高再加两道
+      // 图标框 22 + 间距 3 + 文字 15 + 上下各 4，为 48；栏高再加两道
       // 6 的缝。
       expect(labeled.itemWidth, 60);
-      expect(labeled.itemHeight, 46);
+      expect(labeled.itemHeight, 48);
       expect(labeled.itemInset, 6);
-      expect(labeled.barHeight, 58);
+      expect(labeled.barHeight, 60);
       expect(labeled.iconSize, 20);
       expect(labeled.iconBox, 22);
-      expect(labeled.labelSize, 11);
+      expect(labeled.labelSize, 12.5);
       expect(labeled.labelGap, 3);
 
       final selected = _resolve(
@@ -133,8 +133,8 @@ void main() {
       expect(roomy.barHeight, 64);
 
       final focus = _resolve(HomeBarPreset.focus.style, _light);
-      expect(focus.itemHeight, 46);
-      expect(focus.barHeight, 54);
+      expect(focus.itemHeight, 48);
+      expect(focus.barHeight, 56);
     });
 
     test('every preset fits five tabs on a 360-wide phone without '
@@ -170,13 +170,13 @@ void main() {
 
     test('a lower roundness keeps the indicator concentric', () {
       final rounded = _resolve(HomeBarPreset.rounded.style, _light);
-      // 栏高 58：胶囊圆角 0.45 × 29，指示器再减去 6 的缝。
-      expect(rounded.cornerRadius, closeTo(13.05, 1e-9));
-      expect(rounded.indicatorRadius, closeTo(7.05, 1e-9));
+      // 栏高 60：胶囊圆角 0.45 × 30，指示器再减去 6 的缝。
+      expect(rounded.cornerRadius, closeTo(13.5, 1e-9));
+      expect(rounded.indicatorRadius, closeTo(7.5, 1e-9));
 
       // 圆角比缝还小时指示器为直角，不出现负数。
       final square = _resolve(glass.copyWith(roundness: 0.1), _light);
-      expect(square.cornerRadius, closeTo(2.9, 1e-9));
+      expect(square.cornerRadius, closeTo(3.0, 1e-9));
       expect(square.indicatorRadius, 0);
     });
 
@@ -250,15 +250,15 @@ void main() {
   group('colors', () {
     test('the foreground uses the theme colors', () {
       final resolved = _resolve(glass, _light);
-      expect(resolved.selectedForeground, _light.primary);
+      expect(resolved.selectedForeground, _light.onPrimaryContainer);
       expect(resolved.unselectedForeground, _light.onSurfaceVariant);
     });
 
     test('the indicator and outline are tuned per brightness', () {
       final light = _resolve(glass, _light);
       final dark = _resolve(glass, _dark);
-      expect(light.indicatorColor, _light.primary.withValues(alpha: 0.12));
-      expect(dark.indicatorColor, _dark.primary.withValues(alpha: 0.20));
+      expect(light.indicatorColor, _light.primaryContainer);
+      expect(dark.indicatorColor, _dark.primaryContainer);
       // 描边是边缘的反光：亮色用最亮的表面色，暗色用 onSurface，都是
       // 半透明的高光而不是灰色轮廓。
       expect(_opaque(light.borderColor), _light.surfaceContainerLowest);

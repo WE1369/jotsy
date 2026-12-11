@@ -207,9 +207,12 @@ class DiaryCardBlocks extends StatelessWidget {
             JournalChecklistLine(
               done: checklist.done,
               total: checklist.total,
-              ink: resolved.colorScheme.tertiary,
+              ink: journalIndex
+                  ? resolved.colorScheme.primary
+                  : resolved.colorScheme.tertiary,
               style: resolved.footerStyle?.copyWith(
                 color: appearance.bodyColor,
+                fontSize: journalIndex ? 13 : null,
               ),
             ),
           );
@@ -271,7 +274,12 @@ class DiaryCardBlocks extends StatelessWidget {
           child: _maybeHighlighted(
             title,
             maxLines: m.titleMaxLines,
-            style: resolved.titleStyle?.copyWith(color: appearance.titleColor),
+            style: resolved.titleStyle?.copyWith(
+              color: appearance.titleColor,
+              fontSize: journalIndex ? 20 : null,
+              height: journalIndex ? 1.25 : null,
+              fontWeight: journalIndex ? FontWeight.w700 : null,
+            ),
           ),
         ),
         mark,
@@ -349,7 +357,13 @@ class DiaryCardBlocks extends StatelessWidget {
     return _maybeHighlighted(
       preview,
       maxLines: journalIndex ? 1 : resolved.modeStyle.previewMaxLines,
-      style: resolved.previewStyle?.copyWith(color: appearance.previewColor),
+      style: resolved.previewStyle?.copyWith(
+        color: journalIndex
+            ? resolved.colorScheme.onSurfaceVariant
+            : appearance.previewColor,
+        fontSize: journalIndex ? 15.5 : null,
+        height: journalIndex ? 1.42 : null,
+      ),
     );
   }
 

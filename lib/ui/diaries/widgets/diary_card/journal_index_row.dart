@@ -34,92 +34,101 @@ class JournalIndexRow extends StatelessWidget {
         ? DateFormat.MMM(locale).format(local)
         : DateFormat.yMMM(locale).format(local);
     final material = MaterialLocalizations.of(context);
-    final railWidth = MediaQuery.textScalerOf(
-      context,
-    ).scale(52).clamp(52.0, 82.0);
-    final hairline = scheme.outline.withValues(alpha: .42);
+    final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+    final monthStyle = theme.textTheme.bodyMedium?.copyWith(
+      fontSize: 14,
+      height: 1.3,
+      color: scheme.onSurfaceVariant,
+    );
+    final dayStyle = theme.textTheme.headlineSmall?.copyWith(
+      fontSize: 28,
+      height: 1.08,
+      fontWeight: FontWeight.w700,
+      fontFeatures: const [FontFeature.tabularFigures()],
+      color: DateUtils.isSameDay(local, DateTime.now())
+          ? scheme.primary
+          : scheme.onSurface,
+    );
+    final thumbnail = cover == null
+        ? null
+        : DiaryCardCoverHero(
+            diaryId: diaryId,
+            anchor: coverAnchor,
+            borderRadius: BorderRadius.circular(6),
+            child: DiaryCardCoverImage(
+              source: cover!,
+              width: 40,
+              height: 40,
+              radius: 6,
+            ),
+          );
     return DecoratedBox(
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: hairline, width: .7)),
+        border: Border(
+          bottom: BorderSide(color: scheme.outlineVariant, width: .7),
+        ),
       ),
       child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(2, 7, 2, 12),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: railWidth,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Semantics(
-                    label: material.formatFullDate(local),
-                    excludeSemantics: true,
-                    child: Column(
+        padding: const EdgeInsetsDirectional.fromSTEB(2, 9, 2, 12),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final stacked = box.maxWidth / scale < 235;
+            final dateLabel = Semantics(
+              label: material.formatFullDate(local),
+              excludeSemantics: true,
+              child: stacked
+                  ? Text(
+                      DateFormat.yMMMd(locale).format(local),
+                      style: monthStyle,
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          month,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: scheme.onSurfaceVariant,
-                            letterSpacing: .25,
-                            fontWeight: FontWeight.w600,
-                          ),
+                          material.formatDecimal(local.day),
+                          style: dayStyle,
                         ),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            material.formatDecimal(local.day),
-                            style: theme.textTheme.displaySmall?.copyWith(
-                              fontFamily: 'InstrumentSerif',
-                              fontFamilyFallback: const ['HarmonyOSSansSC'],
-                              fontSize: 38,
-                              height: 1,
-                              color: scheme.onSurface,
-                            ),
-                          ),
-                        ),
+                        Text(month, style: monthStyle),
                       ],
                     ),
+            );
+            if (stacked) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [dateLabel, ?pin, ?thumbnail],
                   ),
-                  if (cover case final source?)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 7),
-                      child: DiaryCardCoverHero(
-                        diaryId: diaryId,
-                        anchor: coverAnchor,
-                        borderRadius: BorderRadius.circular(3),
-                        child: DiaryCardCoverImage(
-                          source: source,
-                          width: 42,
-                          height: 42,
-                          radius: 3,
-                        ),
-                      ),
-                    ),
-                  if (pin case final badge?)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child: badge,
-                    ),
+                  const SizedBox(height: 6),
+                  blocks,
                 ],
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  border: BorderDirectional(
-                    start: BorderSide(color: scheme.outlineVariant, width: .7),
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: (54 * scale).clamp(54.0, 86.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      dateLabel,
+                      if (pin != null) ...[const SizedBox(height: 5), pin!],
+                      if (thumbnail != null) ...[
+                        const SizedBox(height: 6),
+                        thumbnail,
+                      ],
+                    ],
                   ),
                 ),
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 14),
-                  child: blocks,
-                ),
-              ),
-            ),
-          ],
+                const SizedBox(width: 12),
+                Expanded(child: blocks),
+              ],
+            );
+          },
         ),
       ),
     );

@@ -1213,7 +1213,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get autoT0153 => '別のキーワードで試してみてください。';
 
   @override
-  String get autoT0154 => '「＋」から最初のデイリーログを書きましょう。';
+  String get autoT0154 => '日付を選び、「記録を書く」をタップして最初のログを始めましょう。';
 
   @override
   String get autoT0156 => '表紙を読み込めませんでした';

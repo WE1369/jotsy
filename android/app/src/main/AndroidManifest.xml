@@ -50,7 +50,7 @@
     <application
         android:label="${journalApplicationLabel}"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@mipmap/journal_launcher"
         android:requestLegacyExternalStorage="true">
         <!-- 待办提醒：到点弹出、开机 / 更新后重新排定、通知上的“完成 /
              稍后提醒”按钮（不打开应用，在后台引擎里处理）。 -->

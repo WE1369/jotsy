@@ -270,8 +270,8 @@ void main() {
       rect.bottom,
       _screenHeight - _gestureInset - HomeBarMetrics.bottomGap,
     );
-    // 默认样式：格高 46 + 上下两道 6 的缝。
-    expect(rect.height, 58);
+    // 默认样式：格高 48 + 上下两道 6 的缝。
+    expect(rect.height, 60);
     expect(tester.widget<BackdropFilter>(_pillBackdrop).enabled, isTrue);
     expect(_glassUnderOpacity(tester), isFalse);
     await _unmount(tester);
@@ -557,7 +557,7 @@ void main() {
 
   testWidgets('changing the style reshapes the pill live', (tester) async {
     final settings = await _pumpHome(tester, diaryCount: 3);
-    expect(tester.getSize(_pill), const Size(_pillWidth, 58));
+    expect(tester.getSize(_pill), const Size(_pillWidth, 60));
 
     const compact = HomeBarStyle(labelMode: HomeBarLabelMode.never);
     unawaited(settings.setHomeBarStyleRaw(_raw(compact)));
@@ -568,7 +568,7 @@ void main() {
 
     unawaited(settings.setHomeBarStyleRaw(null));
     await tester.pumpAndSettle();
-    expect(tester.getSize(_pill), const Size(_pillWidth, 58));
+    expect(tester.getSize(_pill), const Size(_pillWidth, 60));
     expect(_homeScaffold(tester).extendBody, isTrue);
     expect(tester.takeException(), isNull);
     await _unmount(tester);

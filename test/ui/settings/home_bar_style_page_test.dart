@@ -208,8 +208,8 @@ void main() {
     tester.widget<SettingsSliderTile>(inset).onChangeEnd!(3.6);
     await tester.pumpAndSettle();
     expect(storedHomeBarSettings(settings).current.itemInset, 4);
-    // 栏高 = 格高 46 + 两道 4 的缝。
-    expect(tester.getSize(_pill).height, 54);
+    // 栏高 = 格高 48 + 两道 4 的缝。
+    expect(tester.getSize(_pill).height, 56);
     expect(tester.takeException(), isNull);
   });
 
@@ -295,7 +295,7 @@ void main() {
   ) async {
     final (settings, l10n) = await pumpHomeBarStylePage(tester);
     await openHomeBarStyleTab(tester, l10n.homeBarStyleTabAppearance);
-    expect(tester.getSize(_pill).height, 58);
+    expect(tester.getSize(_pill).height, 60);
 
     await tapHomeBarOption(
       tester,

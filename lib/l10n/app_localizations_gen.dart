@@ -2259,7 +2259,7 @@ abstract class AppLocalizations {
   /// Auto-generated metadata for autoT0154.
   ///
   /// In en, this message translates to:
-  /// **'Tap + to start your first daily log.'**
+  /// **'Choose a date and tap “Write an entry” to start your first log.'**
   String get autoT0154;
 
   /// Auto-generated metadata for autoT0156.

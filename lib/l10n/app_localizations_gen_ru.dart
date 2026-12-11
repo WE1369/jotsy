@@ -1278,7 +1278,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get autoT0153 => 'Попробуйте другое ключевое слово.';
 
   @override
-  String get autoT0154 => 'Нажмите «+», чтобы начать первую запись.';
+  String get autoT0154 =>
+      'Выберите день и нажмите «Записать», чтобы создать первую запись.';
 
   @override
   String get autoT0156 => 'Не удалось загрузить обложку';

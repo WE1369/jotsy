@@ -1249,7 +1249,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get autoT0153 => 'Try another keyword.';
 
   @override
-  String get autoT0154 => 'Tap + to start your first daily log.';
+  String get autoT0154 =>
+      'Choose a date and tap “Write an entry” to start your first log.';
 
   @override
   String get autoT0156 => 'Cover load failed';

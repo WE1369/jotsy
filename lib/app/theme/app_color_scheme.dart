@@ -42,38 +42,62 @@ ColorScheme appColorSchemeFromSeed(
       dynamicSchemeVariant: DynamicSchemeVariant.monochrome,
     );
   }
+  // 旧版的备份会显式保存当时的默认种子。恢复后使用本版纸面，其余自选颜色照常解析。
+  final journalSeed = seed.toARGB32() == 0xFF4A4037
+      ? const Color(SettingsService.defaultThemeSeedColorValue)
+      : seed;
   final scheme = ColorScheme.fromSeed(
-    seedColor: seed,
+    seedColor: journalSeed,
     brightness: brightness,
     dynamicSchemeVariant: variant,
   );
-  if (seed.toARGB32() == SettingsService.defaultThemeSeedColorValue) {
+  if (journalSeed.toARGB32() == SettingsService.defaultThemeSeedColorValue) {
     final dark = brightness == Brightness.dark;
     return scheme.copyWith(
-      surface: dark ? const Color(0xFF25231F) : const Color(0xFFFAF6EC),
-      onSurface: dark ? const Color(0xFFF1EADA) : const Color(0xFF342E29),
+      surface: dark ? const Color(0xFF192219) : const Color(0xFFFAFBF3),
+      onSurface: dark ? const Color(0xFFF1F4E7) : const Color(0xFF2C3628),
       onSurfaceVariant: dark
-          ? const Color(0xFFCEC4B3)
-          : const Color(0xFF61594D),
-      primary: dark ? const Color(0xFFE4D3B9) : const Color(0xFF4A4037),
+          ? const Color(0xFFBCC8B1)
+          : const Color(0xFF506049),
+      primary: dark ? const Color(0xFFBDDCA4) : const Color(0xFF4C7038),
+      onPrimary: dark ? const Color(0xFF213719) : const Color(0xFFFFFFFF),
       primaryContainer: dark
-          ? const Color(0xFF50483B)
-          : const Color(0xFFE8DDC9),
+          ? const Color(0xFF364B2B)
+          : const Color(0xFFDBEDC9),
       onPrimaryContainer: dark
-          ? const Color(0xFFF2E8D7)
-          : const Color(0xFF382E25),
+          ? const Color(0xFFE1F3CF)
+          : const Color(0xFF2F4B22),
+      secondaryContainer: dark
+          ? const Color(0xFF3C4733)
+          : const Color(0xFFE5EAD8),
+      onSecondaryContainer: dark
+          ? const Color(0xFFE6EBD9)
+          : const Color(0xFF3C4B31),
+      tertiary: dark ? const Color(0xFFFFB88E) : const Color(0xFF8B4924),
+      onTertiary: dark ? const Color(0xFF49270E) : const Color(0xFFFFFFFF),
+      tertiaryContainer: dark
+          ? const Color(0xFF66391E)
+          : const Color(0xFFFFDFC9),
+      onTertiaryContainer: dark
+          ? const Color(0xFFFFE4D4)
+          : const Color(0xFF562C14),
+      surfaceContainerLowest: dark
+          ? const Color(0xFF131A13)
+          : const Color(0xFFFFFFFF),
       surfaceContainerLow: dark
-          ? const Color(0xFF2C2923)
-          : const Color(0xFFF6F0E3),
+          ? const Color(0xFF1F291E)
+          : const Color(0xFFF3F5E9),
       surfaceContainer: dark
-          ? const Color(0xFF332F29)
-          : const Color(0xFFF1EADB),
+          ? const Color(0xFF273124)
+          : const Color(0xFFEDF1E3),
       surfaceContainerHigh: dark
-          ? const Color(0xFF39352F)
-          : const Color(0xFFEDE4D4),
+          ? const Color(0xFF303C2C)
+          : const Color(0xFFE7ECDD),
       surfaceContainerHighest: dark
-          ? const Color(0xFF403B33)
-          : const Color(0xFFE6DDCC),
+          ? const Color(0xFF3B4735)
+          : const Color(0xFFE0E6D5),
+      outline: dark ? const Color(0xFF8E9D83) : const Color(0xFF708066),
+      outlineVariant: dark ? const Color(0xFF414F3B) : const Color(0xFFCFD8C2),
     );
   }
   return isAchromaticColor(seed) ? _withoutHue(scheme) : scheme;

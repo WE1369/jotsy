@@ -99,9 +99,9 @@ class HomeBarResolvedStyle {
           ? scheme.onSurface.withValues(alpha: 0.16)
           : scheme.surfaceContainerLowest.withValues(alpha: 0.80),
       shadowColor: scheme.shadow.withValues(alpha: dark ? 0.32 : 0.12),
-      // 指示器铺满一整格，面积大，颜色要比小块时更淡才不显得闷。
-      indicatorColor: scheme.primary.withValues(alpha: dark ? 0.20 : 0.12),
-      selectedForeground: scheme.primary,
+      // 选中项使用成对的容器与前景色，带照片的页面也能读清标签。
+      indicatorColor: scheme.primaryContainer,
+      selectedForeground: scheme.onPrimaryContainer,
       unselectedForeground: scheme.onSurfaceVariant,
     );
   }

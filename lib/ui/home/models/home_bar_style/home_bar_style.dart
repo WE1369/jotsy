@@ -56,7 +56,7 @@ class HomeBarStyle {
     this.itemWidth = 60,
     this.itemInset = 6,
     this.itemIconSize = 20,
-    this.itemLabelSize = 11,
+    this.itemLabelSize = 12.5,
     this.itemLabelGap = 3,
     this.fabPlacement = HomeBarFabPlacement.above,
     this.labelMode = HomeBarLabelMode.always,

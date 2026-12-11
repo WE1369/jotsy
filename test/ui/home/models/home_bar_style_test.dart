@@ -16,7 +16,7 @@ void main() {
       expect(style.itemWidth, 60);
       expect(style.itemInset, 6);
       expect(style.itemIconSize, 20);
-      expect(style.itemLabelSize, 11);
+      expect(style.itemLabelSize, 12.5);
       expect(style.itemLabelGap, 3);
       expect(style.labelMode, HomeBarLabelMode.always);
       expect(style.fabPlacement, HomeBarFabPlacement.above);

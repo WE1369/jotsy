@@ -15,8 +15,15 @@ if (localPropertiesFile.exists()) {
 }
 
 val journalPreview = providers.gradleProperty("journalPreview").map { it.toBooleanStrict() }.getOrElse(false)
+val journalLeaf = providers.gradleProperty("journalLeaf").map { it.toBooleanStrict() }.getOrElse(false)
+require(!(journalPreview && journalLeaf)) { "Select one journal package at a time" }
+val signingPropertiesName = when {
+    journalLeaf -> "leaf-key.properties"
+    journalPreview -> "preview-key.properties"
+    else -> "key.properties"
+}
 val keystoreProperties = Properties()
-val keystorePropertiesFile = rootProject.file(if (journalPreview) "preview-key.properties" else "key.properties")
+val keystorePropertiesFile = rootProject.file(signingPropertiesName)
 
 if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
@@ -59,7 +66,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.bulletjournal.mobile" + if (journalPreview) ".preview" else ""
+        applicationId = when {
+            journalLeaf -> "app.bulletjournal.mobile.leaf"
+            journalPreview -> "app.bulletjournal.mobile.preview"
+            else -> "app.bulletjournal.mobile"
+        }
         manifestPlaceholders["journalApplicationLabel"] = if (journalPreview) "Bullet Journal Preview" else "Bullet Journal"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion

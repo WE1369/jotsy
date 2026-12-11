@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:node_diary/app/theme/app_color_scheme.dart';
 import 'package:node_diary/app/theme/theme.dart';
+import 'package:node_diary/core/services/settings_service.dart';
 import 'package:node_diary/ui/widgets/color_palette_families.dart';
 
 List<Color> get _grays =>
@@ -170,6 +171,36 @@ void main() {
       expect(selection.colorIndex, 0);
     });
   });
+
+  test(
+    'journal text and action labels have sufficient contrast in both themes',
+    () {
+      for (final brightness in Brightness.values) {
+        final colors = appColorSchemeFromSeed(
+          const Color(SettingsService.defaultThemeSeedColorValue),
+          brightness,
+        );
+        // Restoring a backup with the previous default seed restores the journal palette too.
+        expect(
+          appColorSchemeFromSeed(const Color(0xFF4A4037), brightness),
+          colors,
+        );
+        for (final (ink, paper) in [
+          (colors.onSurface, colors.surface),
+          (colors.onSurfaceVariant, colors.surface),
+          (colors.onPrimary, colors.primary),
+          (colors.onPrimaryContainer, colors.primaryContainer),
+          (colors.primary, colors.surface),
+          (colors.onSecondaryContainer, colors.secondaryContainer),
+        ]) {
+          final a = ink.computeLuminance();
+          final b = paper.computeLuminance();
+          final ratio = a > b ? (a + .05) / (b + .05) : (b + .05) / (a + .05);
+          expect(ratio, greaterThanOrEqualTo(4.5), reason: '$ink on $paper');
+        }
+      }
+    },
+  );
 
   test('chromatic seeds are unchanged', () {
     for (final seed in <Color>[

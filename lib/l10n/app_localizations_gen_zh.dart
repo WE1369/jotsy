@@ -1204,7 +1204,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get autoT0153 => '换个关键词再试试吧～';
 
   @override
-  String get autoT0154 => '点「＋」写下第一篇每日速记。';
+  String get autoT0154 => '选一天，点「写速记」记下第一条。';
 
   @override
   String get autoT0156 => '封面加载失败';

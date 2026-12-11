@@ -16,104 +16,72 @@ class JournalSymbolKey extends StatelessWidget {
     final scheme = theme.colorScheme;
     final l10n = context.l10n;
     final entries = [
-      (FontAwesomeIcons.square, l10n.bulletLegendTasks, scheme.tertiary),
-      (FontAwesomeIcons.circle, l10n.bulletLegendEvents, scheme.secondary),
-      (FontAwesomeIcons.minus, l10n.bulletLegendNotes, scheme.primary),
+      (FontAwesomeIcons.square, l10n.bulletLegendTasks),
+      (FontAwesomeIcons.circle, l10n.bulletLegendEvents),
+      (FontAwesomeIcons.minus, l10n.bulletLegendNotes),
     ];
-    final rule = BorderSide(color: scheme.outlineVariant, width: .7);
+    final labelStyle = AppPageBackdrop.onBackgroundTextStyle(
+      context,
+      theme.textTheme.bodyMedium?.copyWith(
+        color: scheme.onSurface,
+        fontWeight: FontWeight.w600,
+      ),
+    );
+    final iconStyle = AppPageBackdrop.onBackgroundTextStyle(
+      context,
+      TextStyle(color: scheme.primary),
+    );
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(8, 3, 8, 22),
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 2, 4, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           JournalSectionHeading(label: l10n.journalSymbolKey),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: scheme.surfaceContainerLow,
-              border: Border.fromBorderSide(rule),
-              borderRadius: const BorderRadius.all(Radius.circular(4)),
-            ),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final stacked =
-                    constraints.maxWidth <
-                    MediaQuery.textScalerOf(context).scale(13) * 18;
-                final cells = <Widget>[];
-                for (var i = 0; i < entries.length; i++) {
-                  final (icon, label, pigment) = entries[i];
-                  final mark = ExcludeSemantics(
-                    child: Container(
-                      width: 36,
-                      height: 32,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: pigment.withValues(alpha: .12),
-                        borderRadius: const BorderRadiusDirectional.only(
-                          topStart: Radius.circular(7),
-                          topEnd: Radius.circular(3),
-                          bottomStart: Radius.circular(3),
-                          bottomEnd: Radius.circular(8),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final stacked =
+                  constraints.maxWidth <
+                  MediaQuery.textScalerOf(context).scale(14) * 18;
+              final cells = [
+                for (final (icon, label) in entries)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      ExcludeSemantics(
+                        child: FaIcon(
+                          icon,
+                          size: 16,
+                          color: iconStyle?.color,
+                          shadows: iconStyle?.shadows,
                         ),
                       ),
-                      child: FaIcon(icon, size: 16, color: pigment),
-                    ),
-                  );
-                  final meaning = Text(
-                    label,
-                    textAlign: stacked ? TextAlign.start : TextAlign.center,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: scheme.onSurface,
-                    ),
-                  );
-                  final cell = Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: stacked ? 8 : 13,
-                    ),
-                    decoration: i == 0
-                        ? null
-                        : BoxDecoration(
-                            border: stacked
-                                ? Border(top: rule)
-                                : BorderDirectional(start: rule),
-                          ),
-                    child: stacked
-                        ? Row(
-                            children: [
-                              mark,
-                              const SizedBox(width: 12),
-                              Expanded(child: meaning),
-                            ],
-                          )
-                        : Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              mark,
-                              const SizedBox(height: 6),
-                              meaning,
-                            ],
-                          ),
-                  );
-                  cells.add(stacked ? cell : Expanded(child: cell));
-                }
-                return stacked
-                    ? Column(children: cells)
-                    : IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: cells,
-                        ),
-                      );
-              },
-            ),
+                      const SizedBox(width: 7),
+                      Flexible(child: Text(label, style: labelStyle)),
+                    ],
+                  ),
+              ];
+              return stacked
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 10,
+                      children: cells,
+                    )
+                  : Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        for (final cell in cells) Expanded(child: cell),
+                      ],
+                    );
+            },
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Text(
             l10n.autoT0154,
             style: AppPageBackdrop.onBackgroundTextStyle(
               context,
-              theme.textTheme.bodySmall?.copyWith(
+              theme.textTheme.bodyMedium?.copyWith(
+                fontSize: 15,
+                height: 1.45,
                 color: scheme.onSurfaceVariant,
               ),
             ),

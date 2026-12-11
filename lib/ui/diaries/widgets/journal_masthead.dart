@@ -76,11 +76,7 @@ class _JournalMastheadState extends State<JournalMasthead>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final dark = theme.brightness == Brightness.dark;
-    final accent = dark ? const Color(0xFFE9AA88) : const Color(0xFF94442F);
-    final ink = dark ? const Color(0xFFA8D4C6) : const Color(0xFF193E3B);
+    final colors = Theme.of(context).colorScheme;
     final first = MaterialLocalizations.of(context).firstDayOfWeekIndex;
     final offset = (_today.weekday - first) % 7;
     final days = List.generate(
@@ -92,171 +88,171 @@ class _JournalMastheadState extends State<JournalMasthead>
         : _today;
     final locale = Localizations.localeOf(context).toString();
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _PrintedCover(title: context.l10n.appTitle),
-          ColoredBox(
-            color: colors.surface,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(3, 8, 3, 2),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Material(
+        color: colors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(color: colors.outlineVariant),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _DayHeading(
+              date: chosen,
+              locale: locale,
+              writeButton: FilledButton.icon(
+                key: widget.writeButtonKey,
+                onPressed: _opening ? null : () => _write(chosen),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(0, 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                icon: const FaIcon(FontAwesomeIcons.pen, size: 15),
+                label: Text(context.l10n.journalWriteEntry),
+              ),
+            ),
+            Divider(height: 1, thickness: .8, color: colors.outlineVariant),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
                 children: [
-                  Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(5, 0, 3, 5),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                DateFormat.yMMMMd(locale).format(chosen),
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  color: ink,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              Text(
-                                DateFormat.EEEE(locale).format(chosen),
-                                style: theme.textTheme.labelMedium?.copyWith(
-                                  color: colors.onSurfaceVariant,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Flexible(
-                          flex: 0,
-                          child: FilledButton.icon(
-                            key: widget.writeButtonKey,
-                            onPressed: _opening ? null : () => _write(chosen),
-                            style: FilledButton.styleFrom(
-                              backgroundColor: dark
-                                  ? const Color(0xFFA7CABB)
-                                  : const Color(0xFF254944),
-                              foregroundColor: dark
-                                  ? const Color(0xFF142E2A)
-                                  : const Color(0xFFFFF6DF),
-                              minimumSize: const Size(0, 42),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(5),
-                              ),
-                            ),
-                            icon: const FaIcon(
-                              FontAwesomeIcons.penNib,
-                              size: 14,
-                            ),
-                            label: Text(context.l10n.journalWriteEntry),
-                          ),
-                        ),
-                      ],
+                  for (final day in days)
+                    Expanded(
+                      child: _DayTab(
+                        day: day,
+                        chosen: DateUtils.isSameDay(day, chosen),
+                        today: DateUtils.isSameDay(day, _today),
+                        onTap: () => setState(() => _picked = day),
+                      ),
                     ),
-                  ),
-                  Divider(
-                    height: 1,
-                    thickness: .7,
-                    color: colors.outlineVariant,
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 3),
-                    child: Row(
-                      children: [
-                        for (final day in days)
-                          Expanded(
-                            child: _DayTab(
-                              day: day,
-                              chosen: DateUtils.isSameDay(day, chosen),
-                              today: DateUtils.isSameDay(day, _today),
-                              locale: locale,
-                              accent: accent,
-                              onTap: () => setState(() => _picked = day),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                  Divider(height: 1, thickness: .7, color: colors.outline),
                 ],
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
 
-/// 刊名保留在原画左上天空的留白里；大屏拆为书脊和图版以保留图的比例。
-class _PrintedCover extends StatelessWidget {
-  const _PrintedCover({required this.title});
-  final String title;
+/// 日期与写入入口排在同一张日历页，放大字号时让按钮自然换行。
+class _DayHeading extends StatelessWidget {
+  const _DayHeading({
+    required this.date,
+    required this.locale,
+    required this.writeButton,
+  });
+  final DateTime date;
+  final String locale;
+  final Widget writeButton;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) {
-      final wide = box.maxWidth > 560;
-      final height = wide ? 235.0 : box.maxWidth * 9 / 16;
-      final artWidth = wide ? height * 16 / 9 : box.maxWidth;
-      final ratio = MediaQuery.devicePixelRatioOf(context);
-      return Semantics(
-        header: true,
-        label: title,
-        excludeSemantics: true,
-        child: Container(
-          height: height,
-          decoration: const BoxDecoration(color: Color(0xFFF3DCAE)),
-          child: Stack(
-            fit: StackFit.expand,
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final brand = Text(
+      context.l10n.appTitle,
+      style: theme.textTheme.titleMedium?.copyWith(
+        fontWeight: FontWeight.w700,
+        letterSpacing: -.4,
+        color: colors.onSurfaceVariant,
+      ),
+    );
+    final dateHeading = Semantics(
+      header: true,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            DateFormat.MMMMd(locale).format(date),
+            style: theme.textTheme.headlineMedium?.copyWith(
+              fontSize: 32,
+              height: 1.14,
+              fontWeight: FontWeight.w700,
+              color: colors.onSurface,
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            '${DateFormat.y(locale).format(date)} · ${DateFormat.EEEE(locale).format(date)}',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 12, 10),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+          if (box.maxWidth / scale < 276) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                brand,
+                const SizedBox(height: 6),
+                OverflowBar(
+                  alignment: MainAxisAlignment.spaceBetween,
+                  spacing: 10,
+                  overflowSpacing: 6,
+                  children: [dateHeading, writeButton],
+                ),
+              ],
+            );
+          }
+          final ratio = MediaQuery.devicePixelRatioOf(context);
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Align(
-                alignment: Alignment.centerRight,
-                child: Image(
-                  fit: BoxFit.cover,
-                  width: artWidth,
-                  height: height,
-                  image: boundedImageProvider(
-                    const AssetImage('assets/art/journal_cover.webp'),
-                    width: (artWidth * ratio).round(),
-                    height: (height * ratio).round(),
-                    cover: true,
-                  ),
-                  frameBuilder: expressiveImageFrameBuilder,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [brand, const SizedBox(height: 10), dateHeading],
                 ),
               ),
-              PositionedDirectional(
-                top: height * .055,
-                start: box.maxWidth * (wide ? .035 : .044),
-                width: wide ? box.maxWidth - artWidth + 45 : box.maxWidth * .47,
-                height: height * .54,
-                child: FittedBox(
-                  alignment: AlignmentDirectional.topStart,
-                  fit: BoxFit.contain,
-                  child: Text(
-                    title.replaceFirst(' ', '\n'),
-                    style: const TextStyle(
-                      fontFamily: 'InstrumentSerif',
-                      fontSize: 59,
-                      height: .88,
-                      fontWeight: FontWeight.w400,
-                      letterSpacing: -1.8,
-                      color: Color(0xFF153C38),
+              const SizedBox(width: 12),
+              Flexible(
+                flex: 0,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: Image(
+                        width: 96,
+                        height: 64,
+                        fit: BoxFit.contain,
+                        excludeFromSemantics: true,
+                        color: theme.brightness == Brightness.dark
+                            ? colors.onSurfaceVariant
+                            : null,
+                        colorBlendMode: BlendMode.multiply,
+                        image: boundedImageProvider(
+                          const AssetImage('assets/art/journal_city.webp'),
+                          width: (96 * ratio).round(),
+                          height: (64 * ratio).round(),
+                        ),
+                        frameBuilder: expressiveImageFrameBuilder,
+                      ),
                     ),
-                  ),
+                    const SizedBox(height: 4),
+                    writeButton,
+                  ],
                 ),
               ),
             ],
-          ),
-        ),
-      );
-    },
-  );
+          );
+        },
+      ),
+    );
+  }
 }
 
 class _DayTab extends StatelessWidget {
@@ -264,61 +260,72 @@ class _DayTab extends StatelessWidget {
     required this.day,
     required this.chosen,
     required this.today,
-    required this.locale,
-    required this.accent,
     required this.onTap,
   });
   final DateTime day;
   final bool chosen;
   final bool today;
-  final String locale;
-  final Color accent;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final material = MaterialLocalizations.of(context);
-    final ink = chosen ? accent : theme.colorScheme.onSurface;
-    final narrowDay = material.narrowWeekdays[day.weekday % 7];
     return Semantics(
       label: material.formatFullDate(day),
       button: true,
       selected: chosen,
       excludeSemantics: true,
       onTap: onTap,
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(7),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 48),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: chosen ? accent.withValues(alpha: .13) : null,
-              borderRadius: BorderRadius.circular(7),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  narrowDay,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: chosen ? accent : theme.colorScheme.onSurfaceVariant,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(10),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                material.narrowWeekdays[day.weekday % 7],
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: chosen ? colors.primary : colors.onSurfaceVariant,
+                  fontWeight: chosen ? FontWeight.w700 : FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Container(
+                constraints: const BoxConstraints(minWidth: 29, minHeight: 29),
+                padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
+                decoration: BoxDecoration(
+                  color: chosen ? colors.primaryContainer : null,
+                  border: chosen || today
+                      ? Border.all(
+                          color: colors.primary,
+                          width: chosen ? 1.4 : 1,
+                        )
+                      : null,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Align(
+                  widthFactor: 1,
+                  heightFactor: 1,
+                  child: Text(
+                    material.formatDecimal(day.day),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: chosen
+                          ? colors.onPrimaryContainer
+                          : colors.onSurface,
+                      fontWeight: chosen || today
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                    ),
                   ),
                 ),
-                Text(
-                  DateFormat('d', locale).format(day),
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: ink,
-                    fontWeight: chosen || today
-                        ? FontWeight.w800
-                        : FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

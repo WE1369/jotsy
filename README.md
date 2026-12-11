@@ -2,26 +2,26 @@
 
 基于 [CikeSeven/Jotsy v1.1.0](https://github.com/CikeSeven/Jotsy/tree/3b50c512dfcf6640b5e8a2b3ba25be21296ccea9) 的 Android 子弹笔记应用。正式包名为 `app.bulletjournal.mobile`；插画体验版使用 `app.bulletjournal.mobile.preview`。项目沿用 [GPLv3](LICENSE)。
 
-## 插画体验版 0.2.0
+## 暖绿色版 0.3.0
 
-本版适用于 Android 7.0 及以上的 ARM64 手机。安装后，桌面上会出现 **Bullet Journal Preview**。它与 0.1.1 分开安装、分开存储，旧版里的记录可以继续在旧版中打开。[下载安装包和查看界面截图](https://github.com/WE1369/jotsy/releases/tag/v0.2.0)
+适用于 Android 7.0 及以上的 ARM64 手机。图标是一本叶绿色笔记本，桌面名称为 **Bullet Journal**。[下载 APK 和查看手机界面](https://github.com/WE1369/jotsy/releases/tag/v0.3.0)
 
-1. 在山河版画封面下点选本周某天，再点「写速记」。新建页采用所选日期，点击今天会沿用当前时间。
-2. 首次使用默认以单栏目录浏览笔记。日期和标题沿版心对齐，带勾选任务的文章会显示完成进度。原有布局偏好可以在视图菜单中切换。
-3. 在编辑页勾选任务、用空心圆记事件、用短横线记笔记。植物藏书票与标题一起位于正文之外，较大字号下标题可换行。
+首页把日期、周历和「写速记」放在一起。浅芽绿标出选中的日期，叶绿色按钮打开当天的记录页，右上角的小幅自行车插画给正文留出空间。速记页的日期标题可以编辑，弹出键盘时页眉收紧。夜间模式以深苔绿作底。
+
+暖绿色版使用独立包名 `app.bulletjournal.mobile.leaf`，可与 0.2.0 体验版同时安装。迁移笔记时，先在旧版「数据管理 → 导出数据」保存完整备份 ZIP，再在新版「数据管理 → 导入数据」中选择该文件。确认笔记和附件均可打开后再处理旧版。
 
 正式版 0.1.1 提供通用 Android 安装包，可在[历史版本](https://github.com/WE1369/jotsy/releases/tag/v0.1.1)下载。首版完整功能计划见[改造清单](docs/bullet_journal_v1.md)。
 
 ## 从源码构建
 
-使用仓库 `.github/actions/setup-flutter/action.yml` 指定的 Flutter 和 JDK 21，配置 Android SDK。构建体验版时在本机准备签名密钥及 `android/preview-key.properties`，其中填写 `storeFile`（密钥文件绝对路径）、`storePassword`、`keyAlias`、`keyPassword`。保管好密钥，同包名的后续升级需要同一签名。
+使用仓库 `.github/actions/setup-flutter/action.yml` 指定的 Flutter 和 JDK 21，配置 Android SDK。在本机创建 `android/leaf-key.properties`，填写 `storeFile`（密钥绝对路径）、`storePassword`、`keyAlias`、`keyPassword`。请私下备份签名密钥，后续同包名更新需要使用同一签名。
 
 ```sh
 flutter pub get --enforce-lockfile
-ORG_GRADLE_PROJECT_journalPreview=true flutter build apk --release --target-platform=android-arm64
+ORG_GRADLE_PROJECT_journalLeaf=true flutter build apk --release --target-platform=android-arm64
 ```
 
-安装包位于 `build/app/outputs/flutter-apk/app-release.apk`。正式包使用 `android/key.properties`，通过 `flutter build apk --release` 构建。下方为上游版本的项目说明。
+安装包位于 `build/app/outputs/flutter-apk/app-release.apk`。旧体验版仍可用 `journalPreview=true` 和 `android/preview-key.properties` 构建。下方为上游版本的项目说明。
 
 <details>
 <summary>Jotsy v1.1.0 原项目说明</summary>

@@ -57,6 +57,7 @@ import 'package:node_diary/ui/diaries/providers/diary_typography_provider.dart';
 import 'package:node_diary/ui/diaries/viewmodels/diary_text_appearance.dart';
 import 'package:node_diary/ui/diaries/widgets/diary_editor_drop_target.dart';
 import '../widgets/journal_entry_masthead.dart';
+import '../widgets/journal_title_controller.dart';
 import '../widgets/journal_paper.dart';
 import 'package:node_diary/ui/diaries/widgets/diary_floating_toolbar_surface.dart';
 import 'package:node_diary/ui/diaries/widgets/diary_toolbar_panel_limit.dart';
@@ -260,7 +261,7 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
   static const double _readingBottomGap = 28.0;
 
   // ==================== 文本输入与焦点控制 ====================
-  final _titleController = TextEditingController();
+  final _titleController = JournalTitleController();
   final FocusNode _titleFocusNode = FocusNode();
   final FocusNode _contentFocusNode = FocusNode();
   // 包住悬浮工具栏：颜色面板里的颜色代码输入框拿到焦点时，正文与标题都失焦，
@@ -913,13 +914,22 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
     required DiaryTextAppearance appearance,
   }) {
     final colorScheme = Theme.of(context).colorScheme;
+    final windowWidth = MediaQuery.sizeOf(context).width;
+    final compact =
+        windowWidth * 24 / MediaQuery.textScalerOf(context).scale(24) < 300;
+    _titleController.configureDate(
+      _isCreateEntry
+          ? _templateDiaryDate
+          : _draftPublishAt ?? _templateDiaryDate,
+      context.l10n,
+    );
     final titleStyle = AppPageBackdrop.onBackgroundTextStyle(
       context,
       appearance.titleStyle(
         Theme.of(context).textTheme.headlineSmall?.copyWith(
-          fontSize: 26,
+          fontSize: compact ? 19.5 : 30,
           height: 1.22,
-          fontWeight: FontWeight.w600,
+          fontWeight: FontWeight.w700,
           color: colorScheme.onSurface,
         ),
       ),

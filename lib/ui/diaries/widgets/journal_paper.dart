@@ -25,7 +25,7 @@ class JournalPaper extends StatelessWidget {
                   painter: _DotGrid(
                     Theme.of(
                       context,
-                    ).colorScheme.onSurface.withValues(alpha: 0.19),
+                    ).colorScheme.onSurfaceVariant.withValues(alpha: 0.16),
                   ),
                 ),
               ),
@@ -44,9 +44,9 @@ class _DotGrid extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final pen = Paint()..color = color;
-    for (double y = 9; y < size.height; y += 18) {
-      for (double x = 9; x < size.width; x += 18) {
-        canvas.drawCircle(Offset(x, y), 0.72, pen);
+    for (double y = 11; y < size.height; y += 22) {
+      for (double x = 11; x < size.width; x += 22) {
+        canvas.drawCircle(Offset(x, y), 0.64, pen);
       }
     }
   }
