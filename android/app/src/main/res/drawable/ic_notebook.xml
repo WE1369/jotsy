@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- The page block, cover and spine are inside the adaptive icon safe zone. -->
+    <path android:fillColor="#103D35" android:pathData="M40,31 H72 Q78,31 78,37 V76 Q78,83 71,83 H41 Q34,83 34,76 V37 Q34,31 40,31 Z"/>
+    <path android:fillColor="#EFDEC0" android:pathData="M33,63 H76 V74 Q76,80 70,80 H40 Q33,80 33,73 Z"/>
+    <path android:fillColor="#FFF6DB" android:pathData="M33,63 H74 V73 Q74,77 70,77 H39 Q33,77 33,73 Z"/>
+    <path android:fillColor="#195748" android:pathData="M33,63 H74 V70 Q74,75 69,75 H39 Q33,75 33,70 Z"/>
+    <path android:fillColor="#FFF6DB" android:pathData="M40,27 H70 Q76,27 76,33 V67 Q76,73 70,73 H39 Q33,73 33,67 V34 Q33,27 40,27 Z"/>
+    <path android:fillColor="#F57A47" android:pathData="M64,40.5 A7.8,7.8 0,1 1,48.4,40.5 A7.8,7.8 0,1 1,64,40.5 Z"/>
+    <path android:fillColor="#91BE8F" android:pathData="M33,56 C43,60 59,47 76,46 V65 H33 Z"/>
+    <path android:fillColor="#57A47D" android:pathData="M33,48 C47,48 59,55 76,62 V66 Q76,73 70,73 H39 Q33,73 33,67 Z"/>
+    <path android:fillColor="#28796A" android:pathData="M33,65 C43,61 58,61 76,51 V67 Q76,73 70,73 H39 Q33,73 33,67 Z"/>
+    <path android:fillColor="#195748" android:pathData="M40,27 H42.5 V73 H40 Z"/>
+    <path android:fillColor="#F5854D" android:pathData="M59,72 H66 V83 L62.5,80 L59,83 Z"/>
+</vector>
