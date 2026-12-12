@@ -1,0 +1,3 @@
+849a610eee177f3515787eee8ed3a096a64aa3df981cef5407c89b31b35e0c62  Bullet-Journal-0.3.0-arm64.apk
+af4ad5aab2fb2742b05d92bd2829d32a9083e04c9d6ac5899ad8d9bd8e3b0cff  Bullet-Journal-0.3.0-light.png
+4f17c2bbdcdb8bd2e9164d5305efd3a252ad5e2fd1a9460835f001d2a5cba617  Bullet-Journal-0.3.0-dark.png
