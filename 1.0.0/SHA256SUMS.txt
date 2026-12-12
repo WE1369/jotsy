@@ -1,0 +1,10 @@
+58402d8899f86efb521ce1b4793964b484049af7c264c3a3d9067722387daf06  Bullet-Journal-1.0.0-universal.apk
+f455f83aef16276226f4183a6e8b4f81b7e63e77527fdd132ad9a1c274e3ca45  Bullet-Journal-1.0.0-day-dark.png
+cdd0388f4ad63beb850c283de2f8d28c23dd83dbb431e34fff8f23e2f68726c2  Bullet-Journal-1.0.0-day-light.png
+754ddab6e7364eeddabf4dc829c8f72705aad293794e13a80c1adfc7d8b07454  Bullet-Journal-1.0.0-day-night.png
+0408fed710eeccd53fa39e39b35a41fc8385ff948c77c29ab10c0bc3646ae5be  Bullet-Journal-1.0.0-empty-light.png
+438d04d4d03107b55e0fbfd14538886378d9532ea2858e2153836f66999ef100  Bullet-Journal-1.0.0-habits-light.png
+af24c6a18db949a42337478e89081ec7e51dd31ddf6583e840f869bee8b6d5b6  Bullet-Journal-1.0.0-index-light.png
+6705d1bfd4ff4766c90995bab81c0045290f6d7fdf1e3f8844479a7931c85b9e  Bullet-Journal-1.0.0-month-light.png
+5b76c05d3e4bca5ccdf5c88040a8fa6f621aa3c75a303cccc1ecbd36e57164af  Bullet-Journal-1.0.0-pages.png
+6781f9375838267c29217fc0a850b2a4757ec8d9f2b71b0b1e12952f47b702dd  Bullet-Journal-1.0.0-write-light.png
