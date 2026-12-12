@@ -2,7 +2,7 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#4C7038" android:fillType="evenOdd"
+    <path android:fillColor="#337146" android:fillType="evenOdd"
         android:pathData="M40,30h31a5,5 0,0 1,5 5v38a5,5 0,0 1,-5 5H40a5,5 0,0 1,-5 -5V35a5,5 0,0 1,5 -5z M46,40h18a3,3 0,0 1,3 3v3a3,3 0,0 1,-3 3H46a3,3 0,0 1,-3 -3v-3a3,3 0,0 1,3 -3z" />
-    <path android:fillColor="#4C7038" android:pathData="M32,38h7v4h-7z M32,47h7v4h-7z M32,56h7v4h-7z M32,65h7v4h-7z" />
+    <path android:fillColor="#337146" android:pathData="M32,38h7v4h-7z M32,47h7v4h-7z M32,56h7v4h-7z M32,65h7v4h-7z" />
 </vector>

@@ -34,7 +34,10 @@ void main() {
     final position = Scrollable.of(
       tester.element(find.byType(JournalMasthead)),
     ).position;
-    expect(position.maxScrollExtent, greaterThan(500));
+    expect(
+      position.maxScrollExtent,
+      greaterThan(tester.getSize(find.byType(JournalMasthead)).height),
+    );
     position.jumpTo(position.maxScrollExtent);
     await h.settle();
     expect(visibility.last, isTrue);

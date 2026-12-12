@@ -3,7 +3,6 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:node_diary/ui/widgets/floating_top_bar/floating_top_bar.dart';
 import 'package:node_diary/core/database/app_database.dart';
 import 'package:node_diary/core/services/app_service.dart';
 import 'package:node_diary/core/services/settings_service.dart';
@@ -103,14 +102,9 @@ void main() {
           .map((box) => box.color),
       <Color>[_editorColor],
     );
-    // 没有整条顶栏，只有浮岛；状态栏底条与纯色背景同色。
-    expect(find.byType(AppBar), findsNothing);
+    // 新建页顶栏使用编辑区的自选纸色。
     expect(
-      tester
-          .widget<FloatingTopBarStatusStrip>(
-            find.byType(FloatingTopBarStatusStrip),
-          )
-          .color,
+      tester.widget<AppBar>(find.byType(AppBar)).backgroundColor,
       _editorColor,
     );
     expect(tester.getRect(layers), Offset.zero & _view);

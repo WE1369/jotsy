@@ -20,6 +20,7 @@ var _idSeed = 0;
 /// 每个用例用新的 id：卡片派生数据按 (diaryId, updatedAt) 全局缓存。
 DiaryWithTags _diary({
   String title = '卡片标题',
+  DateTime? createdAt,
   String text = '正文摘要的内容',
   String? cover,
   String? content,
@@ -41,7 +42,7 @@ DiaryWithTags _diary({
       contentText: text,
       metadata: metadata,
       cover: cover,
-      createdAt: DateTime(2026, 3, 2, 9, 30),
+      createdAt: createdAt ?? DateTime(2026, 3, 2, 9, 30),
       updatedAt: DateTime(2026, 3, 2, 9, 30),
       isArchived: false,
       isPinned: pinned,
@@ -61,6 +62,7 @@ Future<void> _pump(
   Set<String> selected = const <String>{},
   bool selectionMode = false,
   bool journalIndex = false,
+  DiarySortMode? journalSortMode,
   void Function(String id, bool force)? onToggleSelection,
   bool opensLockedCapsulePage = true,
   void Function(DiaryWithTags diary)? onOpen,
@@ -86,6 +88,7 @@ Future<void> _pump(
               },
               onToggleSelection: onToggleSelection ?? (_, _) {},
               journalIndex: journalIndex,
+              journalSortMode: journalSortMode,
               cardStyle: style,
               opensLockedCapsulePage: opensLockedCapsulePage,
               highlightTerms: highlightTerms,
@@ -139,6 +142,35 @@ void main() {
     },
   );
 
+  testWidgets('the timeline groups local months and leaves pins independent', (
+    tester,
+  ) async {
+    final entries = [
+      _diary(pinned: true, createdAt: DateTime(2024, 8, 10)),
+      _diary(createdAt: DateTime(2026, 3, 2, 16, 45)),
+      _diary(createdAt: DateTime(2026, 3, 2, 9, 30)),
+      _diary(createdAt: DateTime(2025, 3, 1)),
+    ];
+    await _pump(
+      tester,
+      diaries: entries,
+      journalIndex: true,
+      journalSortMode: DiarySortMode.createdDesc,
+    );
+    expect(find.byType(JournalMonthHeading), findsNWidgets(2));
+    expect(find.text('2026年3月'), findsOneWidget);
+    expect(find.text('2025年3月'), findsOneWidget);
+    expect(find.text('16:45'), findsOneWidget);
+    expect(find.text('09:30'), findsOneWidget);
+    await _pump(
+      tester,
+      diaries: entries,
+      journalIndex: true,
+      journalSortMode: DiarySortMode.updatedDesc,
+    );
+    expect(find.byType(JournalMonthHeading), findsNothing);
+  });
+
   testWidgets(
     'the paper index keeps tags, covers, opening, and long-press actions',
     (tester) async {
@@ -165,9 +197,10 @@ void main() {
       );
       final title = tester.getCenter(find.text('卡片标题'));
       expect(day.dx, lessThan(title.dx));
-      await tester.tap(find.text('卡片标题'));
+      // 触摸由整行接收，验证标题所在位置也能打开和多选。
+      await tester.tapAt(title);
       expect(opened, diary);
-      await tester.longPress(find.text('卡片标题'));
+      await tester.longPressAt(title);
       expect(selected, isTrue);
     },
   );

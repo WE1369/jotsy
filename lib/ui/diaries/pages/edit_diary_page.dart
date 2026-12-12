@@ -56,7 +56,7 @@ import 'package:node_diary/ui/diaries/providers/diary_saved_colors_provider.dart
 import 'package:node_diary/ui/diaries/providers/diary_typography_provider.dart';
 import 'package:node_diary/ui/diaries/viewmodels/diary_text_appearance.dart';
 import 'package:node_diary/ui/diaries/widgets/diary_editor_drop_target.dart';
-import '../widgets/journal_entry_masthead.dart';
+import '../../widgets/app_top_bar.dart';
 import '../widgets/journal_title_controller.dart';
 import '../widgets/journal_paper.dart';
 import 'package:node_diary/ui/diaries/widgets/diary_floating_toolbar_surface.dart';
@@ -152,7 +152,6 @@ import 'package:node_diary/ui/notebooks/viewmodels/notebook_view.dart';
 import 'package:node_diary/ui/widgets/action_loading_overlay.dart';
 import 'package:node_diary/ui/widgets/floating_top_bar/floating_action_island.dart';
 import 'package:node_diary/ui/widgets/floating_top_bar/floating_island.dart';
-import 'package:node_diary/ui/widgets/floating_top_bar/floating_top_bar.dart';
 import 'package:node_diary/ui/widgets/floating_top_bar/floating_top_bar_host.dart';
 import 'package:node_diary/ui/widgets/image_viewer_hero.dart';
 import 'package:node_diary/ui/widgets/primary_shortcut.dart';
@@ -907,16 +906,14 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
 
   /// 标题输入框。
   ///
-  /// 常态沿用页眉的通栏墨线；取得焦点时显示输入下划线，字体跟随排版设置。
+  /// 标题与正文共用左侧起笔线。只有获得焦点时才出现输入下划线。
   Widget _buildTitleInput(
     BuildContext context, {
     required bool contentLocked,
     required DiaryTextAppearance appearance,
   }) {
     final colorScheme = Theme.of(context).colorScheme;
-    final windowWidth = MediaQuery.sizeOf(context).width;
-    final compact =
-        windowWidth * 24 / MediaQuery.textScalerOf(context).scale(24) < 300;
+
     _titleController.configureDate(
       _isCreateEntry
           ? _templateDiaryDate
@@ -927,7 +924,7 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
       context,
       appearance.titleStyle(
         Theme.of(context).textTheme.headlineSmall?.copyWith(
-          fontSize: compact ? 19.5 : 30,
+          fontSize: 24,
           height: 1.22,
           fontWeight: FontWeight.w700,
           color: colorScheme.onSurface,
@@ -971,7 +968,7 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
         // 标题属于文档画布，不使用普通表单的填充表面。
         filled: false,
         isDense: true,
-        contentPadding: const EdgeInsets.symmetric(vertical: 10),
+        contentPadding: const EdgeInsets.symmetric(vertical: 8),
         hintText: context.l10n.autoT0106,
         hintStyle: titleStyle?.copyWith(color: colorScheme.onSurfaceVariant),
         border: InputBorder.none,
@@ -1056,19 +1053,12 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
             contentLocked: contentLocked,
             meta: readingMeta,
           )
-        // 新建页的表单页头从浮岛那一行以下开始（正文仍可从岛下面滚过）。
-        : Padding(
-            padding: EdgeInsets.only(
-              top:
-                  MediaQuery.viewPaddingOf(context).top + FloatingTopBar.extent,
-            ),
-            child: _buildClassicHeader(
-              context,
-              gutter: gutter,
-              contentLocked: contentLocked,
-              appearance: appearance,
-              templatesEnabled: templatesEnabled,
-            ),
+        : _buildClassicHeader(
+            context,
+            gutter: gutter,
+            contentLocked: contentLocked,
+            appearance: appearance,
+            templatesEnabled: templatesEnabled,
           );
     final aiPrompts = ref.watch(aiModuleAvailableProvider(AiModule.prompts));
     final footer = Column(
@@ -1145,30 +1135,19 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
     required bool templatesEnabled,
   }) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(gutter, 4, gutter, 12),
+      padding: EdgeInsets.fromLTRB(
+        gutter,
+        KeyboardVisibility.of(context) ? 0 : 8,
+        gutter,
+        6,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ListenableBuilder(
-            listenable: _templates,
-            child: _buildTitleInput(
-              context,
-              contentLocked: contentLocked,
-              appearance: appearance,
-            ),
-            builder: (context, title) {
-              final name = templatesEnabled
-                  ? _templates.applied?.template.name
-                  : null;
-              return JournalEntryMasthead(
-                label: name != null && name.isNotEmpty
-                    ? name
-                    : widget.createDraftId == null
-                    ? context.l10n.autoT0134
-                    : context.l10n.autoT0135,
-                titleField: title!,
-              );
-            },
+          _buildTitleInput(
+            context,
+            contentLocked: contentLocked,
+            appearance: appearance,
           ),
           // 正文为空时可以把这篇变成思维导图（开始写正文后自己收起）。
           if (_isCreateEntry &&
@@ -1438,13 +1417,37 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
 
               final showDayPhotosMenu =
                   _dayPhotos.library.isSupported && _dayPhotosDay != null;
+              Widget buildEditorBody(BuildContext context) =>
+                  DiaryEditorDropTarget(
+                    enabled:
+                        !_saving && !_isEditPanelExpanded && !_bottomPanelOpen,
+                    onDropFiles: (paths) =>
+                        unawaited(_controller.insertDroppedFiles(paths)),
+                    child: SoftKeyboardSelectionKeys(
+                      child: _buildEditor(
+                        context,
+                        resolveBottomSpacer: resolveEditorBottomSpacer,
+                        contentLocked: _isEditPanelExpanded || _bottomPanelOpen,
+                        appearance: appearance,
+                        templatesEnabled: templatesEnabled,
+                        reading: reading,
+                      ),
+                    ),
+                  );
               // 阅读式版式在整页主题（配色基调、纸张深浅）之下构建：下面的
               // 组件都按换过的主题取色。始终包 Theme，主题切换时结构不变。
               Widget buildScaffold(BuildContext context) => Scaffold(
                 backgroundColor: reading == null
                     ? pageColor
                     : diaryPreviewScaffoldColor(context, reading.resolved),
-                // 没有整条顶栏：浮岛叠在正文上（见 _wrapEditorIslands）。
+                appBar: reading == null
+                    ? _createTopBar(
+                        context,
+                        templatesEnabled: templatesEnabled,
+                        showDayPhotosMenu: showDayPhotosMenu,
+                        aiSuggest: aiSuggest,
+                      )
+                    : null,
                 // 底部键盘弹起时（或打开了“始终显示工具栏”时）显示悬浮工具栏，并对
                 // 正文底部做避让。
                 body: Stack(
@@ -1456,32 +1459,14 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
                     // 为标题与正文补回扩选（见 [SoftKeyboardSelectionKeys]）。
                     // 桌面上可以把文件拖进正文（手机上 DiaryEditorDropTarget 原样
                     // 返回子树）；面板展开、录音或保存中不接收。
-                    _wrapEditorIslands(
-                      context,
-                      reading,
-                      templatesEnabled: templatesEnabled,
-                      showDayPhotosMenu: showDayPhotosMenu,
-                      aiSuggest: aiSuggest,
-                      DiaryEditorDropTarget(
-                        enabled:
-                            !_saving &&
-                            !_isEditPanelExpanded &&
-                            !_bottomPanelOpen,
-                        onDropFiles: (paths) =>
-                            unawaited(_controller.insertDroppedFiles(paths)),
-                        child: SoftKeyboardSelectionKeys(
-                          child: _buildEditor(
-                            context,
-                            resolveBottomSpacer: resolveEditorBottomSpacer,
-                            contentLocked:
-                                _isEditPanelExpanded || _bottomPanelOpen,
-                            appearance: appearance,
-                            templatesEnabled: templatesEnabled,
-                            reading: reading,
-                          ),
-                        ),
+                    if (reading == null)
+                      buildEditorBody(context)
+                    else
+                      _wrapReadingIslands(
+                        context,
+                        frame: reading,
+                        child: buildEditorBody(context),
                       ),
-                    ),
                     if (showEditMetaPanel)
                       // 铺满 body、贴底对齐：面板据此拿到可用高度，矮屏时展开高度收缩。
                       // 两个浮层都带 key：面板插在已有的工具栏之前时，按位置匹配会
@@ -1855,46 +1840,68 @@ class _EditDiaryPageState extends ConsumerState<EditDiaryPage>
         child: body,
       );
 
-  /// 把正文放到浮岛顶栏下面：阅读式版式见 [_wrapReadingIslands]；新建页
-  /// （表单式）为返回岛 + [更多 | 发布]，常驻、不随滚动隐藏，没有标题胶囊
-  /// （页头就是标题输入框）。
-  Widget _wrapEditorIslands(
-    BuildContext context,
-    _ReadingFrame? reading,
-    Widget editor, {
+  /// 模板名与返回、发布共用一行，让标题和正文在同一画布上连续书写。
+  AppTopBar _createTopBar(
+    BuildContext context, {
     required bool templatesEnabled,
     required bool showDayPhotosMenu,
     required bool aiSuggest,
   }) {
-    if (reading != null) {
-      return _wrapReadingIslands(context, frame: reading, child: editor);
-    }
     final l10n = context.l10n;
     final busy =
         _saving || _recordingPanelOpen || _mediaImportController.isBusy;
-    return FloatingTopBarHost(
+    return AppTopBar(
       contentMaxWidth: AppContentWidth.editor,
-      statusBarColor: AppPageBackdrop.solidBarColorOf(context),
-      leading: FloatingBackIsland(onPressed: _controller.attemptExit),
-      trailing: FloatingActionIsland(
-        children: <Widget>[
-          ExpressiveMenuButton(
-            tooltip: l10n.diaryEditorMoreActions,
-            icon: const FaIcon(FontAwesomeIcons.ellipsisVertical, size: 16),
-            items: _createMoreItems(
-              templatesEnabled: templatesEnabled,
-              showDayPhotosMenu: showDayPhotosMenu,
-              aiSuggest: aiSuggest,
-            ),
-          ),
-          if (widget.entryMode == EditDiaryEntryMode.create)
-            FloatingIslandPill(
-              label: l10n.autoT0136,
-              onPressed: busy ? null : _controller.openPublishPage,
-            ),
-        ],
+      toolbarHeight: 56,
+      centerTitle: false,
+      leading: IconButton(
+        tooltip: l10n.commonBack,
+        icon: const FaIcon(FontAwesomeIcons.angleLeft, size: 18),
+        onPressed: _controller.attemptExit,
       ),
-      child: editor,
+      title: ListenableBuilder(
+        listenable: _templates,
+        builder: (context, _) {
+          final name = templatesEnabled
+              ? _templates.applied?.template.name
+              : null;
+          final label = name != null && name.isNotEmpty
+              ? name
+              : widget.createDraftId == null
+              ? l10n.autoT0134
+              : l10n.autoT0135;
+          return Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w500,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          );
+        },
+      ),
+      actions: [
+        ExpressiveMenuButton(
+          tooltip: l10n.diaryEditorMoreActions,
+          icon: const FaIcon(FontAwesomeIcons.ellipsisVertical, size: 16),
+          items: _createMoreItems(
+            templatesEnabled: templatesEnabled,
+            showDayPhotosMenu: showDayPhotosMenu,
+            aiSuggest: aiSuggest,
+          ),
+        ),
+        if (_isCreateEntry)
+          FilledButton(
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(56, 38),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+            ),
+            onPressed: busy ? null : _controller.openPublishPage,
+            child: Text(l10n.autoT0136),
+          ),
+        const SizedBox(width: 4),
+      ],
     );
   }
 

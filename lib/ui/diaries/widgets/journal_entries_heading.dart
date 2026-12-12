@@ -1,16 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../l10n/app_localizations.dart';
 import '../../app_surface/widgets/app_page_backdrop.dart';
-
-/// Lists the recorded pages beneath the opening spread.
-class JournalEntriesHeading extends StatelessWidget {
-  const JournalEntriesHeading({super.key});
-
-  @override
-  Widget build(BuildContext context) =>
-      JournalSectionHeading(label: context.l10n.journalEntryIndex);
-}
 
 class JournalSectionHeading extends StatelessWidget {
   const JournalSectionHeading({super.key, required this.label});

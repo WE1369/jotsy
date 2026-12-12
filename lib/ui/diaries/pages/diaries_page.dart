@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import '../widgets/journal_paper.dart';
-import '../widgets/journal_entries_heading.dart';
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
@@ -246,7 +245,7 @@ class _DiariesPage extends ConsumerState<DiariesPage>
   String _pagingSignature = '';
   bool _isPagingCooldown = false;
   Timer? _pagingCooldownTimer;
-  DiarySortMode _sortMode = DiarySortMode.updatedDesc;
+  DiarySortMode _sortMode = DiarySortMode.createdDesc;
   DiaryLayoutMode _layoutMode = DiaryLayoutMode.list;
   bool _viewPreferencesLoaded = false;
   late final AnimationController _tagFilterExpansionController;
@@ -451,16 +450,27 @@ class _DiariesPage extends ConsumerState<DiariesPage>
     // - bottom：底栏悬浮在内容之上（首页 Scaffold extendBody），为底栏槽位
     //   高度，末尾多留这一段，最后一篇才能完整滚到胶囊上方；没有底栏（宽
     //   窗口、只剩一个 Tab）时为 0。
-    final glassTopBars = HomeChromeScope.glassTopBarsOf(context);
+    final scopeResolution = ref.watch(homeNotebookScopeResolutionProvider);
+    final plainJournal =
+        scopeResolution.isAll &&
+        !AppBreakpoints.of(context).isWide &&
+        !AppPageBackdrop.of(context).wantsBackground &&
+        ref.watch(homeBarSettingsProvider.select((s) => s.current.isDefault));
+    final glassTopBars =
+        !plainJournal && HomeChromeScope.glassTopBarsOf(context);
     // 标签栏下缘到第一张卡片的间距（四个 Tab 统一口径，见
     // HomeTopBarSurface.contentGapOf）。
-    final topContentGap = HomeTopBarSurface.contentGapOf(context);
+    final topContentGap = plainJournal
+        ? 0.0
+        : HomeTopBarSurface.contentGapOf(context);
     // 实色顶栏且日记区域要画背景时状态栏那一条的垫色（否则为 null，不画）。
-    final statusBarFill = HomeStatusBarFill.colorOf(context);
+    final journalColor = theme.colorScheme.primaryContainer;
+    final statusBarFill = plainJournal
+        ? journalColor
+        : HomeStatusBarFill.colorOf(context);
     final viewPadding = MediaQuery.paddingOf(context);
     final listBottomOffset = _listBottomExtraSpace + viewPadding.bottom;
     // 当前范围（全部日记 / 某本日记本）；全部日记时不订阅书架列表。
-    final scopeResolution = ref.watch(homeNotebookScopeResolutionProvider);
     final currentNotebook = scopeResolution.notebook;
     _readingScopePrivate =
         currentNotebook != null &&
@@ -696,25 +706,31 @@ class _DiariesPage extends ConsumerState<DiariesPage>
         // 高度，刊头经 _topBarLink 报上此刻的高度，渐变从刊头露出来的上缘
         // 铺到标签栏下缘：刊头收起、多选固定、标签栏展开时都跟着。
         // 宽窗口里底色仍铺满整页，只有标签内容收进内容列（[contentInset]）。
-        Widget tagHeader(double contentInset) => PinnedHeaderSliver(
-          child: HomeTopBarSurface(
-            solidColor: solidBarColor,
-            glassAbove: viewPadding.top + _headerCollapsibleHeight,
-            link: _topBarLink,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: contentInset),
-              child: Builder(
-                builder: (BuildContext context) {
-                  _listScrollContext = context;
-                  return LaunchReveal(
-                    slot: LaunchRevealSlot.filters,
-                    child: tagHeaderContent,
-                  );
-                },
-              ),
+        Widget tagHeader(double contentInset) {
+          final filters = Padding(
+            padding: EdgeInsets.symmetric(horizontal: contentInset),
+            child: Builder(
+              builder: (context) {
+                _listScrollContext = context;
+                return LaunchReveal(
+                  slot: LaunchRevealSlot.filters,
+                  child: tagHeaderContent,
+                );
+              },
             ),
-          ),
-        );
+          );
+          // 默认手帐上方还有可滚走的周历。筛选栏独立吸顶，避免向上模糊到周历。
+          return PinnedHeaderSliver(
+            child: plainJournal
+                ? Material(color: solidBarColor, child: filters)
+                : HomeTopBarSurface(
+                    solidColor: solidBarColor,
+                    glassAbove: viewPadding.top + _headerCollapsibleHeight,
+                    link: _topBarLink,
+                    child: filters,
+                  ),
+          );
+        }
 
         // 快速滚动条的轨道：上端让出刊头与收起的标签栏（玻璃顶栏时再加
         // 状态栏），下端让出底栏槽位与右下角的“新建”按钮（宽窗口与玻璃
@@ -809,7 +825,9 @@ class _DiariesPage extends ConsumerState<DiariesPage>
                           glass: glassTopBars,
                           topInset: viewPadding.top,
                           link: _topBarLink,
-                          backgroundColor: solidBarColor,
+                          backgroundColor: plainJournal
+                              ? journalColor
+                              : solidBarColor,
                           // 刊头不收进内容列：首页各 Tab 的页头标题在任何
                           // 宽度下都距左缘 16，切换 Tab 时停在同一位置
                           // （#308）。
@@ -842,6 +860,7 @@ class _DiariesPage extends ConsumerState<DiariesPage>
                                         )
                                       : DiarySelectionSummary.none;
                                   return DiaryHeadSection(
+                                    showJournalTitle: plainJournal,
                                     isSelectionMode: _isSelectionMode,
                                     selectedCount: _selectedDiaryIds.length,
                                     onCancelSelection:
@@ -923,15 +942,7 @@ class _DiariesPage extends ConsumerState<DiariesPage>
                             ),
                           ),
                         ),
-                        tagHeader(contentInset),
-                        // 顶栏下缘看得见时（玻璃顶栏，或日记区域有背景、实色
-                        // 栏与透明页面底分开），第一张卡片（或日记本头部卡片）
-                        // 贴着它显得挤：留出四个 Tab 统一的顶部间距
-                        // kHomeTopContentGap，与日历、探索、设置的第一块内容
-                        // 离顶栏一样远。放成随内容滚走的普通 sliver，而不是
-                        // 加高固定的标签栏：滚动后不多占顶栏。经典且无背景时
-                        // 栏与页面同色、下缘看不出来，不插入，布局与改版前
-                        // 逐像素一致。
+                        if (!plainJournal) tagHeader(contentInset),
                         if (topContentGap > 0)
                           SliverToBoxAdapter(
                             key: const ValueKey<String>(
@@ -946,7 +957,9 @@ class _DiariesPage extends ConsumerState<DiariesPage>
                           SliverToBoxAdapter(
                             child: Padding(
                               padding: EdgeInsets.symmetric(
-                                horizontal: contentInset + cardSideMargin,
+                                horizontal: plainJournal
+                                    ? 0
+                                    : contentInset + cardSideMargin,
                               ),
                               child: LaunchReveal(
                                 slot: LaunchRevealSlot.masthead,
@@ -960,6 +973,7 @@ class _DiariesPage extends ConsumerState<DiariesPage>
                               ),
                             ),
                           ),
+                        if (plainJournal) tagHeader(contentInset),
                         SliverPadding(
                           padding: EdgeInsets.symmetric(
                             horizontal: contentInset,
@@ -994,20 +1008,6 @@ class _DiariesPage extends ConsumerState<DiariesPage>
                                 unawaited(_scopeController.createChild()),
                           ),
                         ),
-                        if (!_isSelectionMode &&
-                            scopeResolution.isAll &&
-                            displayedItems.isNotEmpty)
-                          SliverToBoxAdapter(
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: contentInset + cardSideMargin,
-                              ),
-                              child: const LaunchReveal(
-                                slot: LaunchRevealSlot.filters,
-                                child: JournalEntriesHeading(),
-                              ),
-                            ),
-                          ),
                         KeyedSubtree(
                           key: _listSliverKey,
                           child: SliverPadding(
@@ -1048,6 +1048,7 @@ class _DiariesPage extends ConsumerState<DiariesPage>
                                     ),
                                     diaries: displayedItems,
                                     journalIndex: true,
+                                    journalSortMode: sortMode,
                                     commentCounts:
                                         ref
                                             .watch(diaryCommentCountsProvider)

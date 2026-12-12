@@ -14,7 +14,7 @@ part 'settings_service_backup.dart';
 const String _defaultDiaryToolbarCurrentTimeFormat = 'M月d日 HH:mm';
 
 class SettingsService {
-  static const int defaultThemeSeedColorValue = 0xFF4C7038;
+  static const int defaultThemeSeedColorValue = 0xFF337146;
   static const double defaultFontScale = 1.0;
   static const double minFontScale = 0.85;
   static const double maxFontScale = 1.25;
@@ -480,7 +480,7 @@ class SettingsService {
   }
 
   String get diarySortModeRaw =>
-      _prefs.getString(_keyDiarySortMode) ?? 'updatedDesc';
+      _prefs.getString(_keyDiarySortMode) ?? 'createdDesc';
 
   /// 首页首次以手帐目录的单列布局打开，已保存的布局仍取用户的选择。
   String get diaryLayoutModeRaw =>

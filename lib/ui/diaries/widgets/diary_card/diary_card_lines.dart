@@ -177,12 +177,13 @@ class DiaryCardLines {
   /// 底栏（时间、附加信息、位于底栏的心情天气）；没有任何内容时为 null。
   Widget? footer(
     BuildContext context, {
+    bool showTime = true,
     required DiaryCardMetaIndicators? indicators,
   }) {
     final meta = resolved.style.meta;
     final timeLabel = DiaryCardDateFormatter.footer(
       l10n: context.l10n,
-      mode: meta.footerTime,
+      mode: showTime ? meta.footerTime : DiaryCardFooterTime.hidden,
       createdAt: diary.diary.createdAt,
       updatedAt: diary.diary.updatedAt,
       now: DateTime.now(),

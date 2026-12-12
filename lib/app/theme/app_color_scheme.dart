@@ -54,22 +54,22 @@ ColorScheme appColorSchemeFromSeed(
   if (journalSeed.toARGB32() == SettingsService.defaultThemeSeedColorValue) {
     final dark = brightness == Brightness.dark;
     return scheme.copyWith(
-      surface: dark ? const Color(0xFF192219) : const Color(0xFFFAFBF3),
-      onSurface: dark ? const Color(0xFFF1F4E7) : const Color(0xFF2C3628),
+      surface: dark ? const Color(0xFF151B17) : const Color(0xFFFCFCF8),
+      onSurface: dark ? const Color(0xFFF1F5EF) : const Color(0xFF212D26),
       onSurfaceVariant: dark
           ? const Color(0xFFBCC8B1)
-          : const Color(0xFF506049),
-      primary: dark ? const Color(0xFFBDDCA4) : const Color(0xFF4C7038),
+          : const Color(0xFF536059),
+      primary: dark ? const Color(0xFFADDDAF) : const Color(0xFF337146),
       onPrimary: dark ? const Color(0xFF213719) : const Color(0xFFFFFFFF),
       primaryContainer: dark
-          ? const Color(0xFF364B2B)
-          : const Color(0xFFDBEDC9),
+          ? const Color(0xFF234A35)
+          : const Color(0xFFD2EBD0),
       onPrimaryContainer: dark
-          ? const Color(0xFFE1F3CF)
-          : const Color(0xFF2F4B22),
+          ? const Color(0xFFE0F4E2)
+          : const Color(0xFF19412B),
       secondaryContainer: dark
           ? const Color(0xFF3C4733)
-          : const Color(0xFFE5EAD8),
+          : const Color(0xFFE7EEE3),
       onSecondaryContainer: dark
           ? const Color(0xFFE6EBD9)
           : const Color(0xFF3C4B31),
@@ -85,11 +85,11 @@ ColorScheme appColorSchemeFromSeed(
           ? const Color(0xFF131A13)
           : const Color(0xFFFFFFFF),
       surfaceContainerLow: dark
-          ? const Color(0xFF1F291E)
-          : const Color(0xFFF3F5E9),
+          ? const Color(0xFF202A23)
+          : const Color(0xFFF3F6EF),
       surfaceContainer: dark
           ? const Color(0xFF273124)
-          : const Color(0xFFEDF1E3),
+          : const Color(0xFFEDF2EA),
       surfaceContainerHigh: dark
           ? const Color(0xFF303C2C)
           : const Color(0xFFE7ECDD),
@@ -97,7 +97,7 @@ ColorScheme appColorSchemeFromSeed(
           ? const Color(0xFF3B4735)
           : const Color(0xFFE0E6D5),
       outline: dark ? const Color(0xFF8E9D83) : const Color(0xFF708066),
-      outlineVariant: dark ? const Color(0xFF414F3B) : const Color(0xFFCFD8C2),
+      outlineVariant: dark ? const Color(0xFF3A463D) : const Color(0xFFD7DED6),
     );
   }
   return isAchromaticColor(seed) ? _withoutHue(scheme) : scheme;

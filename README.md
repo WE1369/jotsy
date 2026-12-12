@@ -2,13 +2,17 @@
 
 基于 [CikeSeven/Jotsy v1.1.0](https://github.com/CikeSeven/Jotsy/tree/3b50c512dfcf6640b5e8a2b3ba25be21296ccea9) 的 Android 子弹笔记应用。正式包名为 `app.bulletjournal.mobile`；插画体验版使用 `app.bulletjournal.mobile.preview`。项目沿用 [GPLv3](LICENSE)。
 
-## 暖绿色版 0.3.0
+## Bullet Journal 0.3.0 时间轴版
 
-适用于 Android 7.0 及以上的 ARM64 手机。图标是一本叶绿色笔记本，桌面名称为 **Bullet Journal**。[下载 APK 和查看手机界面](https://github.com/WE1369/jotsy/releases/tag/v0.3.0)
+适用于 Android 7.0 及以上的 ARM64 手机。桌面图标是一本叶绿色笔记本，应用名称为 **Bullet Journal**。[下载 APK 和查看手机界面](https://github.com/WE1369/jotsy/releases/tag/v0.3.0)
 
-首页把日期、周历和「写速记」放在一起。浅芽绿标出选中的日期，叶绿色按钮打开当天的记录页，右上角的小幅自行车插画给正文留出空间。速记页的日期标题可以编辑，弹出键盘时页眉收紧。夜间模式以深苔绿作底。
+首页默认按记录日期倒序排列，按月分组。每一行左侧显示星期与日期，中间是标题、正文和任务进度，带照片的记录右侧显示缩略图。自选排序和卡片样式仍可在「更多」中设置。
 
-暖绿色版使用独立包名 `app.bulletjournal.mobile.leaf`，可与 0.2.0 体验版同时安装。迁移笔记时，先在旧版「数据管理 → 导出数据」保存完整备份 ZIP，再在新版「数据管理 → 导入数据」中选择该文件。确认笔记和附件均可打开后再处理旧版。
+选择本周的一天，点「写速记」即可补写那天。速记页将返回、模板名、更多和发布收进一行。日期和星期可以直接编辑，正文保留任务、事件与笔记的符号。
+
+时间轴版使用独立包名 `app.bulletjournal.mobile.leaf`，可与 0.2.0 体验版同时安装。迁移笔记时，先在旧版「数据管理 → 导出数据」保存完整备份 ZIP，再在新版「数据管理 → 导入数据」中选择该文件。确认笔记和附件均可打开后再处理旧版。
+
+完整备份会保留原来的偏好。若导入后想切换到截图中的月度时间轴，请在首页右上角菜单中选择「显示布局 → 列表」「排序方式 → 发表时间 → 最新发表的在前」，并使用默认卡片样式和默认背景。
 
 正式版 0.1.1 提供通用 Android 安装包，可在[历史版本](https://github.com/WE1369/jotsy/releases/tag/v0.1.1)下载。首版完整功能计划见[改造清单](docs/bullet_journal_v1.md)。
 

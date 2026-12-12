@@ -266,6 +266,8 @@ void main() {
   testWidgets('the standard desktop shortcuts format and undo in the body', (
     tester,
   ) async {
+    // 快捷键测试需要从未加粗的正文开始。默认速记模板的第一行是加粗的任务标题。
+    await settings.setDiaryTemplatePrefsRaw('{"v":1}');
     await pumpPage(
       tester,
       const EditDiaryPage(entryMode: EditDiaryEntryMode.create),

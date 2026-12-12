@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../core/database/app_database.dart';
 import '../../models/diary_card_style/diary_card_style.dart';
@@ -179,10 +180,12 @@ class DiaryCardBlocks extends StatelessWidget {
                 )
               : null,
         DiaryCardBlock.title => title == null ? null : _title(title.text, mark),
-        DiaryCardBlock.tags => _tags(),
+        DiaryCardBlock.tags =>
+          journalIndex ? _journalMetadata(context) : _tags(),
         DiaryCardBlock.preview => _preview(),
         DiaryCardBlock.footer => lines.footer(
           context,
+          showTime: !journalIndex,
           indicators: metaPosition == DiaryCardMetaPosition.footer
               ? indicators
               : null,
@@ -194,25 +197,24 @@ class DiaryCardBlocks extends StatelessWidget {
       if (children.isNotEmpty) {
         children.add(
           SizedBox(
-            height: block == DiaryCardBlock.footer
+            height: journalIndex
+                ? 4
+                : block == DiaryCardBlock.footer
                 ? resolved.footerGap
                 : resolved.modeStyle.elementGap,
           ),
         );
       }
-      if (block == DiaryCardBlock.footer && style.isDefault) {
+      if (block == DiaryCardBlock.footer && style.isDefault && !journalIndex) {
         final checklist = viewData.checklist;
         if (checklist != null) {
           children.add(
             JournalChecklistLine(
               done: checklist.done,
               total: checklist.total,
-              ink: journalIndex
-                  ? resolved.colorScheme.primary
-                  : resolved.colorScheme.tertiary,
+              ink: resolved.colorScheme.tertiary,
               style: resolved.footerStyle?.copyWith(
                 color: appearance.bodyColor,
-                fontSize: journalIndex ? 13 : null,
               ),
             ),
           );
@@ -276,13 +278,44 @@ class DiaryCardBlocks extends StatelessWidget {
             maxLines: m.titleMaxLines,
             style: resolved.titleStyle?.copyWith(
               color: appearance.titleColor,
-              fontSize: journalIndex ? 20 : null,
+              fontSize: journalIndex ? 17 : null,
               height: journalIndex ? 1.25 : null,
               fontWeight: journalIndex ? FontWeight.w700 : null,
             ),
           ),
         ),
         mark,
+      ],
+    );
+  }
+
+  /// 时间与标签共用一行，便于区分一天内的多篇记录。
+  Widget _journalMetadata(BuildContext context) {
+    final colors = resolved.colorScheme;
+    final style = resolved.footerStyle?.copyWith(
+      fontSize: 12,
+      color: colors.onSurfaceVariant,
+    );
+    final checklist = viewData.checklist;
+    final locale = Localizations.localeOf(context).toString();
+    return Wrap(
+      spacing: 12,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Text(
+          DateFormat.Hm(locale).format(diary.diary.createdAt.toLocal()),
+          style: style,
+        ),
+        if (checklist != null)
+          JournalChecklistLine(
+            done: checklist.done,
+            total: checklist.total,
+            ink: colors.primary,
+            style: style,
+            compact: true,
+          ),
+        ?_tags(),
       ],
     );
   }
@@ -299,8 +332,10 @@ class DiaryCardBlocks extends StatelessWidget {
       tags: diary.tags,
       notebooks: notebooks,
       maxVisibleTags: maxVisibleTags,
-      style: resolved.style.content.tagStyle,
-      scale: resolved.metaScale,
+      style: journalIndex
+          ? DiaryCardTagStyle.dot
+          : resolved.style.content.tagStyle,
+      scale: journalIndex ? 1.1 : resolved.metaScale,
       alignment: resolved.centered ? WrapAlignment.center : WrapAlignment.start,
       textColor: appearance.bodyColor,
       overflowFill: inverted ? appearance.chipFill : null,
@@ -356,12 +391,12 @@ class DiaryCardBlocks extends StatelessWidget {
     }
     return _maybeHighlighted(
       preview,
-      maxLines: journalIndex ? 1 : resolved.modeStyle.previewMaxLines,
+      maxLines: resolved.modeStyle.previewMaxLines,
       style: resolved.previewStyle?.copyWith(
         color: journalIndex
             ? resolved.colorScheme.onSurfaceVariant
             : appearance.previewColor,
-        fontSize: journalIndex ? 15.5 : null,
+        fontSize: journalIndex ? 14.5 : null,
         height: journalIndex ? 1.42 : null,
       ),
     );

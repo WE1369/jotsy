@@ -125,7 +125,7 @@ void main() {
         }
         final queried = <DiarySortMode>[];
         final settings = await _pumpPage(tester, queriedSorts: queried);
-        expect(queried.last, DiarySortMode.updatedDesc);
+        expect(queried.last, DiarySortMode.createdDesc);
         final l10n = tester.element(find.byType(DiariesPage)).l10n;
 
         // 先滚到列表深处，再往回拖一点让浮动顶栏露出“更多”按钮。
@@ -137,28 +137,28 @@ void main() {
         await _dragBackWithFrames(tester);
         expect(_listOffset(tester), greaterThan(1000));
 
-        // 更多 → 排序方式（二级菜单）→ 发表时间。
+        // 更多 → 排序方式（二级菜单）→ 更新时间。
         await tester.tap(find.byTooltip(l10n.autoT0125));
         await tester.pumpAndSettle();
         await tester.tap(find.text(l10n.autoT0141));
         await tester.pumpAndSettle();
-        await tester.tap(find.text(l10n.diarySortFieldPublished));
+        await tester.tap(find.text(l10n.diarySortFieldUpdated));
         await tester.pumpAndSettle();
 
-        expect(queried.last, DiarySortMode.createdDesc);
-        expect(settings.diarySortModeRaw, 'createdDesc');
+        expect(queried.last, DiarySortMode.updatedDesc);
+        expect(settings.diarySortModeRaw, 'updatedDesc');
         // 新顺序从头展示，而不是停在旧位置对应的新顺序中段。
         expect(_listOffset(tester), 0);
-        expect(find.text('createdDesc 1'), findsOneWidget);
-        expect(find.text('updatedDesc 1'), findsNothing);
+        expect(find.text('updatedDesc 1'), findsOneWidget);
+        expect(find.text('createdDesc 1'), findsNothing);
 
         // 菜单保持打开，方向选项随依据换成实际效果，可以接着切换。
-        expect(find.text(l10n.diarySortHintPublishedDesc), findsOneWidget);
-        await tester.tap(find.text(l10n.diarySortHintPublishedAsc));
+        expect(find.text(l10n.diarySortHintUpdatedDesc), findsOneWidget);
+        await tester.tap(find.text(l10n.diarySortHintUpdatedAsc));
         await tester.pumpAndSettle();
-        expect(queried.last, DiarySortMode.createdAsc);
-        expect(settings.diarySortModeRaw, 'createdAsc');
-        expect(find.text('createdAsc 1'), findsOneWidget);
+        expect(queried.last, DiarySortMode.updatedAsc);
+        expect(settings.diarySortModeRaw, 'updatedAsc');
+        expect(find.text('updatedAsc 1'), findsOneWidget);
       },
     );
   }

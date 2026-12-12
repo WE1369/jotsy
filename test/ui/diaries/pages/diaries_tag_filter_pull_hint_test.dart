@@ -127,8 +127,11 @@ void main() {
     await pumpHomeTagPage(tester);
     expect(hintVisible(tester), isTrue);
 
-    await tester.drag(find.text('Diary 3'), const Offset(0, -200));
+    // 卡片统一接收触摸，标题只提供列表中可见的起点。
+    final start = tester.getCenter(find.text('Diary 3'));
+    await tester.dragFrom(start, const Offset(0, -200));
     await tester.pumpAndSettle();
+    expect(verticalDiaryScroll(tester).position.pixels, greaterThan(0));
     expect(hintVisible(tester), isFalse);
 
     await tester.pump(showDelay * 3);

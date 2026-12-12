@@ -119,12 +119,12 @@ void main() {
     await tester.pump();
     expect(find.byKey(const ValueKey<String>('head_default')), findsNothing);
   });
-  testWidgets('the header has no title and searches "in Jotsy"', (
+  testWidgets('the search pill uses the localized Bullet Journal name', (
     tester,
   ) async {
     await tester.pumpWidget(_host(selection: false));
-    expect(find.text('Jotsy'), findsNothing);
-    expect(find.text('在 Jotsy 中搜索'), findsOneWidget);
+    expect(find.text('Bullet Journal'), findsNothing);
+    expect(find.text('在 Bullet Journal 中搜索'), findsOneWidget);
   });
 
   testWidgets('drafts sits in the top bar, archive stays in the more menu', (

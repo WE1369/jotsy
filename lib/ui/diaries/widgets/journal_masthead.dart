@@ -5,10 +5,8 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../../widgets/expressive_image_frame.dart';
-import '../../widgets/long_image/long_image_policy.dart';
 
-/// 刊头、插画日签与本周选日。选日只决定新建记录的日期，不更改下方列表的范围。
+/// 选中本周的日期可直接补记，保留下方时间轴完整的浏览范围。
 class JournalMasthead extends StatefulWidget {
   const JournalMasthead({
     super.key,
@@ -87,38 +85,68 @@ class _JournalMastheadState extends State<JournalMasthead>
         ? _picked!
         : _today;
     final locale = Localizations.localeOf(context).toString();
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Material(
-        color: colors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-          side: BorderSide(color: colors.outlineVariant),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _DayHeading(
-              date: chosen,
-              locale: locale,
-              writeButton: FilledButton.icon(
-                key: widget.writeButtonKey,
-                onPressed: _opening ? null : () => _write(chosen),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size(0, 48),
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+    final text = Theme.of(context).textTheme;
+    final isToday = DateUtils.isSameDay(chosen, _today);
+    return Material(
+      color: colors.primaryContainer,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(18, 9, 16, 18),
+            child: OverflowBar(
+              alignment: MainAxisAlignment.spaceBetween,
+              spacing: 8,
+              overflowSpacing: 10,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        DateFormat.MMMMd(locale).format(chosen),
+                        style: text.headlineMedium?.copyWith(
+                          color: colors.onPrimaryContainer,
+                          fontWeight: FontWeight.w700,
+                          height: 1.15,
+                          letterSpacing: -.7,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        [
+                          if (isToday) context.l10n.calendarRelativeToday,
+                          DateFormat.EEEE(locale).format(chosen),
+                        ].join(' · '),
+                        style: text.bodyMedium?.copyWith(
+                          color: colors.onPrimaryContainer,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                icon: const FaIcon(FontAwesomeIcons.pen, size: 15),
-                label: Text(context.l10n.journalWriteEntry),
-              ),
+                FilledButton.icon(
+                  key: widget.writeButtonKey,
+                  onPressed: _opening ? null : () => _write(chosen),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size(0, 48),
+                    padding: const EdgeInsets.symmetric(horizontal: 17),
+                    shape: const StadiumBorder(),
+                  ),
+                  icon: const FaIcon(FontAwesomeIcons.plus, size: 16),
+                  label: Text(context.l10n.journalWriteEntry),
+                ),
+              ],
             ),
-            Divider(height: 1, thickness: .8, color: colors.outlineVariant),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
+          ),
+          Material(
+            color: colors.surface,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
+            clipBehavior: Clip.antiAlias,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
               child: Row(
                 children: [
                   for (final day in days)
@@ -133,123 +161,8 @@ class _JournalMastheadState extends State<JournalMasthead>
                 ],
               ),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// 日期与写入入口排在同一张日历页，放大字号时让按钮自然换行。
-class _DayHeading extends StatelessWidget {
-  const _DayHeading({
-    required this.date,
-    required this.locale,
-    required this.writeButton,
-  });
-  final DateTime date;
-  final String locale;
-  final Widget writeButton;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final brand = Text(
-      context.l10n.appTitle,
-      style: theme.textTheme.titleMedium?.copyWith(
-        fontWeight: FontWeight.w700,
-        letterSpacing: -.4,
-        color: colors.onSurfaceVariant,
-      ),
-    );
-    final dateHeading = Semantics(
-      header: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            DateFormat.MMMMd(locale).format(date),
-            style: theme.textTheme.headlineMedium?.copyWith(
-              fontSize: 32,
-              height: 1.14,
-              fontWeight: FontWeight.w700,
-              color: colors.onSurface,
-            ),
-          ),
-          const SizedBox(height: 3),
-          Text(
-            '${DateFormat.y(locale).format(date)} · ${DateFormat.EEEE(locale).format(date)}',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: colors.onSurfaceVariant,
-            ),
           ),
         ],
-      ),
-    );
-    return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 12, 10),
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
-          if (box.maxWidth / scale < 276) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                brand,
-                const SizedBox(height: 6),
-                OverflowBar(
-                  alignment: MainAxisAlignment.spaceBetween,
-                  spacing: 10,
-                  overflowSpacing: 6,
-                  children: [dateHeading, writeButton],
-                ),
-              ],
-            );
-          }
-          final ratio = MediaQuery.devicePixelRatioOf(context);
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [brand, const SizedBox(height: 10), dateHeading],
-                ),
-              ),
-              const SizedBox(width: 12),
-              Flexible(
-                flex: 0,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(6),
-                      child: Image(
-                        width: 96,
-                        height: 64,
-                        fit: BoxFit.contain,
-                        excludeFromSemantics: true,
-                        color: theme.brightness == Brightness.dark
-                            ? colors.onSurfaceVariant
-                            : null,
-                        colorBlendMode: BlendMode.multiply,
-                        image: boundedImageProvider(
-                          const AssetImage('assets/art/journal_city.webp'),
-                          width: (96 * ratio).round(),
-                          height: (64 * ratio).round(),
-                        ),
-                        frameBuilder: expressiveImageFrameBuilder,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    writeButton,
-                  ],
-                ),
-              ),
-            ],
-          );
-        },
       ),
     );
   }
@@ -289,24 +202,21 @@ class _DayTab extends StatelessWidget {
             children: [
               Text(
                 material.narrowWeekdays[day.weekday % 7],
-                style: theme.textTheme.labelSmall?.copyWith(
+                style: theme.textTheme.labelMedium?.copyWith(
                   color: chosen ? colors.primary : colors.onSurfaceVariant,
                   fontWeight: chosen ? FontWeight.w700 : FontWeight.w500,
                 ),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: 4),
               Container(
-                constraints: const BoxConstraints(minWidth: 29, minHeight: 29),
+                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
                 padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
                 decoration: BoxDecoration(
-                  color: chosen ? colors.primaryContainer : null,
-                  border: chosen || today
-                      ? Border.all(
-                          color: colors.primary,
-                          width: chosen ? 1.4 : 1,
-                        )
+                  color: chosen ? colors.primary : null,
+                  border: !chosen && today
+                      ? Border.all(color: colors.primary, width: 1.2)
                       : null,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(24),
                 ),
                 child: Align(
                   widthFactor: 1,
@@ -315,9 +225,7 @@ class _DayTab extends StatelessWidget {
                     material.formatDecimal(day.day),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.titleSmall?.copyWith(
-                      color: chosen
-                          ? colors.onPrimaryContainer
-                          : colors.onSurface,
+                      color: chosen ? colors.onPrimary : colors.onSurface,
                       fontWeight: chosen || today
                           ? FontWeight.w700
                           : FontWeight.w500,

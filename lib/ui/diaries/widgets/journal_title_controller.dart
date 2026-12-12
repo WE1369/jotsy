@@ -37,11 +37,17 @@ class JournalTitleController extends TextEditingController {
         withComposing: withComposing,
       );
     }
+    // 日期是模板生成的起始标题。自拟标题始终使用正文编辑器的完整标题字阶。
+    final dateStyle = style.copyWith(
+      fontSize: 20,
+      fontWeight: FontWeight.w600,
+      height: 1.25,
+    );
     final secondary = AppPageBackdrop.onBackgroundTextStyle(
       context,
       style.copyWith(
         color: Theme.of(context).colorScheme.onSurfaceVariant,
-        fontSize: (style.fontSize ?? 26) * .68,
+        fontSize: 15,
         fontWeight: FontWeight.w500,
         letterSpacing: 0,
       ),
@@ -51,7 +57,7 @@ class JournalTitleController extends TextEditingController {
       children: [
         if (_date.start > 0)
           TextSpan(text: _date.textBefore(text), style: secondary),
-        TextSpan(text: _date.textInside(text)),
+        TextSpan(text: _date.textInside(text), style: dateStyle),
         if (_date.end < text.length)
           TextSpan(text: _date.textAfter(text), style: secondary),
       ],

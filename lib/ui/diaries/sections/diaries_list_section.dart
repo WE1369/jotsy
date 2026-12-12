@@ -11,6 +11,7 @@ import '../models/diary_mood_palette.dart';
 import '../viewmodels/diary_card_resolved_style.dart';
 import '../widgets/diaries_empty_state.dart';
 import '../widgets/diary_card/diary_card.dart';
+import '../widgets/diary_card/journal_index_row.dart';
 import '../widgets/diary_card/diary_card_context_menu.dart';
 import '../widgets/diary_card/diary_card_reading_ring.dart';
 import '../widgets/diary_list_change_host.dart';
@@ -72,6 +73,7 @@ class DiariesListSection extends StatelessWidget {
     this.emptyState,
     this.cardStyle = DiaryCardStyle.defaults,
     this.journalIndex = false,
+    this.journalSortMode,
     this.moodPalette,
     this.enableCoverHero = true,
     this.opensLockedCapsulePage = true,
@@ -94,6 +96,7 @@ class DiariesListSection extends StatelessWidget {
 
   /// Only the home list requests a dated paper index for its classic style.
   final bool journalIndex;
+  final DiarySortMode? journalSortMode;
 
   /// 每篇的留言条数（键为日记业务 id）：卡片底栏的留言数。调用方读
   /// `diaryCommentCountsProvider`（留言功能关闭时为空表）；本区块不读
@@ -366,7 +369,16 @@ class DiariesListSection extends StatelessWidget {
       );
     }
 
-    // 普通列表同样使用独立圆角表面；间距代替粗分割线，和瀑布流共享视觉层级。
+    // 章节与月份使用同一个分组标题槽，快速滚动和选区按日记下标计算。
+    final useIndex =
+        journalIndex &&
+        resolved.style.isDefault &&
+        !AppPageBackdrop.of(context).wantsBackground;
+    final groupMonths =
+        useIndex &&
+        sectionHeaderBuilder == null &&
+        journalSortMode?.field == DiarySortField.createdAt;
+
     // 每项都挂启动编排槽位（结构恒定）；首屏之后的项落在同一槽位，编排结束
     // 后它们本就是落定态。
     return MakeRoomSliverList(
@@ -379,6 +391,8 @@ class DiariesListSection extends StatelessWidget {
         final sourceIndex = frame.sourceIndexOf(index);
         final sectionHeader = sourceIndex == null
             ? null
+            : groupMonths
+            ? _monthHeading(sourceIndex)
             : sectionHeaderBuilder?.call(context, sourceIndex);
         final presence = presenceOf(diaryId);
         return KeyedSubtree(
@@ -402,11 +416,13 @@ class DiariesListSection extends StatelessWidget {
                         diary: diary,
                         resolved: resolved,
                         presence: presence,
+                        useIndex: useIndex,
+                        groupedByMonth: groupMonths && !diary.diary.isPinned,
                       ),
                     ),
                     // 卡片间距随卡片一起收起 / 展开：收起结束时下方的卡片
                     // 已经贴上来，不再跳一下。
-                    if (!isLast)
+                    if (!isLast && !useIndex)
                       ListItemPresence(
                         key: const ValueKey<String>('card_gap'),
                         visible: !presence.exiting,
@@ -438,19 +454,31 @@ class DiariesListSection extends StatelessWidget {
         : MakeRoomItem(tag: diaryId, controller: controller, child: child);
   }
 
+  Widget? _monthHeading(int index) {
+    // 置顶项独立排序并自带月份，不打断其余条目的时间顺序。
+    final entry = diaries[index].diary;
+    if (entry.isPinned) return null;
+    final date = entry.createdAt.toLocal();
+    if (index > 0) {
+      final previous = diaries[index - 1].diary;
+      if (!previous.isPinned &&
+          DateUtils.isSameMonth(previous.createdAt.toLocal(), date)) {
+        return null;
+      }
+    }
+    return JournalMonthHeading(date: date);
+  }
+
   Widget _buildDiaryItem(
     BuildContext context, {
     required DiaryWithTags diary,
     required DiaryCardResolvedStyle resolved,
     required _ItemPresence presence,
+    bool useIndex = false,
+    bool groupedByMonth = false,
   }) {
     final diaryId = diary.diary.diaryId;
     final anchor = AppPlatform.isDesktop ? selectionAnchor : null;
-    final useIndex =
-        journalIndex &&
-        !resolved.compact &&
-        resolved.style.isDefault &&
-        !AppPageBackdrop.of(context).wantsBackground;
     final radius = useIndex ? 0.0 : resolved.cornerRadius;
     // 新建日记发表后整页收回的落点（MorphLiveTarget）：平时原样绘制。
     Widget card = MorphLiveTarget(
@@ -459,6 +487,7 @@ class DiariesListSection extends StatelessWidget {
       child: DiaryCard(
         diary: diary,
         journalIndex: useIndex,
+        groupedByMonth: groupedByMonth,
         resolved: resolved,
         selected: selectedDiaryIds.contains(diaryId),
         isSelectionMode: isSelectionMode,

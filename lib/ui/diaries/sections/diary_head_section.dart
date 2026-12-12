@@ -55,6 +55,7 @@ class DiaryHeadSection extends StatelessWidget {
     required this.viewOptions,
     required this.onOpenSearchPage,
     this.searchHint,
+    this.showJournalTitle = false,
     this.onOpenAi,
   });
 
@@ -97,6 +98,7 @@ class DiaryHeadSection extends StatelessWidget {
 
   /// 搜索条占位文字；null 时用默认文案（在日记本里时为“在「旅行」中搜索”）。
   final String? searchHint;
+  final bool showJournalTitle;
 
   /// 打开 AI 助手主页；AI 不可用（或对话、回顾都关闭）时为 null，不显示。
   final VoidCallback? onOpenAi;
@@ -243,14 +245,40 @@ class DiaryHeadSection extends StatelessWidget {
     return Row(
       key: const ValueKey<String>('head_default'),
       children: [
-        Expanded(
-          child: _SearchPreview(
-            key: const ValueKey<String>('search_preview'),
-            height: _searchPreviewHeight,
-            onTap: onOpenSearchPage,
-            hint: searchHint,
+        if (showJournalTitle) ...[
+          Expanded(
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  context.l10n.appTitle,
+                  maxLines: 1,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontSize: 23,
+                    fontWeight: FontWeight.w700,
+                    color: Theme.of(context).colorScheme.onPrimaryContainer,
+                    letterSpacing: -.7,
+                  ),
+                ),
+              ),
+            ),
           ),
-        ),
+          IconButton(
+            key: const ValueKey<String>('search_preview'),
+            tooltip: searchHint ?? context.l10n.diarySearchPreviewHint,
+            onPressed: onOpenSearchPage,
+            icon: const FaIcon(FontAwesomeIcons.magnifyingGlass, size: 18),
+          ),
+        ] else
+          Expanded(
+            child: _SearchPreview(
+              key: const ValueKey<String>('search_preview'),
+              height: _searchPreviewHeight,
+              onTap: onOpenSearchPage,
+              hint: searchHint,
+            ),
+          ),
         const SizedBox(width: AppSpacing.s),
         _TrailingActions(
           onOpenAi: onOpenAi,

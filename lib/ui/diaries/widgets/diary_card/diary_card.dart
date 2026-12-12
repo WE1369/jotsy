@@ -75,6 +75,7 @@ class DiaryCard extends StatefulWidget {
     required this.onToggleSelection,
     this.enableCoverHero = true,
     this.journalIndex = false,
+    this.groupedByMonth = false,
     this.opensLockedCapsulePage = true,
     this.onTapIntercept,
     this.commentCount = 0,
@@ -97,6 +98,7 @@ class DiaryCard extends StatefulWidget {
   /// （选中只在右栏阅读、不推入路由）里关闭，避免与真实列表的同名 Hero 冲突。
   final bool enableCoverHero;
   final bool journalIndex;
+  final bool groupedByMonth;
 
   /// 点按未解封胶囊是否进入封存页；设置页预览的示例胶囊不是真实日记，
   /// 关闭后改为走 [onOpenEditor]。
@@ -129,6 +131,7 @@ class DiaryCard extends StatefulWidget {
       maxVisibleTags == other.maxVisibleTags &&
       enableCoverHero == other.enableCoverHero &&
       journalIndex == other.journalIndex &&
+      groupedByMonth == other.groupedByMonth &&
       opensLockedCapsulePage == other.opensLockedCapsulePage &&
       (onTapIntercept == null) == (other.onTapIntercept == null) &&
       commentCount == other.commentCount &&
@@ -205,6 +208,7 @@ class DiaryCard extends StatefulWidget {
       if (useIndex) {
         content = JournalIndexRow(
           date: entry.createdAt,
+          groupedByMonth: groupedByMonth,
           diaryId: diaryId,
           blocks: blocks,
           cover: cover,
