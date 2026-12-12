@@ -143,7 +143,7 @@ class MonthPage extends StatelessWidget {
                                           alignment: Alignment.center,
                                           decoration: BoxDecoration(
                                             color: active
-                                                ? p.green
+                                                ? p.accent
                                                 : now
                                                 ? p.soft
                                                 : Colors.transparent,
@@ -165,9 +165,9 @@ class MonthPage extends StatelessWidget {
                                                         ? FontWeight.bold
                                                         : FontWeight.w500,
                                                     color: active
-                                                        ? p.onGreen
+                                                        ? p.onAccent
                                                         : now
-                                                        ? p.green
+                                                        ? p.accent
                                                         : inside
                                                         ? p.ink
                                                         : p.sub.withValues(
@@ -196,7 +196,7 @@ class MonthPage extends StatelessWidget {
                                                           decoration:
                                                               BoxDecoration(
                                                                 color: active
-                                                                    ? p.onGreen
+                                                                    ? p.onAccent
                                                                     : kind.color(
                                                                         p,
                                                                       ),
@@ -254,15 +254,21 @@ class MonthPage extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(
-                      child: Text(
-                        '${dateText(day)}  ·  ${weekday(day)}',
-                        style: song(19, p.ink),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            '${dateText(day)}  ·  ${weekday(day)}',
+                            style: song(19, p.ink),
+                          ),
+                        ),
                       ),
                     ),
                     if (count > 0)
                       Text(
                         '$count 项待办',
-                        style: TextStyle(color: p.green, fontSize: 13),
+                        style: TextStyle(color: p.accent, fontSize: 13),
                       ),
                     const SizedBox(width: 8),
                     Icon(LucideIcons.chevronRight, size: 17, color: p.sub),

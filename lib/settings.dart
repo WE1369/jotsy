@@ -177,16 +177,16 @@ class _SettingsState extends State<_Settings> {
                 () => showLicensePage(
                   context: context,
                   applicationName: 'Bullet Journal',
-                  applicationVersion: '1.0.0',
+                  applicationVersion: '1.1.0',
                 ),
               ),
               const SizedBox(height: 26),
               Text(
                 'Bullet Journal',
                 textAlign: TextAlign.center,
-                style: display(21, p.green),
+                style: display(21, p.accent),
               ),
-              Text('1.0.0', textAlign: TextAlign.center, style: caption),
+              Text('1.1.0', textAlign: TextAlign.center, style: caption),
             ],
           ),
         ),
@@ -201,7 +201,7 @@ class _SettingsState extends State<_Settings> {
       style: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w600,
-        color: Paper.of(context).green,
+        color: Paper.of(context).accent,
       ),
     ),
   );
@@ -244,7 +244,9 @@ class _Appearance extends StatelessWidget {
                   selected: journal.dark == value,
                   button: true,
                   child: Material(
-                    color: journal.dark == value ? p.green : Colors.transparent,
+                    color: journal.dark == value
+                        ? p.accent
+                        : Colors.transparent,
                     borderRadius: BorderRadius.circular(13),
                     clipBehavior: Clip.antiAlias,
                     child: InkWell(
@@ -256,7 +258,7 @@ class _Appearance extends StatelessWidget {
                             Icon(
                               icon,
                               size: 21,
-                              color: journal.dark == value ? p.onGreen : p.sub,
+                              color: journal.dark == value ? p.onAccent : p.sub,
                             ),
                             const SizedBox(height: 7),
                             Text(
@@ -266,7 +268,7 @@ class _Appearance extends StatelessWidget {
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                                 color: journal.dark == value
-                                    ? p.onGreen
+                                    ? p.onAccent
                                     : p.ink,
                               ),
                             ),
@@ -299,10 +301,10 @@ void _guide(BuildContext context) {
         ),
         const SizedBox(height: 12),
         for (final (icon, color, title, tip) in [
-          (LucideIcons.square, p.green, '任务', '写下要做的事。完成后轻点方框。'),
+          (LucideIcons.square, p.accent, '任务', '写下要做的事。完成后轻点方框。'),
           (LucideIcons.circle, p.orange, '事件', '记一场约会，或一件发生过的事。'),
           (LucideIcons.minus, p.violet, '笔记', '随手记下灵感、摘录和感受。'),
-          (LucideIcons.arrowRight, p.green, '迁移', '长按未完成的任务，迁移到另一天。'),
+          (LucideIcons.arrowRight, p.accent, '迁移', '长按未完成的任务，迁移到另一天。'),
           (LucideIcons.hash, p.gold, '标签', '输入 #读书，在索引里一起回看。'),
         ])
           ListTile(

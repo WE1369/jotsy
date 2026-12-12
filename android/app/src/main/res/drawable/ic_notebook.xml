@@ -2,16 +2,15 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- The page block, cover and spine are inside the adaptive icon safe zone. -->
-    <path android:fillColor="#103D35" android:pathData="M40,31 H72 Q78,31 78,37 V76 Q78,83 71,83 H41 Q34,83 34,76 V37 Q34,31 40,31 Z"/>
-    <path android:fillColor="#EFDEC0" android:pathData="M33,63 H76 V74 Q76,80 70,80 H40 Q33,80 33,73 Z"/>
-    <path android:fillColor="#FFF6DB" android:pathData="M33,63 H74 V73 Q74,77 70,77 H39 Q33,77 33,73 Z"/>
-    <path android:fillColor="#195748" android:pathData="M33,63 H74 V70 Q74,75 69,75 H39 Q33,75 33,70 Z"/>
-    <path android:fillColor="#FFF6DB" android:pathData="M40,27 H70 Q76,27 76,33 V67 Q76,73 70,73 H39 Q33,73 33,67 V34 Q33,27 40,27 Z"/>
-    <path android:fillColor="#F57A47" android:pathData="M64,40.5 A7.8,7.8 0,1 1,48.4,40.5 A7.8,7.8 0,1 1,64,40.5 Z"/>
-    <path android:fillColor="#91BE8F" android:pathData="M33,56 C43,60 59,47 76,46 V65 H33 Z"/>
-    <path android:fillColor="#57A47D" android:pathData="M33,48 C47,48 59,55 76,62 V66 Q76,73 70,73 H39 Q33,73 33,67 Z"/>
-    <path android:fillColor="#28796A" android:pathData="M33,65 C43,61 58,61 76,51 V67 Q76,73 70,73 H39 Q33,73 33,67 Z"/>
-    <path android:fillColor="#195748" android:pathData="M40,27 H42.5 V73 H40 Z"/>
-    <path android:fillColor="#F5854D" android:pathData="M59,72 H66 V83 L62.5,80 L59,83 Z"/>
+    <!-- Bound pages and cover. -->
+    <path android:fillColor="#391A2E" android:pathData="M40,30 H72 Q78,30 78,36 V76 Q78,83 71,83 H41 Q34,83 34,76 V37 Q34,30 40,30 Z"/>
+    <path android:fillColor="#E7BB9F" android:pathData="M32,63 H76 V74 Q76,80 70,80 H39 Q32,80 32,73 Z"/>
+    <path android:fillColor="#FFF4E2" android:pathData="M32,63 H74 V73 Q74,78 70,78 H39 Q32,78 32,73 Z"/>
+    <path android:fillColor="#532538" android:pathData="M32,63 H74 V70 Q74,75 69,75 H39 Q32,75 32,70 Z"/>
+    <path android:fillColor="#FFF4E2" android:pathData="M39,27 H70 Q76,27 76,33 V67 Q76,73 70,73 H38 Q32,73 32,67 V34 Q32,27 39,27 Z"/>
+    <path android:fillColor="#532538" android:pathData="M39,27 H41.5 V73 H39 Z"/>
+    <!-- Twelve radial strokes echo the mark on the monthly spread. -->
+    <path android:strokeColor="#F04D25" android:strokeWidth="3.7" android:strokeLineCap="round" android:pathData="M58.75,46 L58.75,38.6 M60.75,46.54 L64.45,40.13 M62.21,48 L68.62,44.3 M62.75,50 L70.15,50 M62.21,52 L68.62,55.7 M60.75,53.46 L64.45,59.87 M58.75,54 L58.75,61.4 M56.75,53.46 L53.05,59.87 M55.29,52 L48.88,55.7 M54.75,50 L47.35,50 M55.29,48 L48.88,44.3 M56.75,46.54 L53.05,40.13"/>
+    <path android:fillColor="#FFF4E2" android:pathData="M61.75,50 a3,3 0,1 1,-6,0 a3,3 0,1 1,6,0 Z"/>
+    <path android:fillColor="#F04D25" android:pathData="M59,72 H66 V83 L62.5,80 L59,83 Z"/>
 </vector>

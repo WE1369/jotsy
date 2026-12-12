@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:folia/main.dart' as app;
 import 'package:folia/model.dart';
 import 'package:folia/style.dart';
-import 'package:folia/landscape.dart';
+import 'package:folia/masthead.dart';
 
 void main() {
   late Journal journal;
@@ -130,4 +130,20 @@ void main() {
       await finish(t);
     },
   );
+
+  testWidgets('the month seal counts distinct dates and opens the month', (
+    t,
+  ) async {
+    final first = DateTime(today.year, today.month, 1);
+    journal.save(day: first, kind: Kind.note, text: '同一天的第一条');
+    journal.save(day: first, kind: Kind.event, text: '同一天的第二条');
+    journal.save(day: offsetDay(first, 1), kind: Kind.task, text: '第二天');
+    journal.save(day: offsetDay(first, -1), kind: Kind.note, text: '上月末');
+    await start(t, small: true);
+    expect(find.bySemanticsLabel('本月有记录 2 天，打开月历'), findsOneWidget);
+    await press(t, find.byType(MonthSeal));
+    expect(find.byTooltip('下一月'), findsOneWidget);
+    expect(find.text('${today.year}年${today.month}月'), findsOneWidget);
+    await finish(t);
+  });
 }

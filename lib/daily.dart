@@ -2,7 +2,7 @@ import 'style.dart';
 import 'model.dart';
 import 'compose.dart';
 import 'entry_row.dart';
-import 'landscape.dart';
+import 'masthead.dart';
 import 'settings.dart';
 
 enum ViewMode { all, open, sort }
@@ -12,7 +12,7 @@ class Daily extends StatefulWidget {
   final Journal journal;
   final OpenDay go;
   final VoidCallback search;
-  final VoidCallback review;
+  final VoidCallback review, showMonth;
   const Daily({
     super.key,
     required this.journal,
@@ -21,6 +21,7 @@ class Daily extends StatefulWidget {
     required this.go,
     required this.search,
     required this.review,
+    required this.showMonth,
   });
   @override
   State<Daily> createState() => _DailyState();
@@ -65,7 +66,7 @@ class _DailyState extends State<Daily> {
               title: Text(opt.$3),
               onTap: () => Navigator.pop(ctx, opt.$1),
               trailing: _view == opt.$1
-                  ? Icon(LucideIcons.check, color: Paper.of(ctx).green)
+                  ? Icon(LucideIcons.check, color: Paper.of(ctx).accent)
                   : null,
             ),
         ],
@@ -123,7 +124,9 @@ class _DailyState extends State<Daily> {
               },
               child: Column(
                 children: [
-                  Landscape(
+                  Masthead(
+                    journal: journal,
+                    onMonth: widget.showMonth,
                     day: day,
                     today: widget.today,
                     onSettings: () => openSettings(context, journal),
@@ -165,7 +168,7 @@ class _DailyState extends State<Daily> {
                               value: done / count,
                               strokeWidth: 2.7,
                               strokeCap: StrokeCap.round,
-                              color: p.green,
+                              color: p.accent,
                               backgroundColor: p.soft,
                             ),
                           ),
@@ -250,7 +253,7 @@ class _DailyState extends State<Daily> {
                     onTap: widget.review,
                     leading: Icon(
                       LucideIcons.history,
-                      color: p.green,
+                      color: p.accent,
                       size: 20,
                     ),
                     title: Text(

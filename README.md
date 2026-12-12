@@ -1,10 +1,12 @@
-# Bullet Journal · 1.0
+# Bullet Journal · 1.1
 
 一个从空白 Flutter 工程开始写的 Android 中文子弹笔记应用。这里是独立的 `studio/folia` 分支，应用包名为 `app.bulletjournal.folia`。
 
-[下载 Android 通用 APK 和查看截图](https://github.com/WE1369/jotsy/releases/tag/folia-v1.0.0) · [检查文件完整性](https://raw.githubusercontent.com/WE1369/jotsy/downloads/1.0.0/SHA256SUMS.txt)
+[下载 Android 通用 APK 和查看截图](https://github.com/WE1369/jotsy/releases/tag/folia-v1.1.0) · [检查文件完整性](https://raw.githubusercontent.com/WE1369/jotsy/downloads/1.1.0/SHA256SUMS.txt)
 
-![日志的明暗主题，使用示例数据](https://raw.githubusercontent.com/WE1369/jotsy/downloads/1.0.0/Bullet-Journal-1.0.0-day-night.png)
+![日志的明暗主题，使用示例数据](https://raw.githubusercontent.com/WE1369/jotsy/downloads/1.1.0/Bullet-Journal-1.1.0-day-night.png)
+
+日志页用大号日期定位当天。右侧的月度刻度从正上方开始，顺时针一格代表一天。写过内容的日期会点亮，同一天写多条只计一天。点刻度可直接打开月历。
 
 ## 从第一条记录开始
 
@@ -20,6 +22,8 @@
 支持 Android 7.0 及以上的 ARM、ARM64 和 x86_64 设备。发布包无需网络权限。安装后没有示例数据，也不用注册账号。
 
 本机数据写入应用私有目录，保留上次成功写入的副本。设置里可以通过系统文件选择器导出和恢复本应用的 JSON 备份。备份为明文，限制为 25 MiB，请妥善保管。恢复会替换现有内容，操作前建议先导出本机数据。卸载前请务必另存备份。
+
+1.0.0 独立版可以直接升级。建议先导出备份，再安装新版。
 
 本应用可与仓库中较早的 0.x 版本并存。数据彼此独立，旧版 ZIP 与此处的 JSON 格式不兼容，请保留旧应用和原备份。
 
@@ -42,4 +46,4 @@ flutter build apk --release --target-platform android-arm,android-arm64,android-
 
 ## 源码和素材
 
-应用发布遵循 [GPLv3](LICENSE)。页头的两幅风景图为本项目生成的原创插画。标题使用 [Fraunces](assets/fonts/OFL-Fraunces.txt) 和 [Noto Serif SC](assets/fonts/OFL-Noto.txt) 的界面用字子集，正文跟随设备字体。可使用 fontTools 运行 `python tool/subset_font.py /path/to/NotoSerifSC.ttf` 更新字形。图标使用 [Lucide](https://lucide.dev/license) 及 Material Icons。
+应用发布遵循 [GPLv3](LICENSE)。应用图标、页头标志和月度刻度采用同一组放射线图形。标题使用 [Fraunces](assets/fonts/OFL-Fraunces.txt) 和 [Noto Serif SC](assets/fonts/OFL-Noto.txt) 的界面用字子集，正文跟随设备字体。可使用 fontTools 运行 `python tool/subset_font.py /path/to/NotoSerifSC.ttf` 更新字形。图标使用 [Lucide](https://lucide.dev/license) 及 Material Icons。

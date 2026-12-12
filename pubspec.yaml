@@ -1,7 +1,7 @@
 name: folia
 description: Bullet Journal, a personal offline daily log for Android
 publish_to: none
-version: 1.0.0+1
+version: 1.1.0+2
 environment:
   sdk: ^3.13.4
 dependencies:
@@ -17,7 +17,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/art/
     - assets/fonts/OFL-Fraunces.txt
     - assets/fonts/OFL-Noto.txt
   fonts:

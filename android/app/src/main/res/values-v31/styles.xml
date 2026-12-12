@@ -3,6 +3,6 @@
     <style name="LaunchTheme" parent="NormalTheme">
         <item name="android:windowSplashScreenBackground">@color/launch_paper</item>
         <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">@color/pine</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/plum</item>
     </style>
 </resources>

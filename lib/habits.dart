@@ -2,16 +2,17 @@ import 'package:flutter/services.dart' show HapticFeedback;
 
 import 'model.dart';
 import 'style.dart';
+import 'masthead.dart' show Burst;
 
 List<Color> _palette(Paper p) => [
-  p.green,
+  p.accent,
   p.orange,
   p.gold,
   p.violet,
-  p.dark ? const Color(0xff97d6d4) : const Color(0xff327c82),
+  p.dark ? const Color(0xfff0a7df) : const Color(0xff8c4474),
 ];
 
-const _colorNames = ['松绿', '柿红', '琥珀', '藤紫', '湖青'];
+const _colorNames = ['莓红', '柿橙', '琥珀', '藤紫', '桑葚'];
 
 Future<void> openHabitEditor(
   BuildContext context,
@@ -134,7 +135,7 @@ class _HabitFormState extends State<_HabitForm> {
                       backgroundColor: colors[i],
                       radius: 15,
                       child: _color == i
-                          ? Icon(LucideIcons.check, color: p.onGreen, size: 20)
+                          ? Icon(LucideIcons.check, color: p.onAccent, size: 20)
                           : null,
                     ),
                   ),
@@ -294,7 +295,9 @@ class _HabitPageState extends State<HabitPage> {
                                       week[d.weekday - 1],
                                       style: TextStyle(
                                         fontSize: 12,
-                                        color: same(d, today) ? p.green : p.sub,
+                                        color: same(d, today)
+                                            ? p.accent
+                                            : p.sub,
                                       ),
                                     ),
                                     const SizedBox(height: 5),
@@ -304,7 +307,7 @@ class _HabitPageState extends State<HabitPage> {
                                       alignment: Alignment.center,
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,
-                                        color: same(d, today) ? p.green : null,
+                                        color: same(d, today) ? p.accent : null,
                                       ),
                                       child: FittedBox(
                                         fit: BoxFit.scaleDown,
@@ -312,7 +315,7 @@ class _HabitPageState extends State<HabitPage> {
                                           '${d.day}',
                                           style: display(
                                             17,
-                                            same(d, today) ? p.onGreen : p.ink,
+                                            same(d, today) ? p.onAccent : p.ink,
                                           ),
                                         ),
                                       ),
@@ -427,16 +430,8 @@ class _EmptyHabits extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(24, 18, 24, 30),
       child: Column(
         children: [
-          ClipOval(
-            child: Image.asset(
-              'assets/art/${p.dark ? 'dusk' : 'meadow'}.png',
-              width: 146,
-              height: 146,
-              alignment: const Alignment(.96, 0),
-              fit: BoxFit.cover,
-              excludeFromSemantics: true,
-            ),
-          ),
+          const SizedBox(height: 16),
+          const Burst(size: 66),
           const SizedBox(height: 22),
           Text('从一件小事开始', style: song(23, p.ink)),
           const SizedBox(height: 8),
@@ -571,7 +566,7 @@ class _DayMark extends StatelessWidget {
                         '${date.day}',
                         style: TextStyle(
                           color: checked
-                              ? p.onGreen
+                              ? p.onAccent
                               : valid
                               ? p.ink
                               : p.sub.withValues(alpha: .45),
@@ -579,7 +574,7 @@ class _DayMark extends StatelessWidget {
                       ),
                     )
                   : checked
-                  ? Icon(LucideIcons.check, size: 18, color: p.onGreen)
+                  ? Icon(LucideIcons.check, size: 18, color: p.onAccent)
                   : !valid
                   ? Container(width: 8, height: 2, color: p.line)
                   : null,

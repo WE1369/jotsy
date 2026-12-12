@@ -8,6 +8,6 @@
         <item name="android:windowBackground">@color/launch_paper</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@color/pine</item>
+        <item name="android:navigationBarColor">@color/plum</item>
     </style>
 </resources>

@@ -27,6 +27,7 @@ Future<void> _open(WidgetTester tester, Journal journal, DateTime today) async {
             go: (day) => date.value = day,
             search: () {},
             review: () {},
+            showMonth: () {},
           ),
         ),
       ),

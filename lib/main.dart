@@ -165,6 +165,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
         day: day,
         today: today,
         go: go,
+        showMonth: () => select(1),
         search: () => openLibrary(context, j, go),
         review: () => openLibrary(context, j, go, filter: Collection.previous),
       ),
@@ -223,7 +224,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
                     Expanded(
                       child: tab == 0
                           ? ColoredBox(
-                              color: p.sky,
+                              color: p.bg,
                               child: SafeArea(
                                 bottom: false,
                                 child: Material(
@@ -266,7 +267,7 @@ class _Navigation extends StatelessWidget {
     ];
     Widget item(int i) {
       final active = i == tab;
-      final color = active ? p.green : p.sub;
+      final color = active ? p.accent : p.sub;
       return Expanded(
         child: Semantics(
           button: true,
@@ -319,9 +320,8 @@ class _Navigation extends StatelessWidget {
                     child: Tooltip(
                       message: tab == 2 ? '新建习惯' : '快速记录',
                       child: Material(
-                        color: p.green,
-                        elevation: p.dark ? 0 : 3,
-                        shadowColor: p.green.withValues(alpha: .36),
+                        color: p.accent,
+                        elevation: 0,
                         shape: const CircleBorder(),
                         child: InkWell(
                           customBorder: const CircleBorder(),
@@ -331,7 +331,7 @@ class _Navigation extends StatelessWidget {
                             child: Icon(
                               LucideIcons.plus,
                               size: 29,
-                              color: p.onGreen,
+                              color: p.onAccent,
                             ),
                           ),
                         ),

@@ -15,7 +15,7 @@ extension KindStyle on Kind {
     Kind.event => '有什么安排？',
   };
   Color color(Paper p) => switch (this) {
-    Kind.task => p.green,
+    Kind.task => p.accent,
     Kind.note => p.violet,
     Kind.event => p.orange,
   };
@@ -62,10 +62,10 @@ class Bullet extends StatelessWidget {
         shape: isEvent ? BoxShape.circle : BoxShape.rectangle,
         borderRadius: isEvent ? null : BorderRadius.circular(size * .27),
         border: Border.all(color: kind.color(p), width: isEvent ? 2.15 : 1.7),
-        color: done ? p.green : null,
+        color: done ? p.accent : null,
       ),
       child: done
-          ? Icon(LucideIcons.check, size: size * .72, color: p.onGreen)
+          ? Icon(LucideIcons.check, size: size * .72, color: p.onAccent)
           : null,
     );
   }

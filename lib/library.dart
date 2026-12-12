@@ -57,7 +57,7 @@ class LibraryPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = Paper.of(context);
-    final colors = [p.green, p.gold, p.orange, p.violet, p.green];
+    final colors = [p.accent, p.gold, p.orange, p.violet, p.accent];
     final tags = <String, int>{};
     for (final e in journal.entries) {
       for (final t in e.tags) {
@@ -160,7 +160,7 @@ class LibraryPage extends StatelessWidget {
                     ),
                     side: BorderSide.none,
                     backgroundColor: p.soft,
-                    labelStyle: TextStyle(fontSize: 14, color: p.green),
+                    labelStyle: TextStyle(fontSize: 14, color: p.accent),
                     onPressed: () =>
                         openLibrary(context, journal, go, tag: name),
                   ),
@@ -277,11 +277,11 @@ class _ResultsState extends State<_Results> {
                           label: Text(k?.title ?? '全部'),
                           showCheckmark: false,
                           selected: k == type,
-                          selectedColor: p.green,
+                          selectedColor: p.accent,
                           side: BorderSide.none,
                           backgroundColor: p.card,
                           labelStyle: TextStyle(
-                            color: k == type ? p.onGreen : p.sub,
+                            color: k == type ? p.onAccent : p.sub,
                           ),
                           onSelected: (_) => setState(() => type = k),
                         ),

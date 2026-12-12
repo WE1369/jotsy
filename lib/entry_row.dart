@@ -221,7 +221,7 @@ class EntryRow extends StatelessWidget {
           text: match.group(0),
           style: TextStyle(
             fontSize: 14,
-            color: inactive ? p.sub : p.green,
+            color: inactive ? p.sub : p.accent,
             fontWeight: FontWeight.w500,
           ),
         ),

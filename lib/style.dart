@@ -7,27 +7,26 @@ class Paper {
   const Paper(this.dark);
   factory Paper.of(BuildContext context) =>
       Paper(Theme.of(context).brightness == Brightness.dark);
-  Color get bg => dark ? const Color(0xff14211e) : const Color(0xfffffdf8);
-  Color get sky => dark ? const Color(0xff142823) : const Color(0xfff9efda);
-  Color get ink => dark ? const Color(0xfff3f2e8) : const Color(0xff20362d);
-  Color get sub => dark ? const Color(0xffa7b8af) : const Color(0xff66736c);
-  Color get line => dark ? const Color(0xff30423c) : const Color(0xffe9e7dc);
-  Color get green => dark ? const Color(0xff9dd7b2) : const Color(0xff19654f);
-  Color get soft => dark ? const Color(0xff293f35) : const Color(0xffe5efdf);
-  Color get card => dark ? const Color(0xff1c2d28) : const Color(0xfff6f4eb);
-  Color get orange => dark ? const Color(0xffffac76) : const Color(0xffbd572a);
-  Color get gold => dark ? const Color(0xffefc676) : const Color(0xffae741f);
-  Color get violet => dark ? const Color(0xffc5b0eb) : const Color(0xff80649b);
-  Color get onGreen => dark ? const Color(0xff102d21) : Colors.white;
+  Color get bg => dark ? const Color(0xff211a24) : const Color(0xfffffaf4);
+  Color get ink => dark ? const Color(0xfffff4ea) : const Color(0xff36232e);
+  Color get sub => dark ? const Color(0xffcdbdc6) : const Color(0xff77646a);
+  Color get line => dark ? const Color(0xff42303d) : const Color(0xfff0e3dc);
+  Color get accent => dark ? const Color(0xffffa889) : const Color(0xffb93529);
+  Color get soft => dark ? const Color(0xff4d303b) : const Color(0xfffbe2da);
+  Color get card => dark ? const Color(0xff302431) : const Color(0xfff8eee8);
+  Color get orange => dark ? const Color(0xffffc880) : const Color(0xff935610);
+  Color get gold => dark ? const Color(0xfff6c57e) : const Color(0xff955d0b);
+  Color get violet => dark ? const Color(0xffd5b8ff) : const Color(0xff75539a);
+  Color get onAccent => dark ? const Color(0xff421c2c) : Colors.white;
   ThemeData theme({String? bodyFont}) {
     final scheme =
         ColorScheme.fromSeed(
-          seedColor: green,
+          seedColor: accent,
           brightness: dark ? Brightness.dark : Brightness.light,
         ).copyWith(
           surface: bg,
-          primary: green,
-          onPrimary: onGreen,
+          primary: accent,
+          onPrimary: onAccent,
           onSurface: ink,
           onSurfaceVariant: sub,
           outlineVariant: line,
@@ -117,7 +116,7 @@ Widget heading(BuildContext context, String title, {double size = 30}) {
             height: size * .26,
             width: size * 1.95,
             decoration: BoxDecoration(
-              color: p.dark ? const Color(0xff465838) : const Color(0xfff9dfa5),
+              color: p.dark ? const Color(0xff783942) : const Color(0xffffd3b9),
               borderRadius: BorderRadius.circular(6),
             ),
           ),
@@ -155,8 +154,8 @@ void notifyUser(BuildContext context, String message, {VoidCallback? undo}) {
           ? null
           : SnackBarAction(
               textColor: p.dark
-                  ? const Color(0xff195748)
-                  : const Color(0xffbdebc1),
+                  ? const Color(0xff952738)
+                  : const Color(0xffffd5ba),
               label: '撤销',
               onPressed: undo,
             ),
